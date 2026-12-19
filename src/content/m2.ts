@@ -20,7 +20,7 @@ export const m2: Module = {
       p: 'pr-outline',
       focus: ['e'],
       body: [
-        'Below the section, units nest in a fixed order. Each has a name, and the name matters because cross-references use it.',
+        'Modern bills use a standard order for units below a section, though some levels may be skipped and older laws may use other conventions. Each has a name, and the name matters because cross-references use it.',
         '- {(a)} subsection · {(1)} paragraph · {(A)} subparagraph · {(i)} clause · {(I)} subclause · {(aa)} item.',
         'Indentation tracks depth in printed bills, but the enumerator style is the reliable signal. Lowercase letter, number, capital letter, lowercase roman, capital roman.',
         'Watch (i). After subsection (h) it is the letter i, a subsection: TAKE IT DOWN redesignated 47 U.S.C. 223(h) as 223(i). Under a capital-letter subparagraph it is roman numeral one, a clause. Position decides.',
@@ -82,7 +82,7 @@ export const m2: Module = {
       p: 'pr-ndaa',
       body: [
         'Long bills group sections into **divisions**, **titles**, **subtitles**, and **parts**, in that order. Sections are numbered through the whole Act, so you cite "section 231", not "title II, section 231".',
-        'Big bills like the NDAA number sections by division: Division A uses 1–999, Division B starts at {2001}, Division E at 5001. The first digit tells you the division.',
+        'In many NDAAs, section numbers start a new range at each division. In the FY2024 NDAA, Division A starts at section 101, Division B at 2001, and Division E at 5001. Use the table of contents to confirm the division.',
         'Watch scope words: {In this division} applies only to that division. In an omnibus, two divisions can have their own "section 101" and their own definitions.',
         'Edge case from real text: TAKE IT DOWN section 4(3)(A) prints {(ii)(I)} on one line. Clause (ii) has no text of its own; it goes straight into subclause (I). The pair is cited as "subparagraph (A)(ii)(I)".',
       ],
@@ -93,6 +93,7 @@ export const m2: Module = {
   drill: [
     'm2.d1', 'm2.d2', 'm2.d3', 'm2.d4', 'm2.d5', 'm2.d6', 'm2.d7', 'm2.d8',
     'm2.d9', 'm2.d10', 'm2.d11', 'm2.d12', 'm2.d13', 'm2.d14', 'm2.d15', 'm2.d16',
+    'm2.d17', 'm2.d18', 'm2.d19', 'm2.d20', 'm2.d21', 'm2.d22', 'm2.d23', 'm2.d24',
   ],
   gauntlet: ['m2.g1', 'm2.g2', 'm2.g3', 'm2.g4', 'm2.g5', 'm2.g6', 'm2.g7', 'm2.g8', 'm2.g9', 'm2.g10'],
   questions: [
@@ -141,10 +142,10 @@ export const m2: Module = {
       id: 'm2.c5', tier: 4, concept: 'flush', p: 'pr-outline', hl: [12],
       ask: 'Does the "except that" language on line 12 limit paragraph (2)\'s incident details?',
       opts: [
-        { t: 'Yes. It sits at the subsection margin and applies to the whole report under (a)', ok: true, why: 'Flush text applies to everything at its level.' },
-        { t: 'No. It modifies only paragraph (3), the line just above', why: 'The margin tells you: it returns to subsection level, not paragraph level.' },
-        { t: 'No. It applies only to subsection (b)', why: 'It appears before (b) and is part of (a).' },
-        { t: 'Only for classified annexes', why: 'Nothing ties it to the annex.' },
+        { t: 'Yes. At the subsection margin, it limits the whole report under (a)', ok: true, why: "Yes. Line 12 returns to the subsection margin after paragraph (3). That placement makes it a limit on the report under subsection (a), including paragraph (2)’s incident details." },
+        { t: 'No. It modifies only paragraph (3), the indented line just above it', why: 'The margin tells you: it returns to subsection level, not paragraph level.' },
+        { t: 'No. It applies only to subsection (b), which follows it', why: 'It appears before (b) and is part of (a).' },
+        { t: 'Only for classified annexes attached to the report', why: 'Nothing ties it to the annex.' },
       ],
     },
     {
@@ -204,7 +205,7 @@ export const m2: Module = {
       ask: 'Paragraph (3) refers to {the process described in paragraph (1)(A)(ii)}. What is that?',
       opts: [
         { t: 'Section 3(a)(1)(A)(ii): submitting a request for removal', ok: true, why: '"Paragraph (1)" resolves within the same subsection, (a). Then (A)(ii).' },
-        { t: 'Section 3(a)(1)(A)(i): notifying the platform', why: 'That is clause (i). The reference is to (ii).' },
+        { t: 'Section 3(a)(1)(A)(i): notifying the platform of a depiction', why: 'That is clause (i). The reference is to (ii).' },
         { t: 'Section 1(A)(ii) of the Act', why: '"Paragraph" stays within the current subsection, not section 1.' },
         { t: 'Section 4(1)(A)(ii)', why: 'Section 4 is the definitions section, not the same subsection.' },
       ],
@@ -320,6 +321,87 @@ export const m2: Module = {
       ],
     },
 
+    {
+      id: "m2.d17", tier: 3, concept: "levels", p: "initiative-defs-act", hl: [4, 8, 9],
+      ask: "What is the full Act-level citation for the provision about perceiving real and virtual environments?",
+      opts: [
+        { t: "Section 5002(3)(A)", ok: true, why: "The provision appears as (A) inside definition (3) under section 5002." },
+        { t: "Section 5002(a)(3)(A)", why: "The definitions start directly with numbered paragraphs. There is no intervening subsection (a)." },
+        { t: "Section 5002(3)(B)", why: "Subparagraph (B) concerns abstraction into models." },
+        { t: "Section 5001(3)(A)", why: "Section 5001 supplies the short title, while section 5002 supplies the definitions." },
+      ],
+    },
+    {
+      id: 'm2.d18', tier: 3, concept: 'cite', p: 'chips-nist-authorization', hl: [4, 6],
+      ask: "How do you cite the construction allocation in the displayed Act?",
+      opts: [
+        { t: "Section 10211(a)(2)(B)", ok: true, why: "The allocation is subparagraph (B) of paragraph (2) in subsection (a)." },
+        { t: "Section 10211(a)(1)(B)", why: "Paragraph (1) contains the general authorization." },
+        { t: "Section 10211(a)(2)(A)", why: "Subparagraph (A) allocates laboratory funds." },
+        { t: "Section 10211(b)(2)(B)", why: "The displayed year appears in subsection (a)." },
+      ],
+    },
+    {
+      id: 'm2.d19', tier: 4, concept: 'xref', p: 'ndaa-asean-override', hl: [3, 4],
+      ask: "What does subsection (b) in the functions lead-in point to?",
+      opts: [
+        { t: "The partnership authority in § 6705(b)", ok: true, why: "The subsection reference stays within the same section." },
+        { t: "The definition of ASEAN in § 6705(a)", why: "The definition is the preceding subsection but not (b)." },
+        { t: "The grants function in § 6705(c)(1)", why: "The grant provision follows the lead-in as a paragraph in (c)." },
+        { t: "Subsection (b) of the preceding section", why: "No other section is identified." },
+      ],
+    },
+    {
+      id: 'm2.d20', tier: 4, concept: 'connectors', p: 'initiative-task-force', hl: [4, 5, 6],
+      ask: "Which units does the and after Resource join?",
+      opts: [
+        { t: "Clauses (i) and (ii)", ok: true, why: "Both are the stated purposes beneath subparagraph (A)." },
+        { t: "Subparagraphs (A) and (B)", why: "Subparagraph (B) starts a separate designation provision." },
+        { t: "Paragraphs (1) and (2)", why: "The connector appears inside paragraph (1)." },
+        { t: "Subsection (a) and the following subsection", why: "The connector is several levels below the subsection." },
+      ],
+    },
+    {
+      id: 'm2.d21', tier: 4, concept: 'flush', p: 'pr-body', hl: [14, 15, 16, 17],
+      ask: "What does the unnumbered In this Act lead-in govern?",
+      opts: [
+        { t: "Both numbered definitions under section 5", ok: true, why: "The lead-in is the chapeau for the full list of definitions." },
+        { t: "Only the covered-system definition that follows", why: "The scope language precedes and introduces both definitions." },
+        { t: "The Director definition only", why: "The Director definition is a sibling of the covered-system definition." },
+        { t: "The last paragraph of section 4 above it", why: "The section 5 heading separates the lead-in from section 4." },
+      ],
+    },
+    {
+      id: 'm2.d22', tier: 4, concept: 'above', p: 'ndaa-data-council', hl: [1],
+      ask: "Which designation identifies the section’s parent Act division and title?",
+      opts: [
+        { t: "Division A, title XV", ok: true, why: "Subtitle C is within title XV, which is within Division A." },
+        { t: "Division C, title XV", why: "C labels the subtitle in this hierarchy." },
+        { t: "Division A, title C", why: "C labels the subtitle rather than the title." },
+        { t: "Division XV, title A", why: "That swaps the Act’s division and title designations." },
+      ],
+    },
+    {
+      id: 'm2.d23', tier: 4, concept: 'cite', p: 'ndaa-data-council', hl: [3, 4, 5],
+      ask: "In the amended 2019 NDAA, where does the quoted establishment provision belong?",
+      opts: [
+        { t: "Section 238(d)(3)(A)", ok: true, why: "The instruction replaces paragraph (3) of subsection (d), and the establishment text is new subparagraph (A)." },
+        { t: "Section 1521(b)(3)(A)", why: "Section 1521(b) is the instruction’s location in the amending Act." },
+        { t: "Section 238(d)(2)(A)", why: "The replacement instruction identifies paragraph (3)." },
+        { t: "Section 238(a)(3)(A)", why: "The instruction identifies subsection (d)." },
+      ],
+    },
+    {
+      id: 'm2.d24', tier: 4, concept: 'levels', p: 'tid-sec4', hl: [3, 11],
+      ask: "Why are the commission definition and electronic-mail exclusion different levels even though neither is labeled with a letter?",
+      opts: [
+        { t: "Paragraph (1) is under the section; clause (ii) sits within subparagraph (B)", ok: true, why: "Their position and numeral styles identify the levels." },
+        { t: "Both are clauses because the section has no subsections", why: "A definitions section may go straight to paragraphs." },
+        { t: "Both are paragraphs because their contents are separate", why: "The exclusion is nested under the covered-platform definition." },
+        { t: "Paragraph (1) is really a subsection, while clause (ii) is only a subparagraph", why: "Neither unit uses the letter form for the proposed level." },
+      ],
+    },
+
     // Gauntlet
     {
       id: 'm2.g1', tier: 3, concept: 'levels',
@@ -345,10 +427,10 @@ export const m2: Module = {
       id: 'm2.g3', tier: 5, concept: 'connectors', p: 'pr-outline',
       ask: 'An AI model produced chemical weapon instructions but evaded no safeguard. Must the report describe that incident under paragraph (2)(B)?',
       opts: [
-        { t: 'Yes. Clauses (i) and (ii) are joined by "or", so (i) alone is enough', ok: true, why: 'The "or" at the end of clause (i) makes them alternatives.' },
-        { t: 'No. Both clauses must be met', why: 'That would need "and" at the end of (i).' },
-        { t: 'No. The "and" on line 10 requires (ii) as well', why: 'That "and" joins paragraphs (1)–(3), not the clauses.' },
-        { t: 'Only if a content filter was also evaded', why: '(I) and (II) only matter if you are relying on clause (ii).' },
+        { t: 'Yes. (i) and (ii) are joined by "or", so (i) alone is enough', ok: true, why: 'The "or" at the end of clause (i) makes them alternatives.' },
+        { t: 'No. Both clauses (i) and (ii) must be met for (B) to apply', why: 'That would need "and" at the end of (i).' },
+        { t: 'No. The "and" on line 10 requires clause (ii) as well', why: 'That "and" joins paragraphs (1)–(3), not the clauses.' },
+        { t: 'Only if a content filter or other safeguard was also evaded', why: '(I) and (II) only matter if you are relying on clause (ii).' },
       ],
     },
     {
@@ -365,7 +447,7 @@ export const m2: Module = {
       id: 'm2.g5', tier: 5, concept: 'levels', p: 'tid-sec4', hl: [2, 3],
       ask: 'Section 4 starts its list at {(1)} with no {(a)}. Why is that legitimate?',
       opts: [
-        { t: 'A section may start at the paragraph level', ok: true, why: 'Common in definitions sections: "In this Act:" followed by numbered terms.' },
+        { t: 'A section may start at the paragraph level', ok: true, why: "The lead-in “In this Act” introduces the numbered definitions directly under section 4. Paragraph (1) therefore sits under the section itself, with no subsection (a) in its citation." },
         { t: 'It is an error that the Code editors corrected', why: 'It is standard drafting.' },
         { t: 'Definitions sections are always subsections', why: 'They can be either.' },
         { t: 'Because (1) here means subsection (1)', why: 'Numbers are paragraphs. Subsections are always letters.' },
@@ -382,13 +464,13 @@ export const m2: Module = {
       ],
     },
     {
-      id: 'm2.g7', tier: 3, concept: 'above',
-      ask: 'You see "SEC. 6204." in an NDAA. Which division is it in?',
+      id: "m2.g7", tier: 3, concept: "above", p: "ndaa-personnel",
+      ask: "A brief cites “the lateral entry program” and places it in Division F’s information-security title. Which citation corrects the title while retaining the right division and section?",
       opts: [
-        { t: 'Division F', ok: true, why: 'Thousands digit 6 → sixth division, F.' },
-        { t: 'Division A, title VI', why: 'Division A uses section numbers below 1000.' },
-        { t: 'Division B', why: 'Division B uses 2xxx.' },
-        { t: 'Title LXII', why: 'Section numbers do not map to title numbers like that.' },
+        { t: "Division F, title LXII, § 6204", ok: true, why: "The table of contents puts the lateral entry program in the Personnel Matters title." },
+        { t: "Division F, title LXIII, § 6204", why: "The information-security title follows the personnel title. Its later placement does not make it the parent of § 6204." },
+        { t: "Division F, title LXII, § 6203", why: "This gets the division and title right but cites the preceding personnel provision." },
+        { t: "Division F, title LXIII, § 6301", why: "This identifies the opening section of the neighboring title rather than the lateral entry program." },
       ],
     },
     {

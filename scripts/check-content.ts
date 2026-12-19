@@ -1,4 +1,4 @@
-import { BUILT, OUTLINE, PASSAGES } from '../src/content/index.ts'
+import { BUILT, OUTLINE, PASSAGES, TRACK2 } from '../src/content/index.ts'
 
 const errs: string[] = []
 const warns: string[] = []
@@ -18,7 +18,10 @@ for (const id of built) if (!BUILT.some((m) => m.id === id)) errs.push(`${id}: m
 
 let longest = 0
 let total = 0
-for (const m of BUILT) {
+const moduleIds = new Set<string>()
+for (const m of [...BUILT, ...TRACK2]) {
+  if (moduleIds.has(m.id)) errs.push(`${m.id}: duplicate module id`)
+  moduleIds.add(m.id)
   const qids = new Set(m.questions.map((q) => q.id))
   const refs = [...m.pretest, ...m.drill, ...m.gauntlet, ...m.concepts.map((c) => c.check)]
   for (const id of refs) if (!qids.has(id)) errs.push(`${m.id}: references missing question ${id}`)
@@ -58,13 +61,14 @@ for (const m of BUILT) {
     const others = Math.max(...lens.filter((_, i) => i !== ci))
     if (lens[ci] === Math.max(...lens)) longest++
     if (lens[ci] > others * 1.6) errs.push(`${q.id}: correct option is ${(lens[ci] / others).toFixed(1)}x the longest distractor (a giveaway)`)
+    else if (lens[ci] > others * 1.2) warns.push(`${q.id}: correct option is ${(lens[ci] / others).toFixed(2)}x the longest distractor`)
   }
   console.log(`${m.id}: ${m.questions.length} questions · tiers 1–5: ${tiers.slice(1).join('/')}`)
 }
 
 const share = longest / Math.max(total, 1)
 console.log(`correct option is the longest in ${longest}/${total} (${Math.round(share * 100)}%)`)
-if (share > 0.45) warns.push('correct option is the longest too often; aim for 45% or less')
+if (share > 0.4) warns.push('correct option is the longest too often; aim for 40% or less')
 
 warns.forEach((w) => console.log('warn  ' + w))
 errs.forEach((e) => console.log('ERROR ' + e))

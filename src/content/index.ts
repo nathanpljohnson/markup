@@ -2,11 +2,22 @@ import type { Module, OutlineDivision, Question } from '../types'
 import { m0 } from './m0'
 import { m1 } from './m1'
 import { m2 } from './m2'
+import { m3 } from './m3'
+import { pa } from './pa'
+import { m4 } from './m4'
+import { m5 } from './m5'
+import { m6 } from './m6'
+import { m7 } from './m7'
+import { m8 } from './m8'
+import { m9 } from './m9'
+import { m10 } from './m10'
+import { m11 } from './m11'
 
 export { PASSAGES } from './passages'
 
-export const BUILT: Module[] = [m0, m1, m2]
+export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11]
 export const MODULES = BUILT
+export const TRACK2: Module[] = [pa]
 
 export const QUESTIONS: Record<string, Question> = Object.fromEntries(
   BUILT.flatMap((m) => m.questions.map((q) => [q.id, q])),
@@ -32,20 +43,20 @@ export const OUTLINE: OutlineDivision[] = [
       {
         title: 'TITLE II—WHO MUST DO WHAT',
         items: [
-          { id: 'm3', label: 'Sec. 3', title: 'Operative words: shall, may, must, should' },
-          { id: 'm4', label: 'Sec. 4', title: 'Actors, agencies, and how they relate' },
-          { id: 'm5', label: 'Sec. 5', title: 'Definitions' },
-          { id: 'm6', label: 'Sec. 6', title: 'Time' },
-          { id: 'm7', label: 'Sec. 7', title: 'Logic and grammar traps' },
-          { id: 'm8', label: 'Sec. 8', title: 'Which provision wins' },
-          { id: 'm9', label: 'Sec. 9', title: 'Cross-references and citations' },
+          { id: 'm3', label: 'Sec. 3', title: 'Operative words: shall, may, must, should', built: true },
+          { id: 'm4', label: 'Sec. 4', title: 'Actors, agencies, and how they relate', built: true },
+          { id: 'm5', label: 'Sec. 5', title: 'Definitions', built: true },
+          { id: 'm6', label: 'Sec. 6', title: 'Time', built: true },
+          { id: 'm7', label: 'Sec. 7', title: 'Logic and grammar traps', built: true },
+          { id: 'm8', label: 'Sec. 8', title: 'Which provision wins', built: true },
+          { id: 'm9', label: 'Sec. 9', title: 'Cross-references and citations', built: true },
         ],
       },
       {
         title: 'TITLE III—AMENDING EXISTING LAW',
         items: [
-          { id: 'm10', label: 'Sec. 10', title: 'Amendments I: cut-and-bite' },
-          { id: 'm11', label: 'Sec. 11', title: 'Amendments II: the boss level' },
+          { id: 'm10', label: 'Sec. 10', title: 'Amendments I: cut-and-bite', built: true },
+          { id: 'm11', label: 'Sec. 11', title: 'Amendments II: the boss level', built: true },
         ],
       },
       {

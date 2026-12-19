@@ -18,7 +18,7 @@ export const m0: Module = {
       id: 'measures',
       title: 'Only two kinds of measures become law',
       body: [
-        'Congress passes six kinds of things. Only **bills** (H.R., S.) and **joint resolutions** (H.J.Res., S.J.Res.) go to the President and can become law. There is no legal difference between a law that started as a bill and one that started as a joint resolution.',
+        'Congress uses four forms of legislation, each of which can originate in either chamber. Only **bills** (H.R., S.) and **joint resolutions** (H.J.Res., S.J.Res.) go to the President and can become law. There is no legal difference between a law that started as a bill and one that started as a joint resolution.',
         '- Concurrent resolutions (H.Con.Res., S.Con.Res.) pass both chambers but are never presented to the President. Use: the budget resolution, adjournments of more than three days, sense-of-Congress statements.',
         '- Simple resolutions (H.Res., S.Res.) act only in one chamber. Use: House special rules, chamber rules, commemorations.',
         '- One exception to remember: a joint resolution proposing a constitutional amendment skips the President and goes to the states.',
@@ -30,7 +30,7 @@ export const m0: Module = {
       title: 'Bill, Act, Public Law, Statutes at Large',
       p: 'tid-top',
       body: [
-        'Once a bill passes its first chamber, the printed text is headed "An Act". When signed, it gets a **Public Law number**: {Public Law 119–12} is the 12th public law enacted by the 119th Congress, numbered in order of enactment.',
+        'Once a bill passes its first chamber, the printed text is headed "An Act". Once enacted as a public law, it gets a **Public Law number**: {Public Law 119–12} is the 12th public law enacted by the 119th Congress, numbered in order of enactment.',
         'Each law is first printed alone as a **slip law**, then compiled in the **Statutes at Large** by volume and page: {139 Stat. 55} is volume 139, page 55.',
         'Neither the slip law nor the Statutes at Large is updated when later laws amend it. They show the text as enacted, frozen.',
       ],
@@ -43,9 +43,9 @@ export const m0: Module = {
       hl: [1, 2, 3],
       body: [
         'The U.S. Code arranges current law by subject in 54 titles, and the Law Revision Counsel updates it as laws change. A single Act gets scattered across it.',
-        '- Amendments to an existing Act change that Act\'s Code section. TAKE IT DOWN sec. 2 rewrote 47 U.S.C. 223.',
+        '- Amendments to an existing Act change that Act\'s Code section. TAKE IT DOWN sec. 2 amended 47 U.S.C. 223.',
         '- Freestanding sections that do not amend anything are often placed in a **note** under a related section: {47 USC 223a note}. A note can be real, binding law. It is not commentary just because it is called a note.',
-        'The margin notes in the slip law (the {<<NOTE: …>>} text) tell you where each section went.',
+        'The margin notes in the slip law (the {<<NOTE: …>>} text) can point to related Code sections or notes. Use the Code and classification tables to confirm placement.',
       ],
       check: 'm0.c3',
     },
@@ -70,7 +70,7 @@ export const m0: Module = {
         '- IH / IS: introduced. The header says "A BILL".',
         '- RH / RS: reported by committee, often with the committee\'s changes.',
         '- EH / ES: engrossed, as passed by the first chamber. Now headed "AN ACT".',
-        '- ENR: enrolled, the identical text both chambers passed, sent to the President. Not law until signed (or the 10-day clock runs out while Congress is in session).',
+        '- ENR: enrolled, the identical text both chambers passed, sent to the President. Enrollment does not enact it. It can become law by signature, veto override, or after 10 days without a return (Sundays excepted), provided adjournment does not prevent return.',
         'A bill keeps its number in the other chamber. S. 146 stayed S. 146 in the House.',
       ],
       check: 'm0.c5',
@@ -92,6 +92,7 @@ export const m0: Module = {
   drill: [
     'm0.d1', 'm0.d2', 'm0.d3', 'm0.d4', 'm0.d15', 'm0.d5', 'm0.d8', 'm0.d7',
     'm0.d6', 'm0.d12', 'm0.d9', 'm0.d10', 'm0.d14', 'm0.d13', 'm0.d11', 'm0.d16',
+    'm0.d17', 'm0.d18', 'm0.d19', 'm0.d20', 'm0.d21', 'm0.d22', 'm0.d23', 'm0.d24',
   ],
   gauntlet: ['m0.g1', 'm0.g2', 'm0.g3', 'm0.g4', 'm0.g5', 'm0.g6', 'm0.g7', 'm0.g8', 'm0.g9', 'm0.g10'],
   questions: [
@@ -100,7 +101,7 @@ export const m0: Module = {
       id: 'm0.c1', tier: 2, concept: 'measures',
       ask: 'Which of these can become law if it passes both chambers and is signed?',
       opts: [
-        { t: 'H.J.Res. 41, making continuing appropriations', ok: true, why: 'Joint resolutions are presented to the President and become law exactly like bills.' },
+        { t: 'An H.J.Res. making continuing appropriations', ok: true, why: 'Joint resolutions are presented to the President and become law exactly like bills.' },
         { t: 'H.Con.Res. 14, the budget resolution', why: 'Concurrent resolutions are never presented to the President, so they cannot become law. The budget resolution binds only Congress\'s internal procedures.' },
         { t: 'S.Res. 77, adopted by a recorded vote', why: 'A simple resolution acts only within one chamber. A recorded vote does not change that.' },
         { t: 'H.Res. 5, the House rules package', why: 'House rules are adopted by simple resolution and govern only the House.' },
@@ -130,10 +131,10 @@ export const m0: Module = {
       id: 'm0.c4', tier: 3, concept: 'positive', p: 'tid-top', hl: [5],
       ask: 'Why does the Act amend {Section 223 of the Communications Act of 1934 (47 U.S.C. 223)} instead of simply "section 223 of title 47, United States Code"?',
       opts: [
-        { t: 'Title 47 is not positive law, so the Communications Act is the law; the U.S.C. cite is a finding aid', ok: true, why: 'For non-positive-law titles, you amend the underlying Act and give the Code location in parentheses.' },
-        { t: 'Title 47 is positive law, so the Act must be named first', why: 'Backwards. For positive-law titles, bills amend the Code directly ("section X of title 18, United States Code").' },
-        { t: 'It is only a style preference; both forms do the same thing', why: 'The form tracks which text is legally authoritative. It is not interchangeable.' },
-        { t: 'The Communications Act was repealed, so the Code is all that is left', why: 'If the Act were repealed there would be nothing to amend. The Act is very much in force.' },
+        { t: 'Title 47 is not positive law, so the Act is the law and the U.S.C. cite only locates it', ok: true, why: 'For non-positive-law titles, you amend the underlying Act and give the Code location in parentheses.' },
+        { t: 'Title 47 is positive law, so the Act must be named first and the Code cite comes second', why: 'Backwards. For positive-law titles, bills amend the Code directly ("section X of title 18, United States Code").' },
+        { t: 'It is only a style preference; both forms do the same thing and carry the same authority', why: 'The form tracks which text is legally authoritative. It is not interchangeable.' },
+        { t: 'The Communications Act was repealed, so the Code is all that is left to amend', why: 'If the Act were repealed there would be nothing to amend. The Act is very much in force.' },
       ],
     },
     {
@@ -173,7 +174,7 @@ export const m0: Module = {
       ask: 'Stopgap funding to keep the government open is usually a joint resolution. Why does the type matter?',
       opts: [
         { t: 'It is presented to the President and becomes law, so it can provide money', ok: true, why: 'Only law can appropriate. A joint resolution is law-making; a concurrent or simple resolution is not.' },
-        { t: 'Joint resolutions skip the President, so they can pass faster', why: 'Only joint resolutions proposing constitutional amendments skip the President. A CR must be signed.' },
+        { t: 'Joint resolutions skip the President, so they can pass faster', why: 'Only joint resolutions proposing constitutional amendments skip the President. A CR must be enacted.' },
         { t: 'Joint resolutions need only one chamber, which helps beat a shutdown deadline', why: 'That describes a simple resolution. A joint resolution needs both chambers.' },
         { t: 'Bills cannot appropriate, so a joint resolution is required', why: 'Regular appropriations are bills. Either form can appropriate; CRs are just traditionally joint resolutions.' },
       ],
@@ -183,8 +184,8 @@ export const m0: Module = {
       ask: 'Which joint resolution is **not** presented to the President?',
       opts: [
         { t: 'One proposing a constitutional amendment', ok: true, why: 'After two-thirds of each chamber, it goes to the states for ratification instead.' },
-        { t: 'A Congressional Review Act disapproval of an agency rule', why: 'CRA resolutions must be signed (or passed over a veto) to void the rule.' },
-        { t: 'A continuing resolution', why: 'CRs become law only when signed.' },
+        { t: 'A Congressional Review Act disapproval of an agency rule', why: 'A CRA disapproval resolution must be enacted to have legal effect.' },
+        { t: 'A continuing resolution', why: 'CRs are presented to the President.' },
         { t: 'A debt-limit increase', why: 'Debt-limit joint resolutions are law-making and need the President.' },
       ],
     },
@@ -192,8 +193,8 @@ export const m0: Module = {
       id: 'm0.d4', tier: 3, concept: 'numbers',
       ask: 'Public Law 117–167 is the CHIPS and Science Act. Which statement must be true?',
       opts: [
-        { t: 'It was enacted during the 117th Congress, after Public Law 117–166', ok: true, why: 'Public Law numbers run in order of enactment within each Congress.' },
-        { t: 'It was the 167th bill introduced in the 117th Congress', why: 'Introductions get bill numbers (H.R., S.), not Public Law numbers.' },
+        { t: 'It was enacted in the 117th Congress, after Public Law 117–166', ok: true, why: 'Public Law numbers run in order of enactment within each Congress.' },
+        { t: 'It was the 167th bill introduced in the 117th Congress overall', why: 'Introductions get bill numbers (H.R., S.), not Public Law numbers.' },
         { t: 'It was enacted in 2017', why: 'The 117th Congress sat in 2021–2022. Congress numbers are not years.' },
         { t: 'It appears in title 117 of the U.S. Code', why: 'There is no title 117. Its sections are spread across many Code titles.' },
       ],
@@ -250,9 +251,9 @@ export const m0: Module = {
     },
     {
       id: 'm0.d10', tier: 5, concept: 'versions',
-      ask: 'The text in front of you is headed "AN ACT", shows "S. 146" at the top, and has no Public Law number. What is it most likely?',
+      ask: 'The text is headed "AN ACT" and says "Passed the Senate February 13, 2025" on the back, with no House passage or enrollment attestation. Which printing is it?',
       opts: [
-        { t: 'The Senate-passed (engrossed) text', ok: true, why: 'A bill is printed as "An Act" once it passes its first chamber, long before it becomes law.' },
+        { t: 'The Senate-passed (engrossed) text', ok: true, why: 'The Senate passage endorsement identifies the engrossed text. The heading also appears on enrolled text.' },
         { t: 'The enacted law, as signed by the President', why: 'Enacted law carries a Public Law number. "An Act" alone does not mean enacted.' },
         { t: 'The introduced bill as printed for referral', why: 'An introduced bill is headed "A BILL".' },
         { t: 'A Senate committee report', why: 'Reports are numbered S. Rept. and are not headed "An Act".' },
@@ -263,19 +264,19 @@ export const m0: Module = {
       ask: 'A bill passed the Senate in December of a Congress\'s second session. The House never acted. In January a new Congress convenes. What happens to the bill?',
       opts: [
         { t: 'It is dead. It must be reintroduced and pass both chambers again', ok: true, why: 'Measures not enacted by the end of a Congress expire. Treaties are the exception; bills are not.' },
-        { t: 'The House can pass it in the new Congress and send it to the President', why: 'Senate passage does not carry over. The new Congress has no record of it.' },
-        { t: 'It carries over automatically because it passed one chamber', why: 'Nothing carries over between Congresses except pending treaties.' },
+        { t: 'The House can pass it in the new Congress and send it to the President', why: 'Senate passage does not carry over. The previous vote counts only in the Congress that took it.' },
+        { t: 'It carries over automatically because it passed one chamber', why: 'Passing one chamber does not preserve a bill for the next Congress.' },
         { t: 'It becomes law if the House does not act within 10 days', why: 'The 10-day rule is about the President after presentment, not the other chamber.' },
       ],
     },
     {
-      id: 'm0.d12', tier: 2, concept: 'code', p: 'tid-history',
-      ask: 'Which source shows most directly where each section of a new public law was placed in the U.S. Code?',
+      id: "m0.d12", tier: 2, concept: "code", p: "tid-history",
+      ask: "The slip law gives a Code locator for section 3. Which placement should you expect the classification tables to confirm?",
       opts: [
-        { t: 'The slip law\'s margin notes', ok: true, why: 'Slip laws carry these location notes for each section.' },
-        { t: 'The CBO cost estimate', why: 'CBO estimates budget effects. It does not track Code placement.' },
-        { t: 'The Congressional Record for the day of final passage', why: 'The Record covers floor proceedings, not codification.' },
-        { t: 'The Statement of Administration Policy', why: 'A SAP states the White House position on a pending bill.' },
+        { t: "A note to 47 U.S.C. 223a", ok: true, why: "The locator beside section 3 specifies the note after section 223a. The classification tables can confirm its placement." },
+        { t: "The numbered text of 47 U.S.C. 223a", why: "The locator includes “note,” which distinguishes the placement from the section itself." },
+        { t: "A note to 47 U.S.C. 223", why: "The slip law gives this locator for section 5, the severability clause." },
+        { t: "A note to 47 U.S.C. 609", why: "The slip law gives this locator for section 1, the short title." },
       ],
     },
     {
@@ -303,9 +304,9 @@ export const m0: Module = {
       ask: '{139 Stat. 55} means:',
       opts: [
         { t: 'Volume 139 of the Statutes at Large, page 55', ok: true, why: 'Stat. cites are volume and page.' },
-        { t: 'Title 139, section 55 of the Code', why: 'There is no title 139. Stat. is a different publication from the Code.' },
-        { t: 'The 139th Congress, 55th law', why: 'That would be a Public Law number, written 139–55.' },
-        { t: 'Statute 139, paragraph 55', why: 'The Statutes at Large are cited by volume and page, not statute and paragraph.' },
+        { t: 'Title 139, section 55 of the United States Code', why: 'There is no title 139. Stat. is a different publication from the Code.' },
+        { t: 'The 139th Congress, 55th law enacted that Congress', why: 'That would be a Public Law number, written 139–55.' },
+        { t: 'Statute 139, paragraph 55 of the session laws', why: 'The Statutes at Large are cited by volume and page, not statute and paragraph.' },
       ],
     },
     {
@@ -319,10 +320,91 @@ export const m0: Module = {
       ],
     },
 
+    {
+      id: 'm0.d17', tier: 3, concept: 'measures', p: 'initiative-defs-act', hl: [3],
+      ask: "A draft cover memo calls section 5001 a separate bill because it gives Division E its own title. Which correction fits the text?",
+      opts: [
+        { t: "It names a division within the enacted measure", ok: true, why: "The division can have a short title without being its own legislative vehicle." },
+        { t: "It makes Division E a joint resolution", why: "A citation name cannot change an enacted division into a different measure type." },
+        { t: "It enrolls Division E for separate presentment", why: "The provision assigns a name, not any procedure." },
+        { t: "It creates a new measure of the same Congress", why: "The named division remains part of the public law on the source label." },
+      ],
+    },
+    {
+      id: 'm0.d18', tier: 3, concept: 'numbers', p: 'ndaa-redesignation', hl: [1, 2],
+      ask: "A colleague says the reference to section 631 identifies another public law. What does it identify here?",
+      opts: [
+        { t: "An earlier section of the same Act", ok: true, why: "The instruction accounts for an amendment earlier in this Act before directing another." },
+        { t: "A public law whose law number is 631", why: "The text uses section with no separate law number or named Act for the reference." },
+        { t: "Section 631 of title 10", why: "The Code target is section 1059 of title 10. Section 631 is the earlier amendatory section." },
+        { t: "A prior bill version numbered 631", why: "Section numbering does not identify the printing." },
+      ],
+    },
+    {
+      id: 'm0.d19', tier: 4, concept: 'code', p: 'initiative-defs-code', hl: [2, 4],
+      ask: "What accounts for the Code version’s reference to section 9414(a) rather than the enactment’s section 5104(a)?",
+      opts: [
+        { t: "The Code reference points to the classified location of the same provision", ok: true, why: "The Code presents the text by subject and substitutes the corresponding Code citation here." },
+        { t: "A new bill with a lower number was introduced later", why: "These are two locations for the same provision, not two bills." },
+        { t: "The Code reference creates another committee", why: "Both texts refer to the National Advisory Committee." },
+        { t: "The Code quotation proves that the underlying division was repealed", why: "A changed locator can reflect classification without repeal." },
+      ],
+    },
+    {
+      id: 'm0.d20', tier: 4, concept: 'positive', p: 'ndaa-redesignation', hl: [2, 4],
+      ask: "Why is this amendment directed straight at section 1059 of title 10?",
+      opts: [
+        { t: "Title 10 is positive law and its numbered text is the amendment target", ok: true, why: "The instruction directly names the title and section." },
+        { t: "The NDAA makes every defense provision positive law automatically", why: "Positive-law status attaches to enacted Code titles, not the topic of the bill." },
+        { t: "Earlier amendments convert a Code title to positive law", why: "The reference to section 631 tells the reader to incorporate an earlier edit first." },
+        { t: "The statute places this language in an editorial note", why: "The instruction changes the section’s numbered text." },
+      ],
+    },
+    {
+      id: 'm0.d21', tier: 3, concept: 'versions', p: 'tid-history', hl: [7, 8, 9],
+      ask: "Which printing would give the Senate text immediately after the February 13 passage identified here?",
+      opts: [
+        { t: "The ES print of S. 146", ok: true, why: "This is the Senate-engrossed version following that vote." },
+        { t: "The RS print of S. 146", why: "Reporting precedes the Senate floor passage in the scenario." },
+        { t: "The ENR print of S. 146", why: "Enrollment comes after both chambers agree." },
+        { t: "The RH print of H.R. 633", why: "That file concerns a different measure." },
+      ],
+    },
+    {
+      id: 'm0.d22', tier: 4, concept: 'history', p: 'tid-history', hl: [6, 7, 8],
+      ask: "A House report seems to describe a Senate debate. Which record should you check for attribution of the floor remarks?",
+      opts: [
+        { t: "The Congressional Record entry for February 13", ok: true, why: "The cited history gives that date for Senate consideration." },
+        { t: "The Congressional Record entry for April 28", why: "That is the date of House consideration in the same note." },
+        { t: "The House report’s heading alone", why: "A committee report is a separate record from Senate floor remarks." },
+        { t: "The Code entry for the Act’s short title", why: "Its filing location does not record who spoke." },
+      ],
+    },
+    {
+      id: 'm0.d23', tier: 4, concept: 'code', p: 'chips-nist-authorization', hl: [1, 3],
+      ask: "Which source is most direct for verifying the exact amount as enacted, even if a later law amended it?",
+      opts: [
+        { t: "The § 10211 text in the slip law", ok: true, why: "The excerpt’s enactment source preserves the original authorized amount." },
+        { t: "A current Code compilation alone", why: "A current compilation may incorporate later changes." },
+        { t: "The latest introduced print referring to § 10211", why: "A later proposal does not preserve the enacted text as its governing version." },
+        { t: "An explanatory statement accompanying later appropriations", why: "It addresses another measure and may report a different amount." },
+      ],
+    },
+    {
+      id: "m0.d24", tier: 4, concept: "positive",
+      ask: "The definition is borrowed from § 1513 of Public Law 117–263. The accompanying Code locator is “10 U.S.C. 4001 note.” Where should you look in the Code?",
+      opts: [
+        { t: "A statutory note to 10 U.S.C. § 4001", ok: true, why: "The locator places the borrowed text in the notes associated with that section." },
+        { t: "The numbered text of 10 U.S.C. § 4001", why: "The citation would lack “note” if it pointed to the numbered section itself." },
+        { t: "A note preceding 10 U.S.C. § 4001", why: "A locator for a preceding note would specify that placement." },
+        { t: "The numbered text of 10 U.S.C. § 1513", why: "Section 1513 is the section number in the source Act. The accompanying Code locator supplies a different number." },
+      ],
+    },
+
     // Gauntlet
     {
       id: 'm0.g1', tier: 3, concept: 'measures',
-      ask: 'The House adopts H.Res. 812 condemning a foreign government\'s AI export policy. What legal effect does it have outside the House?',
+      ask: 'Suppose the House adopts a simple resolution condemning a foreign government’s SI export policy. What legal effect does it have outside the House?',
       opts: [
         { t: 'None. A simple resolution speaks only for the House', ok: true, why: 'Simple resolutions are not presented to the President and bind no one outside the chamber.' },
         { t: 'It becomes law upon adoption', why: 'Nothing becomes law without both chambers and presentment (or a veto override).' },
@@ -334,20 +416,20 @@ export const m0: Module = {
       id: 'm0.g2', tier: 4, concept: 'positive',
       ask: 'A bill says {Section 605 of the Fair Credit Reporting Act (15 U.S.C. 1681c) is amended…}. What does the parenthetical do?',
       opts: [
-        { t: 'It tells you where the section sits in the Code. The Act itself is what is amended', ok: true, why: 'Title 15 is not positive law, so the FCRA is the law. The cite is a finding aid.' },
-        { t: 'It names a second provision that is also amended', why: 'Both cites refer to the same provision, once by Act section and once by Code location.' },
-        { t: 'It makes the Code version legally controlling', why: 'A finding aid changes nothing about authority.' },
-        { t: 'It identifies the regulation that implements section 605', why: 'Regulations are cited to the C.F.R., not the U.S.C.' },
+        { t: 'It locates the section in the Code; the Act itself is what is amended', ok: true, why: 'Title 15 is not positive law, so the FCRA is the law. The cite is a finding aid.' },
+        { t: 'It names a second provision, in title 15, that is also amended', why: 'Both cites refer to the same provision, once by Act section and once by Code location.' },
+        { t: 'It makes the Code version, rather than the Act, legally controlling', why: 'A finding aid changes nothing about authority.' },
+        { t: 'It identifies the agency regulation that implements section 605', why: 'Regulations are cited to the C.F.R., not the U.S.C.' },
       ],
     },
     {
-      id: 'm0.g3', tier: 5, concept: 'versions',
-      ask: 'You have the enrolled version (ENR) of a bill. Which is true?',
+      id: "m0.g3", tier: 5, concept: "versions",
+      ask: "An invented file log shows “ENR posted June 3” and “President signed June 10.” Which conclusion follows from the two entries?",
       opts: [
-        { t: 'Both chambers passed it; it is not law yet', ok: true, why: 'Enrollment is the last step before the President acts.' },
-        { t: 'It is law; enrollment happens after signature', why: 'Enrollment precedes presentment. After signature it becomes a Public Law.' },
-        { t: 'It is the House-passed text only', why: 'House-passed text is engrossed (EH). Enrolled text is what both chambers agreed to.' },
-        { t: 'It can still be changed by a conference committee', why: 'By enrollment, the chambers have already resolved their differences. A correction would need a concurrent resolution.' },
+        { t: "The June 3 print shows the agreed text. The June 10 action establishes enactment.", ok: true, why: "Enrollment captures the text agreed to by Congress. The later signature establishes that it became law." },
+        { t: "The June 3 print establishes enactment. The June 10 action starts codification.", why: "Enrollment alone leaves presidential action pending." },
+        { t: "The June 3 print shows first-chamber agreement. The June 10 action completes enrollment.", why: "An enrolled print follows agreement by both chambers. Signature is a separate event." },
+        { t: "The June 3 print shows the agreed text. The June 10 action establishes Code placement.", why: "The signature establishes enactment. The action log does not show classification." },
       ],
     },
     {
@@ -355,19 +437,19 @@ export const m0: Module = {
       ask: 'GovInfo file {BILLS-119s146es} is:',
       opts: [
         { t: 'S. 146 as passed by the Senate (engrossed)', ok: true, why: 'es = engrossed in Senate.' },
-        { t: 'S. 146 as enrolled', why: 'Enrolled is enr.' },
-        { t: 'S. 146 as reported in the Senate', why: 'Reported in Senate is rs.' },
-        { t: 'An executive summary of S. 146', why: 'GovInfo version codes are status codes, not summaries.' },
+        { t: 'S. 146 as enrolled and presented to the President', why: 'Enrolled is enr.' },
+        { t: 'S. 146 as reported in the Senate by committee', why: 'Reported in Senate is rs.' },
+        { t: 'An executive summary of S. 146 posted on GovInfo', why: 'GovInfo version codes are status codes, not summaries.' },
       ],
     },
     {
-      id: 'm0.g5', tier: 5, concept: 'positive',
-      ask: 'Which citation, as written in a bill, signals that the cited Code title has been enacted as positive law?',
+      id: "m0.g5", tier: 5, concept: "positive",
+      ask: "The Office of the Law Revision Counsel confirms title 10 is positive law. Which target wording is standard when directly amending its existing § 4001?",
       opts: [
-        { t: '"section 1001 of title 18, United States Code"', ok: true, why: 'Drafters cite positive-law titles directly as the Code.' },
-        { t: '"section 230 of the Communications Act of 1934 (47 U.S.C. 230)"', why: 'Act-name-plus-parenthetical is the non-positive-law form.' },
-        { t: '"(15 U.S.C. 9401 note)"', why: 'A note cite says where text sits, not whether the title is positive law.' },
-        { t: '"Public Law 116–283"', why: 'Citing a Public Law number suggests the provision may not be in the Code text at all.' },
+        { t: "“Section 4001 of title 10, United States Code”", ok: true, why: "An amendment to a positive-law title ordinarily identifies the numbered Code section directly." },
+        { t: "“Section 4001 of the authorizing Act (10 U.S.C. 4001)”", why: "This form targets an underlying Act and uses the Code citation as a locator. The scenario calls for a direct Code amendment." },
+        { t: "“The statutory note to section 4001 of title 10”", why: "A note citation targets text associated with the section rather than its numbered text." },
+        { t: "“The heading of chapter 301 of title 10”", why: "A chapter-heading amendment does not change the section’s substantive text." },
       ],
     },
     {
@@ -385,7 +467,7 @@ export const m0: Module = {
       ask: 'To let one chamber adjourn for more than three days, Congress uses a:',
       opts: [
         { t: 'Concurrent resolution', ok: true, why: 'Article I requires the other chamber\'s consent; both chambers adopt a concurrent resolution, with no presentment.' },
-        { t: 'Joint resolution', why: 'Joint resolutions are for law-making. Adjournment needs only the two chambers.' },
+        { t: 'Joint resolution of Congress', why: 'Joint resolutions are for law-making. Adjournment needs only the two chambers.' },
         { t: 'Simple resolution', why: 'A simple resolution cannot bind the other chamber, and the Constitution requires its consent.' },
         { t: 'Bill', why: 'Adjournment is an internal matter of the two chambers, not law.' },
       ],
@@ -394,9 +476,9 @@ export const m0: Module = {
       id: 'm0.g8', tier: 4, concept: 'history',
       ask: 'A colleague says: "That bill passed the House last Congress, so we just need the Senate to pass it now." What is wrong?',
       opts: [
-        { t: 'Bills die at the end of a Congress; it must be reintroduced and pass both chambers again', ok: true, why: 'Every Congress starts fresh. Earlier passage helps politically, not procedurally.' },
-        { t: 'Nothing, as long as the Senate acts within its first session', why: 'There is no grace period across Congresses.' },
-        { t: 'The Senate can pass it only if the House reaffirms by unanimous consent', why: 'There is no reaffirmation procedure. The bill no longer exists.' },
+        { t: 'Bills die when a Congress ends, so it must be reintroduced and pass both again', ok: true, why: 'Every Congress starts fresh. Earlier passage helps politically, not procedurally.' },
+        { t: 'Nothing, as long as the Senate acts within the first session of the new Congress', why: 'There is no grace period across Congresses.' },
+        { t: 'The Senate can pass it only if the House reaffirms it by unanimous consent first', why: 'There is no reaffirmation procedure. The bill no longer exists.' },
         { t: 'It needs only a new House committee report', why: 'A report does not revive a dead bill.' },
       ],
     },
@@ -404,7 +486,7 @@ export const m0: Module = {
       id: 'm0.g9', tier: 4, concept: 'history',
       ask: 'How much weight should you give H. Rept. 119–82 when reading the TAKE IT DOWN Act?',
       opts: [
-        { t: 'Nonbinding context, useful only where H.R. 633 and S. 146 match', ok: true, why: 'Committee reports are legislative history. A report on a companion only speaks to identical language.' },
+        { t: 'Nonbinding context that should be checked against S. 146', ok: true, why: 'Committee reports are legislative history. Compare the provision in the report with the enacted text before relying on that explanation.' },
         { t: 'Binding, because the law\'s legislative history note lists it', why: 'Committee reports are never part of the enacted text.' },
         { t: 'It is the conference report, so it is the most authoritative source', why: 'There was no conference. This is a standard committee report on the House companion.' },
         { t: 'None. Courts never consult reports on companion bills', why: 'Courts and agencies do consult companion reports, cautiously.' },

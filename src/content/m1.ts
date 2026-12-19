@@ -20,8 +20,8 @@ export const m1: Module = {
       p: 'tid-is-head',
       body: [
         'Top to bottom: Congress and session, bill number, long title, chamber, date of introduction, then one sentence naming the sponsor, the original cosponsors in parentheses, and the referral.',
-        '{Mr. Cruz (for himself, Ms. Klobuchar, …) introduced the following bill}: the name outside the parentheses is the **sponsor**. Everyone inside is an **original cosponsor**. Cosponsors who sign on later are not listed here.',
-        '{read twice and referred to the Committee on Commerce, Science, and Transportation}: Senate bills are formally "read twice" before referral. The committee named is where the bill now sits.',
+        '{Mr. Cruz (for himself, Ms. Klobuchar, …) introduced the following bill}: the name outside the parentheses is the **sponsor**. After the reference to the sponsor himself, the named senators are **original cosponsors**. Cosponsors who sign on later are not listed here.',
+        '{read twice and referred to the Committee on Commerce, Science, and Transportation}: Senate bills are formally "read twice" before referral. The committee named received the bill at introduction.',
         'The long title ("To require covered platforms…, and for other purposes") describes the bill. It is not operative, and "for other purposes" warns that the bill may do more than the title says.',
       ],
       check: 'm1.c1',
@@ -43,7 +43,7 @@ export const m1: Module = {
       p: 'pr-body',
       hl: [1, 2, 3, 4],
       body: [
-        '{Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled} is the **enacting clause**, required by law (1 U.S.C. 101). Striking it kills the bill, which is why a motion to "strike the enacting clause" exists in the House.',
+        '{Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled} is the **enacting clause**, required by law (1 U.S.C. 101). If the House agrees to a recommendation to strike the enacting clause, the bill is rejected.',
         'Joint resolutions use a resolving clause instead: "Resolved by the Senate and House of Representatives…". Simple resolutions begin "Resolved, That".',
         'Section 1 usually gives the **short title**: the name you cite the Act by. A **table of contents** follows in longer bills. It is a map and does not change what the sections mean.',
       ],
@@ -84,7 +84,7 @@ export const m1: Module = {
       body: [
         'Definitions often sit in their own section near the end, scoped by a lead-in: {In this Act:} applies everywhere in the Act; "In this section" or "In this subsection" applies only there. Always check the scope.',
         'A defined term means what the definition says. "Director" here means only the NIST Director, even in a section that never names NIST.',
-        'An **authorization of appropriations** ({There is authorized to be appropriated}) permits funding; it provides no money by itself. Only a later appropriations Act does that.',
+        'An **authorization of appropriations** ({There is authorized to be appropriated}) permits funding; it provides no money by itself. Providing budget authority requires an appropriation.',
         'Other end matter: severability ("If any provision… is held invalid…"), effective dates, and rules of construction ("Nothing in this Act shall be construed…").',
       ],
       check: 'm1.c6',
@@ -94,6 +94,7 @@ export const m1: Module = {
   drill: [
     'm1.d1', 'm1.d2', 'm1.d3', 'm1.d4', 'm1.d5', 'm1.d6', 'm1.d7', 'm1.d8',
     'm1.d9', 'm1.d10', 'm1.d11', 'm1.d12', 'm1.d13', 'm1.d14', 'm1.d15', 'm1.d16',
+    'm1.d17', 'm1.d18', 'm1.d19', 'm1.d20', 'm1.d21', 'm1.d22', 'm1.d23', 'm1.d24',
   ],
   gauntlet: ['m1.g1', 'm1.g2', 'm1.g3', 'm1.g4', 'm1.g5', 'm1.g6', 'm1.g7', 'm1.g8', 'm1.g9', 'm1.g10'],
   questions: [
@@ -164,10 +165,10 @@ export const m1: Module = {
       id: 'm1.d1', tier: 2, concept: 'header', p: 'tid-is-head',
       ask: 'What does "1st Session" in the header tell you?',
       opts: [
-        { t: 'It was introduced during the first year of the 119th Congress', ok: true, why: 'Each Congress has two sessions, roughly one per year. S. 146 came in January 2025.' },
-        { t: 'It was the first bill introduced that session', why: 'That is not what "session" means. Its number, 146, shows other bills came first.' },
-        { t: 'It will get one round of floor debate', why: 'Session has nothing to do with debate rounds.' },
-        { t: 'Its sponsor is in their first term', why: 'The header says nothing about the sponsor\'s seniority.' },
+        { t: 'It was introduced in the first year of the 119th Congress', ok: true, why: 'Each Congress has two sessions, roughly one per year. S. 146 came in January 2025.' },
+        { t: 'It was the first bill introduced in that session of Congress', why: 'That is not what "session" means. Its number, 146, shows other bills came first.' },
+        { t: 'It will get one round of floor debate in each chamber', why: 'Session has nothing to do with debate rounds.' },
+        { t: 'Its sponsor is serving a first term in the Senate', why: 'The header says nothing about the sponsor\'s seniority.' },
       ],
     },
     {
@@ -175,19 +176,19 @@ export const m1: Module = {
       ask: 'A senator cosponsored S. 146 in March 2025. Where do they appear in this header?',
       opts: [
         { t: 'Nowhere. The introduced print lists only original cosponsors', ok: true, why: 'Later cosponsors are tracked on Congress.gov, not added to the introduced text.' },
-        { t: 'At the end of the parenthetical list', why: 'The introduced print is not reprinted when cosponsors are added.' },
-        { t: 'In a separate "additional cosponsors" line', why: 'Introduced prints have no such line.' },
-        { t: 'In the long title', why: 'The long title describes the bill, not its supporters.' },
+        { t: 'At the end of the parenthetical list, after the original cosponsors', why: 'The introduced print is not reprinted when cosponsors are added.' },
+        { t: 'In a separate "additional cosponsors" line after the names', why: 'Introduced prints have no such line.' },
+        { t: 'In the long title, after the statement of purpose', why: 'The long title describes the bill, not its supporters.' },
       ],
     },
     {
-      id: 'm1.d3', tier: 3, concept: 'header', p: 'tid-is-head',
-      ask: 'The long title ends "and for other purposes." What should that tell you as a reader?',
+      id: "m1.d3", tier: 3, concept: "header", p: "tid-is-head",
+      ask: "The long title describes platform removals. What could a reader reasonably report from that title before consulting the bill’s operative sections?",
       opts: [
-        { t: 'The bill may contain provisions the title does not describe, so read the body', ok: true, why: 'It is a catch-all. Never summarize a bill from its title alone.' },
-        { t: 'The bill delegates unspecified purposes to an agency', why: 'It says nothing about delegation.' },
-        { t: 'The title is legally binding on how the bill is read', why: 'Titles may help resolve ambiguity, but cannot override clear text.' },
-        { t: 'The bill is an omnibus', why: 'Very short bills use the phrase too. It signals nothing about size.' },
+        { t: "Platform removals are the subject. The body determines which actions the bill requires.", ok: true, why: "The title describes the measure’s subject and leaves the actual requirements to the bill text." },
+        { t: "The title establishes the required takedown steps. The body supplies their timing.", why: "The title cannot establish which actions the bill actually requires." },
+        { t: "The title establishes every covered provider. The body supplies the available remedies.", why: "The title describes platforms generally. The operative text supplies coverage and remedies." },
+        { t: "The title confines the bill to platform duties. The body supplies exceptions within that limit.", why: "The title’s closing phrase leaves room for other provisions. Scope comes from reading the bill." },
       ],
     },
     {
@@ -205,16 +206,16 @@ export const m1: Module = {
       ask: 'Which is typical of Senate referral practice?',
       opts: [
         { t: 'A bill goes to the one committee with jurisdiction over its predominant subject', ok: true, why: 'The Senate rarely uses multiple referral.' },
-        { t: 'A bill goes to every committee whose jurisdiction it touches', why: 'That describes House practice, which uses "and in addition to" referrals.' },
-        { t: 'The Majority Leader decides with no reference to jurisdiction', why: 'The Parliamentarian advises on referral based on Senate Rule XXV jurisdiction.' },
+        { t: 'A bill goes to every committee whose jurisdiction any of its provisions touches', why: 'That describes House practice, which uses "and in addition to" referrals.' },
+        { t: 'The Majority Leader decides alone, with no reference to committee jurisdiction', why: 'The Parliamentarian advises on referral based on Senate Rule XXV jurisdiction.' },
         { t: 'Senate bills skip committee', why: 'Bills can be placed directly on the calendar, but referral is the norm.' },
       ],
     },
     {
       id: 'm1.d6', tier: 3, concept: 'enacting',
-      ask: 'In House floor action, a successful motion to strike the enacting clause would:',
+      ask: 'If the House agrees to a recommendation to strike the enacting clause, what happens?',
       opts: [
-        { t: 'Kill the bill', ok: true, why: 'Without an enacting clause the bill enacts nothing.' },
+        { t: 'Kill the bill', ok: true, why: 'House rules treat agreement to the recommendation as rejection of the bill.' },
         { t: 'Strike section 1, the short title', why: 'The enacting clause precedes section 1 and is a separate element.' },
         { t: 'Convert the bill into a resolution', why: 'Changing the measure type is not how it works.' },
         { t: 'Delay the vote until the clause is redrafted', why: 'It is a killing motion, not a delay.' },
@@ -231,13 +232,13 @@ export const m1: Module = {
       ],
     },
     {
-      id: 'm1.d8', tier: 4, concept: 'enacting', p: 'pr-body', hl: [3, 4],
-      ask: 'The table of contents lists section 4 as "Pilot program", but section 4 also contains a termination date. Does the table limit section 4 to the pilot\'s creation?',
+      id: "m1.d8", tier: 4, concept: "enacting", p: "pr-body", hl: [9, 10, 11, 12],
+      ask: "A summary reads the heading “Pilot program” to cover every system that meets the Act’s definition. Which clause limits that claim for a system used solely for national security?",
       opts: [
-        { t: 'No. The table is a navigation aid and does not change what a section says', ok: true, why: 'Tables of contents and headings do not override operative text.' },
-        { t: 'Yes. The table controls the scope of each section', why: 'It does not. Read the section itself.' },
-        { t: 'Yes, but only for enacted bills', why: 'Enactment does not change the table\'s role.' },
-        { t: 'Only if the termination conflicts with the title', why: 'There is no conflict to resolve, and the table would not win if there were.' },
+        { t: "Section 4(b), the sole national-security use exception", ok: true, why: "The exception expressly disapplies the testing provision in subsection (a) in this case." },
+        { t: "Section 4(a), the timing rule for testing before deployment", why: "The general rule says when testing occurs for covered systems. The exception determines whether it applies here." },
+        { t: "Section 4(c), the special rule for small agencies", why: "That rule permits joint testing for small agencies. It does not exclude a system based on its purpose." },
+        { t: "Section 4(d), the termination provision", why: "This sets the end of the program. The use-based limit is in subsection (b)." },
       ],
     },
     {
@@ -265,19 +266,19 @@ export const m1: Module = {
       ask: 'An agency has 300 employees. What does subsection (c) let the Director do?',
       opts: [
         { t: 'Conduct that agency\'s required testing jointly with another agency', ok: true, why: 'A special rule changes how the requirement applies; it does not remove it.' },
-        { t: 'Skip testing for that agency', why: 'That would be an exception. Testing is still required; only the method changes.' },
-        { t: 'Require that agency to test its own systems', why: 'The duty stays with the Director.' },
-        { t: 'Nothing; small agencies are outside the pilot', why: 'Nothing excludes them. (c) assumes they are in.' },
+        { t: 'Skip the required testing for that agency during the pilot', why: 'That would be an exception. Testing is still required; only the method changes.' },
+        { t: 'Require that agency to test its own systems without the Director', why: 'The duty stays with the Director.' },
+        { t: 'Nothing; small agencies like this one are outside the pilot program', why: 'Nothing excludes them. (c) assumes they are in.' },
       ],
     },
     {
       id: 'm1.d12', tier: 3, concept: 'operative', p: 'pr-body', hl: [13],
       ask: 'What happens to the pilot program on October 1, 2030?',
       opts: [
-        { t: 'It no longer exists; it terminated on September 30, 2030', ok: true, why: 'Termination dates end the program. Continuing it would require new law.' },
-        { t: 'It continues until funds run out', why: 'The termination date controls, whatever money is left.' },
-        { t: 'It becomes permanent', why: 'Nothing says that. Termination means it ends.' },
-        { t: 'It is renewed for one year automatically', why: 'There is no renewal clause.' },
+        { t: 'It no longer exists; it terminated September 30, 2030', ok: true, why: 'Termination dates end the program. Continuing it would require new law.' },
+        { t: 'It continues until its remaining funds run out', why: 'The termination date controls, whatever money is left.' },
+        { t: 'It becomes permanent once the end date passes', why: 'Nothing says that. Termination means it ends.' },
+        { t: 'It is renewed for one year automatically, through 2031', why: 'There is no renewal clause.' },
       ],
     },
     {
@@ -321,35 +322,116 @@ export const m1: Module = {
       ],
     },
 
+    {
+      id: 'm1.d17', tier: 3, concept: 'header', p: 'ndaa-data-council', hl: [1],
+      ask: "In the displayed excerpt, which heading identifies the immediate grouping containing section 1521?",
+      opts: [
+        { t: "Subtitle C", ok: true, why: "It follows Division A and Title XV and immediately precedes the section." },
+        { t: "Title XV", why: "This is the title containing Subtitle C." },
+        { t: "Division A", why: "The division is a higher grouping." },
+        { t: "The Act’s short title", why: "The section sits under the displayed subtitle rather than an Act-wide short title." },
+      ],
+    },
+    {
+      id: 'm1.d18', tier: 3, concept: 'referral', p: 'tid-is-head',
+      ask: "Which statement could a staffer verify from this introduction line alone?",
+      opts: [
+        { t: "The original referral was to Commerce, Science, and Transportation", ok: true, why: "That is the committee named after the referral language." },
+        { t: "The committee later ordered the bill reported", why: "An introduced print does not record later committee action." },
+        { t: "The House sent it to the committee with the same subject matter", why: "The header records a Senate referral." },
+        { t: "The committee received authority over only one section", why: "The line contains no provision-specific limit." },
+      ],
+    },
+    {
+      id: 'm1.d19', tier: 3, concept: 'enacting', p: 'initiative-defs-act', hl: [1, 2, 3],
+      ask: "What does the sentence under § 5001 accomplish?",
+      opts: [
+        { t: "It provides a citation name for Division E", ok: true, why: "This division fixes the scope of the short title." },
+        { t: "It enacts Division E independently", why: "A short title does not function as an enacting clause." },
+        { t: "It supplies the long title of the entire NDAA", why: "The sentence names the division only." },
+        { t: "It creates the Initiative Office", why: "That institution is addressed in another provision." },
+      ],
+    },
+    {
+      id: 'm1.d20', tier: 4, concept: 'findings', p: 'ndaa-asean-override', hl: [3, 4, 5],
+      ask: "Which phrase grants the Center authority rather than describing the purpose of the partnership?",
+      opts: [
+        { t: "The Center may provide grants", ok: true, why: "The modal in (c) governs paragraph (1)." },
+        { t: "To support United States economic and cultural engagement", why: "This explains the purpose of establishing the Center under (b)." },
+        { t: "To establish a US-ASEAN Center", why: "This describes the aim of the partnership." },
+        { t: "Importance of the US-ASEAN partnership", why: "This identifies what the research is intended to support." },
+      ],
+    },
+    {
+      id: 'm1.d21', tier: 4, concept: 'operative', p: 'chips-nist-report', hl: [2, 3, 4],
+      ask: "Which part gives a content requirement separate from the reporting deadline and recipient list?",
+      opts: [
+        { t: "The minimum contents in paragraphs (1) and (2)", ok: true, why: "Both paragraphs follow the shall include lead-in." },
+        { t: "The six-month deadline for submitting the report", why: "This specifies when the report must be submitted." },
+        { t: "The names of the Senate committees", why: "These identify recipients." },
+        { t: "The reference to the date of enactment", why: "This supplies the deadline’s anchor." },
+      ],
+    },
+    {
+      id: 'm1.d22', tier: 4, concept: 'tail', p: 'nist-construction-appropriation', hl: [2, 3, 4],
+      ask: "Why does this account text actually supply funds, unlike a bare authorization of appropriations?",
+      opts: [
+        { t: "It states an amount appropriated and how long it is available", ok: true, why: "The account paragraph makes money available and the first proviso allocates part of it." },
+        { t: "It cross-references the statute authorizing NIST facilities", why: "A cross-reference to authority does not itself supply budget authority." },
+        { t: "It names construction and repair as the purposes", why: "A purpose statement alone does not supply funds." },
+        { t: "It authorizes the Director to prepare a spending plan", why: "The later plan requirement governs part of the amount already appropriated." },
+      ],
+    },
+    {
+      id: 'm1.d23', tier: 4, concept: 'operative', p: 'chips-disclosure-rule', hl: [1, 2],
+      ask: "An analyst says this section creates a disclosure exemption. Which description matches the operative sentence?",
+      opts: [
+        { t: "It limits reading the title to compel disclosure of already exempt records", ok: true, why: "The exemption comes from the law cited in the sentence." },
+        { t: "It supplies a new exemption for all title IV records", why: "The sentence applies to records already exempt under the cited provision." },
+        { t: "It requires agencies to disclose everything outside the exemption it cites", why: "The displayed rule places a limit on interpretation rather than supplying that mandate." },
+        { t: "It abolishes other disclosure mandates outside the title", why: "The rule of construction is confined to this title." },
+      ],
+    },
+    {
+      id: 'm1.d24', tier: 4, concept: 'tail', p: 'initiative-task-force', hl: [4, 7],
+      ask: "Which phrase makes Task Force the local name used for the body created here?",
+      opts: [
+        { t: "In this section referred to as the Task Force", ok: true, why: "The parenthetical defines the short reference at section scope." },
+        { t: "To investigate the feasibility and advisability", why: "This describes the body’s role, without defining its label." },
+        { t: "In coordination with the Office of Science and Technology Policy", why: "This describes the relationship in establishment." },
+        { t: "Shall establish a task force", why: "This creates the body but does not state how the capitalized term will be used." },
+      ],
+    },
+
     // Gauntlet
     {
       id: 'm1.g1', tier: 3, concept: 'header', p: 'tid-is-head',
       ask: 'How many original cosponsors did S. 146 have?',
       opts: [
-        { t: '19', ok: true, why: 'Count the names inside the parentheses; the sponsor is not a cosponsor.' },
-        { t: '20', why: 'That counts Mr. Cruz, who is the sponsor.' },
+        { t: '18', ok: true, why: 'Count Ms. Klobuchar through Mr. Peters. The reference to Mr. Cruz himself adds no cosponsor.' },
+        { t: '19', why: 'That counts Mr. Cruz, who is the sponsor.' },
         { t: '1', why: 'There are many names in the parentheses.' },
         { t: 'Cannot be told from the header', why: 'Original cosponsors are listed right there.' },
       ],
     },
     {
-      id: 'm1.g2', tier: 4, concept: 'referral', p: 'pr-head',
-      ask: 'What does "for a period to be subsequently determined by the Speaker" govern?',
+      id: "m1.g2", tier: 4, concept: "referral", p: "pr-head",
+      ask: "Which committee’s review period does the referral leave open, and who determines it?",
       opts: [
-        { t: 'How long the additional committee has to consider its provisions', ok: true, why: 'The Speaker can later set a time limit for additional committees.' },
-        { t: 'When the bill must reach the floor', why: 'Floor scheduling is a separate matter, usually through a special rule.' },
-        { t: 'How long the primary committee has to report', why: 'The phrase attaches to the additional referral.' },
-        { t: 'When the bill takes effect', why: 'Effective dates are in the text, not the referral.' },
+        { t: "Oversight and Government Reform, with the period set by the Speaker", ok: true, why: "The time phrase follows the additional referral to that committee and expressly names the Speaker." },
+        { t: "Science, Space, and Technology, with the period set by the Speaker", why: "That is the primary referral. The time phrase follows the additional referral." },
+        { t: "Oversight and Government Reform, with the period set by its chair", why: "The additional committee is correct, but the referral text assigns the decision to the Speaker." },
+        { t: "Both committees, with the period set by their chairs", why: "Both reviews are limited by jurisdiction, but the stated period applies to the additional referral and is set by the Speaker." },
       ],
     },
     {
-      id: 'm1.g3', tier: 4, concept: 'findings',
-      ask: 'An enacted appropriations law contains "It is the sense of Congress that the Department should prioritize AI workforce training." Is the Department bound?',
+      id: "m1.g3", tier: 4, concept: "findings", p: "pr-body", hl: [7, 8, 9, 10, 11],
+      ask: "An agency deploys a covered benefits system with no national-security use. Which duty does this bill impose on the Director if enacted?",
       opts: [
-        { t: 'No. Sense-of-Congress language is nonbinding, even in enacted law', ok: true, why: 'Being in a public law does not change the provision\'s nature.' },
-        { t: 'Yes, because it was enacted', why: 'Enactment does not turn an opinion into a duty.' },
-        { t: 'Yes, because appropriations laws bind agencies', why: 'Appropriations laws bind through their operative terms, not sense language.' },
-        { t: 'Yes, but only for that fiscal year', why: 'It is not binding in any year.' },
+        { t: "Conduct pilot testing before deployment. Publication remains a recommendation.", ok: true, why: "Section 4(a) directs pilot testing, and the exception does not apply. Section 3 expresses a preference about publication." },
+        { t: "Conduct pilot testing before deployment and publish the results.", why: "The testing duty is operative, while the publication language expresses the sense of Congress." },
+        { t: "Publish the results, with pilot testing left to the agency.", why: "Section 3 does not impose a publication duty, and section 4 assigns the pilot duty to the Director." },
+        { t: "Conduct pilot testing after deployment. Publication remains a recommendation.", why: "The publication distinction is right, but the testing duty applies before deployment." },
       ],
     },
     {
