@@ -19,7 +19,12 @@ export type Passage = {
   foot?: string
 }
 
-export type Option = { t: string; ok?: boolean; why: string }
+// `at` lists the passage lines this answer points to (1-based, like `hl`). After the answer, the
+// right option's lines are bracketed on the bill; a wrong pick's lines are bracketed and struck.
+export type Option = { t: string; ok?: boolean; why: string; at?: number[] }
+
+// A margin comment pinned to one line of the concept's passage.
+export type Note = { at: number; t: string; b?: string }
 
 export type Question = {
   id: string
@@ -40,6 +45,7 @@ export type Concept = {
   p?: string
   hl?: number[]
   focus?: Mark[]
+  notes?: Note[]
   check: string
 }
 

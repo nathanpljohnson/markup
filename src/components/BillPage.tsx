@@ -3,12 +3,15 @@ import { inline, MARKS, usedMarks } from '../marks'
 import type { Annot, Mark, Passage } from '../types'
 
 const SOURCE: Record<Passage['source'], string> = {
-  practice: 'Practice text, written for this lesson',
+  practice: 'Practice text',
   enacted: 'Real text, enacted law',
   introduced: 'Real text, introduced bill',
   code: 'Real text, U.S. Code',
   document: 'Real document',
 }
+
+// Lines bracketed on the page after an answer: the right grouping, and the one you picked.
+export type Draw = { right: number[]; wrong?: number[] }
 
 function parse(block: string) {
   const m = block.match(/^(\d|c)\|/)
@@ -31,39 +34,61 @@ export function Legend({ marks }: { marks: Mark[] }) {
   )
 }
 
+function Bracket({ lines, n, ind, tone }: { lines: number[]; n: number; ind: number; tone: 'right' | 'wrong' }) {
+  const first = Math.min(...lines)
+  const last = Math.max(...lines)
+  if (n < first || n > last) return null
+  const part = first === last ? 'only' : n === first ? 'first' : n === last ? 'last' : 'mid'
+  return (
+    <span
+      aria-hidden="true"
+      className={`br br-${tone} br-${part} ${lines.includes(n) ? 'br-tick' : ''}`}
+      style={{ '--at': ind, '--d': n - first } as CSSProperties}
+    />
+  )
+}
+
 export function BillPage({
   p,
   annot = 'full',
   focus,
   hl = [],
   legend = true,
+  source = true,
+  only,
+  draw,
 }: {
   p: Passage
   annot?: Annot
   focus?: Mark[]
   hl?: number[]
   legend?: boolean
+  source?: boolean
+  only?: number[]
+  draw?: Draw
 }) {
   const shown = usedMarks(p.blocks).filter(
     (m) => m === 'i' || m === 'x' || annot === 'full' || (annot === 'focus' && focus?.includes(m)),
   )
+  const depth = (ls: number[]) => Math.min(...ls.map((n) => parse(p.blocks[n - 1]).ind))
   return (
-    <figure className="page-wrap">
-      <figcaption className={`source src-${p.source}`}>
-        <span>{SOURCE[p.source]}</span>
-        <span className="source-label">
-          {p.url ? (
-            <a href={p.url} target="_blank" rel="noreferrer">
-              {p.label}
-            </a>
-          ) : (
-            p.label
-          )}
-        </span>
-      </figcaption>
-      {legend && <Legend marks={shown} />}
+    <figure className="bill">
+      {source && (
+        <figcaption className={`source src-${p.source}`}>
+          <strong>{SOURCE[p.source]}</strong>
+          <span className="source-label">
+            {p.url ? (
+              <a href={p.url} target="_blank" rel="noreferrer">
+                {p.label}
+              </a>
+            ) : (
+              p.label.replace(/^Practice text\.\s*/, '')
+            )}
+          </span>
+        </figcaption>
+      )}
       <div className="page">
-        {p.head && (
+        {p.head && !only && (
           <div className="page-head">
             {p.head.map((h, i) => (
               <p key={i} className={h.startsWith('c|') ? 'c' : ''}>
@@ -76,22 +101,33 @@ export function BillPage({
           {p.blocks.map((b, i) => {
             const { ind, center, text } = parse(b)
             const n = i + 1
+            if (only && !only.includes(n)) return null
+            const right = draw?.right.includes(n)
+            const wrong = !right && draw?.wrong?.includes(n)
+            // A drawn line always shows its enumerator, even in plain-text phases.
+            const on = right || wrong
+            const a: Annot = on && annot === 'none' ? 'focus' : annot
+            const f = on ? [...(annot === 'focus' ? (focus ?? []) : []), 'e' as Mark] : focus
             return (
               <li
                 key={i}
-                className={`${center ? 'c ' : ''}${hl.includes(n) ? 'hl' : ''}`}
+                data-line={n}
+                className={`${center ? 'c ' : ''}${hl.includes(n) && !draw ? 'hl ' : ''}${right ? 'is-right' : wrong ? 'is-wrong' : ''}`}
                 style={{ '--ind': ind } as CSSProperties}
               >
                 <span className="ln" aria-hidden="true">
                   {n}
                 </span>
-                {inline(text, annot, focus)}
+                {draw?.wrong?.length ? <Bracket lines={draw.wrong} n={n} ind={depth(draw.wrong)} tone="wrong" /> : null}
+                {draw?.right.length ? <Bracket lines={draw.right} n={n} ind={depth(draw.right)} tone="right" /> : null}
+                <span className="lt">{inline(text, a, f)}</span>
               </li>
             )
           })}
         </ol>
-        {p.foot && <p className="page-foot">{p.foot}</p>}
+        {p.foot && !only && <p className="page-foot">{p.foot}</p>}
       </div>
+      {legend && <Legend marks={shown} />}
     </figure>
   )
 }

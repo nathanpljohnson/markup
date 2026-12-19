@@ -47,6 +47,9 @@ export const m0: Module = {
         '- Freestanding sections that do not amend anything are often placed in a **note** under a related section: {47 USC 223a note}. A note can be real, binding law. It is not commentary just because it is called a note.',
         'The margin notes in the slip law (the {<<NOTE: …>>} text) can point to related Code sections or notes. Use the Code and classification tables to confirm placement.',
       ],
+      notes: [
+        { at: 2, t: 'A note can be binding', b: 'Section 3 amends nothing, so it was filed as a note under 223a. It is still law.' },
+      ],
       check: 'm0.c3',
     },
     {
@@ -58,6 +61,9 @@ export const m0: Module = {
         'About half the Code\'s titles have been **enacted as positive law**: Congress re-passed the title itself, so the Code text *is* the law. Title 18 (crimes) is one. Bills amend these directly: {section 2256 of title 18, United States Code}.',
         'The other titles are only **prima facie evidence** of the law (1 U.S.C. 204). The underlying Act is the law, so bills amend the Act and add the Code cite as a finding aid: {Section 223 of the Communications Act of 1934 (47 U.S.C. 223)}.',
         'If a non-positive-law Code title and the Statutes at Large disagree, the Statutes at Large wins.',
+      ],
+      notes: [
+        { at: 5, t: 'Amends the Act, not the Code', b: 'Title 47 is not positive law. The Communications Act is the law, and the Code cite is a finding aid.' },
       ],
       check: 'm0.c4',
     },
@@ -84,6 +90,11 @@ export const m0: Module = {
         'The legislative history note at the end of a slip law lists reports, floor action, and related bills. {S. 146 (H.R. 633)} means H.R. 633 was a related bill, usually a **companion** with the same or similar text, introduced in the other chamber.',
         'Here the House committee (Energy and Commerce) reported H.R. 633, but the House then passed the Senate\'s S. 146 instead. So the House report explains a companion, not the exact bill that became law. Check that the texts match before relying on it.',
         'Bills that have not been enacted die when a Congress ends. A new Congress starts from zero.',
+      ],
+      notes: [
+        { at: 5, t: 'The related bill', b: 'H.R. 633 was the House companion.' },
+        { at: 6, t: 'Check the match', b: 'This report explains H.R. 633, not the S. 146 text that became law.' },
+        { at: 9, t: 'What the House passed', b: 'The Senate’s bill, S. 146.' },
       ],
       check: 'm0.c6',
     },

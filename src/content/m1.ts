@@ -47,6 +47,10 @@ export const m1: Module = {
         'Joint resolutions use a resolving clause instead: "Resolved by the Senate and House of Representatives…". Simple resolutions begin "Resolved, That".',
         'Section 1 usually gives the **short title**: the name you cite the Act by. A **table of contents** follows in longer bills. It is a map and does not change what the sections mean.',
       ],
+      notes: [
+        { at: 2, t: 'Short title', b: 'The name you cite the Act by.' },
+        { at: 4, t: 'Table of contents', b: 'A map. It does not change what the sections mean.' },
+      ],
       check: 'm1.c3',
     },
     {
@@ -59,6 +63,10 @@ export const m1: Module = {
         '**Findings** state why Congress is acting. **Sense of Congress** (or "Sense of the Senate") sections state an opinion. Neither creates a duty, and the verb usually gives it away: {should}, not {shall}.',
         'They matter because they show intent and signal politics. Do not read them as requirements. A staffer who reports "the bill requires NIST to publish results" when the only text is a sense-of-Congress section has made a real error.',
         'A sense-of-Congress section in an enacted law still has no binding effect.',
+      ],
+      notes: [
+        { at: 6, t: 'Finding: “should”', b: 'Says why Congress is acting. It creates no duty.' },
+        { at: 8, t: 'Sense of Congress: “should”', b: 'An opinion. It has no binding effect even in an enacted law.' },
       ],
       check: 'm1.c4',
     },
@@ -74,6 +82,12 @@ export const m1: Module = {
         '- A **termination** or **sunset** date ends the program.',
         'Headings help you navigate but cannot override the text under them.',
       ],
+      notes: [
+        { at: 10, t: 'General rule', b: 'Start here, then read the rest before deciding what it does.' },
+        { at: 11, t: 'Exception', b: 'Removes national security systems from the rule in (a).' },
+        { at: 12, t: 'Special rule', b: 'Changes how small agencies are tested. It does not remove the testing.' },
+        { at: 13, t: 'Termination', b: 'The date the program ends.' },
+      ],
       check: 'm1.c5',
     },
     {
@@ -86,6 +100,11 @@ export const m1: Module = {
         'A defined term means what the definition says. "Director" here means only the NIST Director, even in a section that never names NIST.',
         'An **authorization of appropriations** ({There is authorized to be appropriated}) permits funding; it provides no money by itself. Providing budget authority requires an appropriation.',
         'Other end matter: severability ("If any provision… is held invalid…"), effective dates, and rules of construction ("Nothing in this Act shall be construed…").',
+      ],
+      notes: [
+        { at: 15, t: 'Check the scope', b: '“In this Act” reaches every section.' },
+        { at: 17, t: '“Director” is defined', b: 'It means only the NIST Director, even in section 4.' },
+        { at: 19, t: 'Authorizes, does not fund', b: 'This permits funding. Providing the money takes an appropriation.' },
       ],
       check: 'm1.c6',
     },

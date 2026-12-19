@@ -1,107 +1,107 @@
-import { dueCards, useStore, type ModuleProgress } from '../store'
+import { calibration, ICONS, nextOf, statusOf, titleName } from '../progress'
+import { dueCards, useStore } from '../store'
 import { OUTLINE } from '../content'
+import { Dome, type Stone } from './Dome'
+import { Icon, Stat } from './ui'
 
-function status(p?: ModuleProgress) {
-  if (!p) return { cls: '', text: 'Not started' }
-  if (p.passed) return { cls: 'passed', text: `Passed · ${Math.round((p.gauntletBest ?? 0) * 100)}%` }
-  if (p.gauntletBest !== undefined)
-    return { cls: 'progress', text: `Gauntlet best ${Math.round(p.gauntletBest * 100)}% · need 80%` }
-  if (p.drillDone) return { cls: 'progress', text: 'Drill done · gauntlet next' }
-  if (p.lessonDone) return { cls: 'progress', text: 'Lesson done · drill next' }
-  if (p.pretest !== undefined) return { cls: 'progress', text: `Pretest ${Math.round(p.pretest * 100)}%` }
-  return { cls: '', text: 'Not started' }
-}
+const ITEMS = OUTLINE[0].titles.flatMap((t) => t.items)
+const VERB = ['Start', 'Continue', 'Continue', 'Continue'] as const
 
 export function Home({ go }: { go: (h: string) => void }) {
   const s = useStore()
   const due = dueCards(s).length
-  const c = s.calib
-  const sure = c.sureRight + c.sureWrong
-  const next = OUTLINE[0].titles.flatMap((t) => t.items).find((i) => i.built && !s.modules[i.id]?.passed)
+  const cal = calibration(s)
+  const next = nextOf(ITEMS, s)
+  const stones: Stone[] = ITEMS.map((item, n) => ({ item, n, status: statusOf(item, s.modules[item.id]), next: item === next }))
+  const passed = stones.filter((x) => x.status.kind === 'passed').length
+  const up = stones.find((x) => x.next)
 
   return (
-    <main className="home">
-      <header className="masthead">
-        <p className="mast-meta">
-          <span>A course in reading federal bill text</span>
-          <span>Practice edition</span>
-        </p>
-        <h1 className="mast-title">Markup</h1>
-        <p className="mast-long">
-          To teach a fellow to read legislation without help: the structure, the words that do the work, amendments to
-          existing law, and the documents that travel with a bill.
-        </p>
-      </header>
-
-      <section className="desk" aria-label="Your desk">
-        <div className="desk-item">
-          <p className="desk-num">{due}</p>
-          <p className="desk-label">{due === 1 ? 'question due for review' : 'questions due for review'}</p>
-          <button type="button" className="btn primary" onClick={() => go('#review')}>
-            {due ? 'Review now' : 'Mixed practice'}
-          </button>
-        </div>
-        <div className="desk-item">
-          <p className="desk-num">{sure ? `${Math.round((c.sureRight / sure) * 100)}%` : '—'}</p>
-          <p className="desk-label">right when you said "I'm sure"</p>
-          <p className="desk-note">
-            {sure < 10
-              ? 'Calibration shows up after a few answers.'
-              : c.sureRight / sure < 0.85
-                ? 'You are overconfident somewhere. Your confident misses come first in review.'
-                : 'Your confidence is earned.'}
-          </p>
-        </div>
-        <div className="desk-item">
-          <p className="desk-num">{next ? next.label.replace('Sec. ', '§ ') : '✓'}</p>
-          <p className="desk-label">{next ? next.title : 'All built sections passed'}</p>
-          {next ? (
-            <button type="button" className="btn" onClick={() => go(`#${next.id}`)}>
-              Continue
-            </button>
-          ) : (
-            <button type="button" className="btn" onClick={() => go('#reference')}>
-              Open the reference
-            </button>
-          )}
-        </div>
-      </section>
-
-      <nav className="toc" aria-label="Course contents">
-        <p className="toc-head">TABLE OF CONTENTS</p>
-        {OUTLINE.map((d) => (
-          <section key={d.title} className="division">
-            <h2 className="div-title">{d.title}</h2>
-            <p className="div-note">{d.note}</p>
-            {d.titles.map((t) => (
-              <div key={t.title} className="title-block">
-                <h3 className="title-name">{t.title}</h3>
-                <ol className="secs">
-                  {t.items.map((i) => {
-                    const st = status(s.modules[i.id])
-                    return (
-                      <li key={i.id} className={i.built ? 'built' : 'soon'}>
-                        {i.built ? (
-                          <a href={`#${i.id}`} className="sec-row">
-                            <span className="sec-label">{i.label}.</span>
-                            <span className="sec-title">{i.title}</span>
-                            <span className={`sec-status ${st.cls}`}>{st.text}</span>
-                          </a>
-                        ) : (
-                          <span className="sec-row">
-                            <span className="sec-label">{i.label}.</span>
-                            <span className="sec-title">{i.title}</span>
-                            <span className="sec-status">Not yet written</span>
-                          </span>
-                        )}
-                      </li>
-                    )
-                  })}
-                </ol>
+    <main className="home fill">
+      <div className="home-top">
+        <div className="home-side">
+          <div>
+            <h1>
+              Build{' '}
+              <br />
+              the{' '}
+              <br />
+              dome
+            </h1>
+            <p className="lede">
+              {ITEMS.length === 19 ? 'Nineteen' : ITEMS.length} sections, from the steps to the statue. Pass one and it turns
+              solid.
+            </p>
+          </div>
+          <div className="home-next">
+            {up ? (
+              <>
+                <p className="eyebrow">Next stone</p>
+                <p className="next-title">{up.item.title}</p>
+                <p className="next-note">
+                  Section {up.n}. {up.status.text}.
+                </p>
+                <button type="button" className="btn hot big" onClick={() => go(`#${up.item.id}`)}>
+                  {VERB[up.status.steps] ?? 'Continue'} Section {up.n}
+                </button>
+              </>
+            ) : (
+              <>
+                <p className="eyebrow">Every written section is passed</p>
+                <button type="button" className="btn hot big" onClick={() => go('#reference')}>
+                  Open the reference
+                </button>
+              </>
+            )}
+            <dl className="facts">
+              <div>
+                <dt>{passed}</dt>
+                <dd>of {ITEMS.length} passed</dd>
               </div>
-            ))}
+              <div>
+                <dt>{cal.pct ?? '–'}</dt>
+                <dd>right when you said “I'm sure”. {cal.note}</dd>
+              </div>
+              <div>
+                <dt>{due}</dt>
+                <dd>
+                  {due === 1 ? 'question' : 'questions'} due.{' '}
+                  <a href="#review">{due ? 'Review now' : 'Mixed practice'}</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <Dome stones={stones} />
+      </div>
+
+      <nav className="sections" aria-label="All sections">
+        {OUTLINE[0].titles.map((t, ti) => (
+          <section key={t.title}>
+            <h2>
+              <Icon name={ICONS[ti]} size={34} />
+              {titleName(t.title)}
+            </h2>
+            <ol>
+              {t.items.map((i) => {
+                const x = stones[ITEMS.indexOf(i)]
+                const row = (
+                  <>
+                    <Stat kind={x.next ? 'next' : x.status.kind} />
+                    <span className="n">{x.n}</span>
+                    <span className="t">{i.title}</span>
+                    <span className={`st st-${x.next ? 'next' : x.status.kind}`}>{x.status.text}</span>
+                  </>
+                )
+                return <li key={i.id}>{i.built ? <a href={`#${i.id}`}>{row}</a> : <span>{row}</span>}</li>
+              })}
+            </ol>
           </section>
         ))}
+        <a className="to-congress" href="#congress">
+          <b>How Congress moves a bill</b>
+          <span>Procedure. Five optional units, on their own map.</span>
+        </a>
       </nav>
     </main>
   )

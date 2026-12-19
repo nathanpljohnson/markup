@@ -1,8 +1,10 @@
+import { Fragment } from 'react'
 import { inline, MARKS } from '../marks'
 import type { Mark } from '../types'
 
-const SECTIONS: { title: string; rows: [string, string][] }[] = [
+const SECTIONS: { id: string; title: string; rows: [string, string][] }[] = [
   {
+    id: 'levels',
     title: 'Outline levels',
     rows: [
       ['Division / Title / Subtitle / Part', 'Groupings above the section. Sections number through the whole Act.'],
@@ -19,6 +21,7 @@ const SECTIONS: { title: string; rows: [string, string][] }[] = [
     ],
   },
   {
+    id: 'measures',
     title: 'Measures',
     rows: [
       ['H.R. / S.', 'Bill. Becomes law if passed by both chambers and signed.'],
@@ -28,6 +31,7 @@ const SECTIONS: { title: string; rows: [string, string][] }[] = [
     ],
   },
   {
+    id: 'versions',
     title: 'Versions (GovInfo codes)',
     rows: [
       ['IH / IS', 'Introduced. Headed "A BILL".'],
@@ -39,6 +43,7 @@ const SECTIONS: { title: string; rows: [string, string][] }[] = [
     ],
   },
   {
+    id: 'where',
     title: 'Where law lives',
     rows: [
       ['Public Law 119–12', '12th law enacted by the 119th Congress.'],
@@ -50,6 +55,7 @@ const SECTIONS: { title: string; rows: [string, string][] }[] = [
     ],
   },
   {
+    id: 'words',
     title: 'Words in the header and front matter',
     rows: [
       ['Sponsor', 'The name before "(for himself / herself …)".'],
@@ -63,19 +69,35 @@ const SECTIONS: { title: string; rows: [string, string][] }[] = [
   },
 ]
 
-export function Reference({ go }: { go: (h: string) => void }) {
+// The seven levels that get drawn as a ladder instead of table rows.
+const LADDER = ['Sec. 101', '(a)', '(1)', '(A)', '(i)', '(I)', '(aa)']
+
+function jump(id: string) {
+  // The app routes on the hash, so in-page links scroll without touching it.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const el = document.getElementById(id)
+  el?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+  el?.focus({ preventScroll: true })
+}
+
+export function Reference() {
+  const toc = [{ id: 'key', title: 'Annotation key' }, ...SECTIONS]
   return (
-    <main className="reference">
-      <header className="runner-head">
-        <button type="button" className="link" onClick={() => go('#course')}>
-          ← Course
-        </button>
-        <p className="runner-title">Quick reference</p>
-      </header>
-      <section className="ref-block">
-        <h2>Annotation key</h2>
-        <p className="ref-note">Lessons mark everything. Drills fade the marks. Gauntlets and review show plain text.</p>
-        <dl className="ref-legend">
+    <main className="reference fill">
+      <nav className="ref-toc" aria-label="On this page">
+        {toc.map((s) => (
+          <button key={s.id} type="button" onClick={() => jump(s.id)}>
+            {s.title}
+          </button>
+        ))}
+      </nav>
+      <div className="ref-main">
+        <h1>Quick reference</h1>
+        <h2 id="key" tabIndex={-1}>
+          Annotation key
+        </h2>
+        <p>Lessons mark everything. Drills fade the marks. Gauntlets and review show plain text.</p>
+        <dl className="ref-rows">
           {(Object.keys(MARKS) as Mark[]).map((m) => (
             <div key={m}>
               <dt>
@@ -85,20 +107,37 @@ export function Reference({ go }: { go: (h: string) => void }) {
             </div>
           ))}
         </dl>
-      </section>
-      {SECTIONS.map((s) => (
-        <section key={s.title} className="ref-block">
-          <h2>{s.title}</h2>
-          <dl className="ref-rows">
-            {s.rows.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{inline(v)}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      ))}
+        {SECTIONS.map((s) => {
+          const steps = s.rows.filter(([k]) => LADDER.includes(k))
+          return (
+            <Fragment key={s.id}>
+              <h2 id={s.id} tabIndex={-1}>
+                {s.title}
+              </h2>
+              {steps.length > 0 && (
+                <ol className="ladder">
+                  {steps.map(([k, v], i) => (
+                    <li key={k} style={{ '--i': i } as React.CSSProperties}>
+                      <b>{k}</b>
+                      <span>{v}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <dl className="ref-rows">
+                {s.rows
+                  .filter(([k]) => !LADDER.includes(k))
+                  .map(([k, v]) => (
+                    <div key={k}>
+                      <dt>{k}</dt>
+                      <dd>{inline(v)}</dd>
+                    </div>
+                  ))}
+              </dl>
+            </Fragment>
+          )
+        })}
+      </div>
     </main>
   )
 }

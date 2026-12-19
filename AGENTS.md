@@ -3,7 +3,7 @@
 Markup teaches a policy fellow to **read** federal bill text. The user never drafts bills. Read `README.md`, `docs/curriculum.md` (the course design and the plan for each module), and `src/types.ts` (the content format and inline marks) before you start.
 
 ## Who owns what
-A separate design pass is rewriting the look of the app. Unless your task says otherwise:
+The design pass is done. The look lives in the files below. Unless your task says otherwise:
 - **Do not edit** `src/index.css`, `src/components/*`, `src/App.tsx`, `index.html`, or `src/marks.tsx`.
 - **Content work** happens in `src/content/` (`mN.ts`, `passages.ts`, and one line per new module in `index.ts`), `docs/`, and `scripts/`.
 - Do not install packages without asking.
@@ -15,7 +15,7 @@ A separate design pass is rewriting the look of the app. Unless your task says o
   - A drill of about 16+ questions, interleaving the concepts and ordered roughly easy to hard.
   - A gauntlet of 10 questions, none of which appear in the drill.
   - Question ids are `mN.cK` (concept checks), `mN.dK` (drill), and `mN.gK` (gauntlet).
-- **Registering:** add the module to `BUILT` in `src/content/index.ts` and set `built: true` on its row in `OUTLINE`. Module titles must match `docs/curriculum.md`.
+- **Registering:** add the module to `BUILT` (or `TRACK2` for a procedure unit) in `src/content/index.ts` and set `built: true` on its row in `OUTLINE`. Module titles must match `docs/curriculum.md`.
 - **Questions:**
   - Exactly 4 options and exactly 1 correct.
   - Every option gets a one- or two-sentence `why` that says why it is right or wrong, not just "Incorrect."
@@ -32,6 +32,11 @@ A separate design pass is rewriting the look of the app. Unless your task says o
   - Real text must be **verbatim** from GovInfo, Congress.gov, or uscode.house.gov, with the URL in `url`. Save the raw text you quote under `docs/sources/`. Elisions are allowed only with a `foot` note saying what was omitted.
   - Practice text may name real agencies and laws but must use invented bill numbers and members, and its `label` must say it is invented.
   - A question's `hl` line numbers are 1-based indexes into `blocks`, and the checker verifies them.
+- **Answer lines (`at`, optional, on each option):** the passage lines that answer points to, 1-based like `hl`. After the answer, the right option's lines get a green bracket on the bill, and a wrong pick's lines get a red one and a struck enumerator.
+  - A citation lists every ancestor line plus the line itself, such as `[2, 3, 4, 5, 7]`.
+  - Leave it off an option that points to no line on the page. If the right option has none, the bracket falls back to `hl`.
+  - A wrong option may have `at` only if the right option does too.
+- **Margin comments (`notes`, optional, on a concept):** `{ at, t, b? }` pins a short title and an optional sentence to one line of the concept's passage, in line order. Without `notes`, the whole `body` shows as one comment. `m2.ts` is the model for both.
 - **Inline marks:** `[a:actor]`, `[v:verb]`, `[c:condition]`, `[t:time]`, `[m:money]`, `[r:cross-ref]`, `[d:defined term]`, `[e:enumerator]`, `[n:instruction]`, `[i:inserted]`, `[x:struck]`, `^Small Caps^`, `{quoted bill text}`, `**bold**`, `*italic*`. Marks do not nest.
 - **Facts:** do not state a procedural number, date, citation, or statute name from memory. Verify it against a primary source or a current CRS report, and list anything you could not verify in your final message.
 - **Sensitive subject matter:** the TAKE IT DOWN Act is about nonconsensual intimate images. Use its structure and drafting, and keep explicit content out of questions.

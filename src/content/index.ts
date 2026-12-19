@@ -18,13 +18,15 @@ export { PASSAGES } from './passages'
 export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11]
 export const MODULES = BUILT
 export const TRACK2: Module[] = [pa]
+// Every section that can be opened, across both tracks.
+export const ALL: Module[] = [...BUILT, ...TRACK2]
 
 export const QUESTIONS: Record<string, Question> = Object.fromEntries(
-  BUILT.flatMap((m) => m.questions.map((q) => [q.id, q])),
+  ALL.flatMap((m) => m.questions.map((q) => [q.id, q])),
 )
 
 export const MODULE_OF: Record<string, Module> = Object.fromEntries(
-  BUILT.flatMap((m) => m.questions.map((q) => [q.id, m])),
+  ALL.flatMap((m) => m.questions.map((q) => [q.id, m])),
 )
 
 export const OUTLINE: OutlineDivision[] = [
@@ -85,7 +87,7 @@ export const OUTLINE: OutlineDivision[] = [
       {
         title: 'TITLE I—PROCEDURE',
         items: [
-          { id: 'pa', label: 'Unit A', title: 'Fundamentals' },
+          { id: 'pa', label: 'Unit A', title: 'Fundamentals', built: true },
           { id: 'pb', label: 'Unit B', title: 'Committees and jurisdiction' },
           { id: 'pc', label: 'Unit C', title: 'The floor and strategy' },
           { id: 'pd', label: 'Unit D', title: 'Budget, appropriations, funding fights' },

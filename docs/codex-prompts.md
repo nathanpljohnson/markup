@@ -121,3 +121,21 @@ answer; tier labels that don't match difficulty; repeated question patterns
 within a module. Write docs/research/question-audit.md with one line per issue
 (id, problem, suggested fix), sorted by severity.
 ```
+
+## 8. Add answer lines and margin comments (one section at a time)
+
+```
+Read the `at` and `notes` rules in AGENTS.md and study src/content/m2.ts, which
+has both. Then add them to src/content/m3.ts only:
+- notes: 2–5 per concept that has a passage, in line order. Each title is under
+  about 6 words and names what that line does. Add a one-sentence b only when the
+  title is not enough. Do not repeat the body word for word.
+- at: on every question whose right answer points to specific lines of its passage.
+  Count lines in the passage's blocks array, starting at 1. Add at to a wrong option
+  only when that option points to real lines on the same page.
+Do not change any question, option, why, passage, or body text. Open three of the
+changed questions in npm run dev, pick a wrong answer, and confirm the brackets
+land on the right lines. Run the AGENTS.md checks and list the ids you changed.
+```
+
+Then repeat with m0, m1 (both already have notes and need only `at`), m4–m11, and pa.
