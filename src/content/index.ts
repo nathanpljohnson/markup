@@ -1,0 +1,86 @@
+import type { Module, OutlineDivision, Question } from '../types'
+import { m0 } from './m0'
+import { m1 } from './m1'
+import { m2 } from './m2'
+
+export { PASSAGES } from './passages'
+
+export const BUILT: Module[] = [m0, m1, m2]
+export const MODULES = BUILT
+
+export const QUESTIONS: Record<string, Question> = Object.fromEntries(
+  BUILT.flatMap((m) => m.questions.map((q) => [q.id, q])),
+)
+
+export const MODULE_OF: Record<string, Module> = Object.fromEntries(
+  BUILT.flatMap((m) => m.questions.map((q) => [q.id, m])),
+)
+
+export const OUTLINE: OutlineDivision[] = [
+  {
+    title: 'DIVISION A—READING BILL TEXT',
+    note: 'The core track. Recommended in order, but every section is open.',
+    titles: [
+      {
+        title: 'TITLE I—ORIENTATION',
+        items: [
+          { id: 'm0', label: 'Sec. 0', title: 'Where bill text lives', built: true },
+          { id: 'm1', label: 'Sec. 1', title: 'Anatomy of a bill', built: true },
+          { id: 'm2', label: 'Sec. 2', title: 'Outline and citation', built: true },
+        ],
+      },
+      {
+        title: 'TITLE II—WHO MUST DO WHAT',
+        items: [
+          { id: 'm3', label: 'Sec. 3', title: 'Operative words: shall, may, must, should' },
+          { id: 'm4', label: 'Sec. 4', title: 'Actors, agencies, and how they relate' },
+          { id: 'm5', label: 'Sec. 5', title: 'Definitions' },
+          { id: 'm6', label: 'Sec. 6', title: 'Time' },
+          { id: 'm7', label: 'Sec. 7', title: 'Logic and grammar traps' },
+          { id: 'm8', label: 'Sec. 8', title: 'Which provision wins' },
+          { id: 'm9', label: 'Sec. 9', title: 'Cross-references and citations' },
+        ],
+      },
+      {
+        title: 'TITLE III—AMENDING EXISTING LAW',
+        items: [
+          { id: 'm10', label: 'Sec. 10', title: 'Amendments I: cut-and-bite' },
+          { id: 'm11', label: 'Sec. 11', title: 'Amendments II: the boss level' },
+        ],
+      },
+      {
+        title: 'TITLE IV—MONEY AND THE EXECUTIVE BRANCH',
+        items: [
+          { id: 'm12', label: 'Sec. 12', title: 'Money in authorizing bills' },
+          { id: 'm13', label: 'Sec. 13', title: 'Appropriations: its own dialect' },
+          { id: 'm14', label: 'Sec. 14', title: 'Provisions that direct the executive branch' },
+          { id: 'm15', label: 'Sec. 15', title: 'NDAA and defense dialect' },
+        ],
+      },
+      {
+        title: 'TITLE V—BEYOND THE BILL TEXT',
+        items: [
+          { id: 'm16', label: 'Sec. 16', title: 'The documents around a bill' },
+          { id: 'm17', label: 'Sec. 17', title: 'Comparing versions' },
+          { id: 'm18', label: 'Sec. 18', title: 'Capstone gauntlets: longer real bills' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'DIVISION B—PROCEDURE',
+    note: 'Optional. How bills move, built from the CRS reading list. Skip it freely.',
+    titles: [
+      {
+        title: 'TITLE I—PROCEDURE',
+        items: [
+          { id: 'pa', label: 'Unit A', title: 'Fundamentals' },
+          { id: 'pb', label: 'Unit B', title: 'Committees and jurisdiction' },
+          { id: 'pc', label: 'Unit C', title: 'The floor and strategy' },
+          { id: 'pd', label: 'Unit D', title: 'Budget, appropriations, funding fights' },
+          { id: 'pe', label: 'Unit E', title: 'Oversight and the executive branch' },
+        ],
+      },
+    ],
+  },
+]

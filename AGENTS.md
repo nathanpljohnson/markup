@@ -1,0 +1,48 @@
+# Markup: agent instructions
+
+Markup teaches a policy fellow to **read** federal bill text. The user never drafts bills. Read `README.md`, `docs/curriculum.md` (the course design and the plan for each module), and `src/types.ts` (the content format and inline marks) before you start.
+
+## Who owns what
+A separate design pass is rewriting the look of the app. Unless your task says otherwise:
+- **Do not edit** `src/index.css`, `src/components/*`, `src/App.tsx`, `index.html`, or `src/marks.tsx`.
+- **Content work** happens in `src/content/` (`mN.ts`, `passages.ts`, and one line per new module in `index.ts`), `docs/`, and `scripts/`.
+- Do not install packages without asking.
+
+## Content rules
+- **Module file:** `src/content/mN.ts` exports a `Module`. Copy the shape of `m1.ts`.
+  - 6 concepts, each with a check question.
+  - A 5-question pretest, all drawn from the drill.
+  - A drill of about 16+ questions, interleaving the concepts and ordered roughly easy to hard.
+  - A gauntlet of 10 questions, none of which appear in the drill.
+  - Question ids are `mN.cK` (concept checks), `mN.dK` (drill), and `mN.gK` (gauntlet).
+- **Registering:** add the module to `BUILT` in `src/content/index.ts` and set `built: true` on its row in `OUTLINE`. Module titles must match `docs/curriculum.md`.
+- **Questions:**
+  - Exactly 4 options and exactly 1 correct.
+  - Every option gets a one- or two-sentence `why` that says why it is right or wrong, not just "Incorrect."
+  - Distractors are near misses that someone who half-knows the material would pick: off by one word, one level, one cross-reference, or one exception.
+- **Difficulty:** mostly tiers 3–5. Tier meanings:
+  - 1 recognize
+  - 2 near miss
+  - 3 trace a definition or cross-reference
+  - 4 execute or apply several provisions
+  - 5 trap
+- **Length:** the correct option must not stand out by length. Keep it close to the distractors and put the reasoning in `why`. The checker rejects a correct option more than 1.6× the longest distractor.
+- **Passages** live in `src/content/passages.ts`.
+  - `source` is one of `enacted`, `introduced`, `code`, `practice`, or `document`.
+  - Real text must be **verbatim** from GovInfo, Congress.gov, or uscode.house.gov, with the URL in `url`. Save the raw text you quote under `docs/sources/`. Elisions are allowed only with a `foot` note saying what was omitted.
+  - Practice text may name real agencies and laws but must use invented bill numbers and members, and its `label` must say it is invented.
+  - A question's `hl` line numbers are 1-based indexes into `blocks`, and the checker verifies them.
+- **Inline marks:** `[a:actor]`, `[v:verb]`, `[c:condition]`, `[t:time]`, `[m:money]`, `[r:cross-ref]`, `[d:defined term]`, `[e:enumerator]`, `[n:instruction]`, `[i:inserted]`, `[x:struck]`, `^Small Caps^`, `{quoted bill text}`, `**bold**`, `*italic*`. Marks do not nest.
+- **Facts:** do not state a procedural number, date, citation, or statute name from memory. Verify it against a primary source or a current CRS report, and list anything you could not verify in your final message.
+- **Sensitive subject matter:** the TAKE IT DOWN Act is about nonconsensual intimate images. Use its structure and drafting, and keep explicit content out of questions.
+
+## Before you finish
+Run all of these. All must pass:
+
+```bash
+npm run check
+npm run build
+npm run lint
+```
+
+Report what you added, the checker's tier summary, and anything unverified.
