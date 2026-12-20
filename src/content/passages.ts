@@ -1265,6 +1265,62 @@ const list: Passage[] = [
       'AMENDMENTS: 2027—Subsec. (a). Pub. L. 120–5 substituted “18 months” for “1 year”.',
     ],
   },
+  {
+    id: 'ver-stages', source: 'practice', label: 'Invented version history for a practice bill. The version codes are the ones GPO uses.',
+    blocks: [
+      'H.R. 2100 (IH) — Introduced in House, March 3, 2026.',
+      'H.R. 2100 (RH) — Reported in House, with an amendment in the nature of a substitute, May 12, 2026.',
+      'H.R. 2100 (EH) — Engrossed in House: the text as passed by the House, June 2, 2026.',
+      'H.R. 2100 (RFS) — Referred in Senate, June 4, 2026.',
+      'H.R. 2100 (EAS) — Engrossed amendment of the Senate: the Senate passed the bill with an amendment, September 9, 2026.',
+      'H.R. 2100 (ENR) — Enrolled bill: the final text agreed to by both Houses, presented to the President, December 1, 2026.',
+    ],
+  },
+  {
+    id: 'ver-cover', source: 'practice', label: 'Invented cover page of a reported bill, modeled on GPO’s format.',
+    blocks: [
+      'c|Union Calendar No. 214',
+      'c|119th CONGRESS 2d Session · H. R. 2100',
+      'c|[Report No. 119–410]',
+      'c|A BILL To require reporting of artificial intelligence safety incidents, and for other purposes.',
+      'May 12, 2026 — Reported with an amendment, committed to the Committee of the Whole House on the State of the Union, and ordered to be printed',
+      'c|[Strike out all after the enacting clause and insert the part printed in italic]',
+    ],
+  },
+  {
+    id: 'ver-ans', source: 'practice', label: 'Invented comparison of a bill as introduced and as reported. Brackets mark text the committee substitute struck; italics mark text it added.',
+    blocks: [
+      'SEC. 2. DEFINITIONS.',
+      '1|(1) Covered model.—The term “covered model” means an artificial intelligence model [that is made available to the public] *trained using more than 10²⁶ operations and made available to the public*.',
+      'SEC. 3. INCIDENT REPORTS.',
+      '1|(a) In General.—A developer of a covered model [shall] *may* report a safety incident to the Secretary [not later than 72 hours after discovering the incident].',
+      '1|(b) Contents.—A report under subsection (a) shall include a description of the incident *and any steps taken in response*.',
+      '1|*(c) Rule of Construction.—Nothing in this section shall be construed to create a private right of action.*',
+    ],
+  },
+  {
+    id: 'ver-weigh', source: 'practice', label: 'Invented list of edits between two versions. Brackets mark deletions; italics mark insertions.',
+    blocks: [
+      '(1) The term “covered incident” [means] *includes* a failure of safety controls.',
+      '(2) The Secretary shall issue guidance not [later] *earlier* than 180 days after the date of enactment.',
+      '(3) A developer that is a small business [and] *or* a nonprofit organization is exempt.',
+      '(4) The Secretary*, in consultation with the Attorney General,* shall maintain a registry of reports.',
+      '(5) The [Secreatry] *Secretary* shall publish the registry annually.',
+      '(6) Each report [shall] *should* be submitted electronically.',
+    ],
+  },
+  {
+    id: 'ver-pingpong', source: 'practice', label: 'Invented Senate amendment and House response, modeled on the formal messages between the Houses.',
+    blocks: [
+      'In the Senate of the United States, September 9, 2026.',
+      'Resolved, That the bill from the House of Representatives (H.R. 2100) entitled “An Act to require reporting of artificial intelligence safety incidents, and for other purposes.”, do pass with the following',
+      'c|AMENDMENT:',
+      '1|Page 3, line 7, strike “may” and insert “shall”.',
+      '1|Page 4, after line 2, insert the following: “(d) Sunset.—This section shall cease to have effect on September 30, 2031.”',
+      'In the House of Representatives, November 18, 2026.',
+      'Resolved, That the House agree to the amendment of the Senate to the bill (H.R. 2100) with an amendment as follows: In the matter proposed to be inserted as subsection (d), strike “2031” and insert “2033”.',
+    ],
+  },
 ]
 
 export const PASSAGES: Record<string, Passage> = Object.fromEntries(list.map((p) => [p.id, p]))
