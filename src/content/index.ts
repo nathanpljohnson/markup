@@ -15,10 +15,11 @@ import { m11 } from './m11'
 import { m12 } from './m12'
 import { m13 } from './m13'
 import { m14 } from './m14'
+import { m15 } from './m15'
 
 export { PASSAGES } from './passages'
 
-export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14]
+export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15]
 export const MODULES = BUILT
 export const TRACK2: Module[] = [pa]
 // Every section that can be opened, across both tracks.
@@ -70,7 +71,7 @@ export const OUTLINE: OutlineDivision[] = [
           { id: 'm12', label: 'Sec. 12', title: 'Money in authorizing bills', built: true },
           { id: 'm13', label: 'Sec. 13', title: 'Appropriations: its own dialect', built: true },
           { id: 'm14', label: 'Sec. 14', title: 'Provisions that direct the executive branch', built: true },
-          { id: 'm15', label: 'Sec. 15', title: 'NDAA and defense dialect' },
+          { id: 'm15', label: 'Sec. 15', title: 'NDAA and defense dialect', built: true },
         ],
       },
       {
