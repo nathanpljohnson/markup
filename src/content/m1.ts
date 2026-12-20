@@ -116,7 +116,6 @@ export const m1: Module = {
       check: 'm1.c6',
     },
   ],
-  pretest: ['m1.d1', 'm1.d5', 'm1.d8', 'm1.d11', 'm1.d14'],
   drill: [
     'm1.d1', 'm1.d2', 'm1.d3', 'm1.d4', 'm1.d5', 'm1.d6', 'm1.d7', 'm1.d8',
     'm1.d9', 'm1.d10', 'm1.d11', 'm1.d12', 'm1.d13', 'm1.d14', 'm1.d15', 'm1.d16',

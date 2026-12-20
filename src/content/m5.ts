@@ -73,7 +73,6 @@ export const m5: Module = {
       check: 'm5.c6',
     },
   ],
-  pretest: ["m5.d1", "m5.d4", "m5.d7", "m5.d10", "m5.d13"],
   drill: ["m5.d1", "m5.d2", "m5.d3", "m5.d4", "m5.d5", "m5.d6", "m5.d7", "m5.d8", "m5.d9", "m5.d10", "m5.d11", "m5.d12", "m5.d13", "m5.d14", "m5.d15", "m5.d16", "m5.d17", "m5.d18"],
   gauntlet: ["m5.g1", "m5.g2", "m5.g3", "m5.g4", "m5.g5", "m5.g6", "m5.g7", "m5.g8", "m5.g9", "m5.g10"],
   questions: [

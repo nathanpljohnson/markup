@@ -1,7 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
 export type ModuleProgress = {
-  pretest?: number
   lessonDone?: boolean
   drillDone?: boolean
   gauntletBest?: number

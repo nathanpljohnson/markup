@@ -9,13 +9,12 @@ import { Lesson } from './Lesson'
 import { QuestionCard, type Result } from './QuestionCard'
 import { Bar, Cells, Icon, Logo, Stat, ThemeToggle } from './ui'
 
-type Phase = 'intro' | 'pretest' | 'lesson' | 'drill' | 'gauntlet' | 'done'
+type Phase = 'intro' | 'lesson' | 'drill' | 'gauntlet' | 'done'
 type Item = { id: string; attempt: number }
-type Step = 'pretest' | 'lesson' | 'drill' | 'gauntlet'
+type Step = 'lesson' | 'drill' | 'gauntlet'
 type Score = { right: number; total: number; missed: string[]; log: { id: string; right: boolean }[] }
 
 const STEPS: { id: Step; label: string }[] = [
-  { id: 'pretest', label: 'Pretest' },
   { id: 'lesson', label: 'Lesson' },
   { id: 'drill', label: 'Drill' },
   { id: 'gauntlet', label: 'Gauntlet' },
@@ -76,13 +75,11 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
     setCi(0)
     setChecking(false)
     const ids =
-      p === 'pretest'
-        ? m.pretest
-        : p === 'drill'
-          ? m.drill
-          : p === 'gauntlet'
-            ? [...m.gauntlet, ...(two ? [] : cumulative(m))].sort(() => Math.random() - 0.5)
-            : []
+      p === 'drill'
+        ? m.drill
+        : p === 'gauntlet'
+          ? [...m.gauntlet, ...(two ? [] : cumulative(m))].sort(() => Math.random() - 0.5)
+          : []
     setQueue(ids.map((id) => ({ id, attempt: 0 })))
     window.scrollTo(0, 0)
   }
@@ -125,11 +122,10 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
 
   function finish(p: Phase, s: Score) {
     const pct = s.total ? s.right / s.total : 0
-    if (p === 'pretest') updateModule(m.id, { pretest: pct })
     if (p === 'drill') updateModule(m.id, { drillDone: true })
     if (p === 'gauntlet') updateModule(m.id, { gauntletBest: pct, ...(pct >= PASS ? { passed: true } : {}) })
     setLast(p)
-    setPhase(p === 'pretest' ? 'intro' : 'done')
+    setPhase('done')
     setQueue([])
     window.scrollTo(0, 0)
   }
@@ -141,38 +137,22 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
   const drillAnnot = frac < 0.34 ? 'full' : frac < 0.67 ? 'focus' : 'none'
 
   const did: Record<Step, boolean> = {
-    pretest: prog.pretest !== undefined,
     lesson: !!prog.lessonDone,
     drill: !!prog.drillDone,
     gauntlet: !!prog.passed,
   }
-  const scored = phase === 'intro' && score.total > 0
-  const strong = scored && score.right / score.total >= PASS
-  // What to do next on the intro page: where you left off, or the pretest if you are new here.
-  const upNext: Step = strong
-    ? 'gauntlet'
-    : did.gauntlet
-      ? 'gauntlet'
-      : did.drill
-        ? 'gauntlet'
-        : did.lesson
-          ? 'drill'
-          : did.pretest
-            ? 'lesson'
-            : 'pretest'
+  // What to do next on the intro page: where you left off, or the lesson if you are new here.
+  const upNext: Step = did.gauntlet || did.drill ? 'gauntlet' : did.lesson ? 'drill' : 'lesson'
   const detail: Record<Step, string> = {
-    pretest: count(m.pretest.length, 'question'),
     lesson: count(m.concepts.length, 'idea'),
     drill: count(m.drill.length, 'question'),
     gauntlet: prog.gauntletBest !== undefined ? `Best ${Math.round(prog.gauntletBest * 100)}%, pass is 80%` : '80% to pass',
   }
   const ACTION: Record<Step, string> = {
-    pretest: `Take the ${m.pretest.length}-question pretest`,
     lesson: 'Start the lesson',
     drill: 'Start the drill',
     gauntlet: prog.passed ? 'Run the gauntlet again' : 'Take the gauntlet',
   }
-  const preview = m.concepts.map((c) => c.p && PASSAGES[c.p]).find(Boolean)
 
   const stepper = (
     <ol className="stepper">
@@ -218,11 +198,11 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
         </nav>
         <ThemeToggle />
       </header>
-      {(phase === 'pretest' || phase === 'drill' || phase === 'gauntlet') && (
+      {(phase === 'drill' || phase === 'gauntlet') && (
         <Cells at={idx} total={queue.length} label={`${phase} progress`} />
       )}
 
-      {phase === 'intro' && !scored && (
+      {phase === 'intro' && (
         <>
           <main className="intro fill">
             <div className="intro-top">
@@ -263,9 +243,7 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
           <Bar
             left={
               <p className="bar-note">
-                {upNext === 'pretest'
-                  ? 'Guessing before you are taught makes the lesson stick. Score 4 or more and you can skip to the gauntlet.'
-                  : prog.passed
+                {prog.passed
                     ? `Passed, best ${Math.round((prog.gauntletBest ?? 0) * 100)}%. Any step is open above.`
                     : 'Any step is open above.'}
               </p>
@@ -283,61 +261,12 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
         </>
       )}
 
-      {scored && (
-        <>
-          <main className={`half fill ${preview ? '' : 'alone'}`}>
-            {preview && (
-              <div className="half-bill">
-                <BillPage p={preview} annot="none" legend={false} />
-              </div>
-            )}
-            <div className="half-main">
-              <p className={`giant ${strong ? 'ok' : ''}`}>
-                {score.right}
-                <span>/{score.total}</span>
-              </p>
-              <h1>{strong ? 'You already know most of this.' : 'Good. Now the lesson will stick.'}</h1>
-              <p className="lede">
-                {strong
-                  ? 'Prove it on the gauntlet, or take the lesson anyway.'
-                  : 'Guessing first makes the lesson stick better. The ones you missed are covered next.'}
-              </p>
-              {score.missed.length > 0 && (
-                <section className="slips">
-                  <h2>{score.missed.length === 1 ? 'The one you missed' : 'The ones you missed'}</h2>
-                  <ul>
-                    {[...new Set(score.missed.map((id) => conceptOf(id).i))]
-                      .sort((a, b) => a - b)
-                      .map((i) => (
-                        <li key={i}>
-                          {m.concepts[i]?.title} <span>Idea {i + 1}</span>
-                        </li>
-                      ))}
-                  </ul>
-                </section>
-              )}
-              {stepper}
-            </div>
-          </main>
-          <Bar left={<p className="bar-note">{strong ? 'Plain text, 80% to pass.' : `${count(m.concepts.length, 'idea')}, one check each.`}</p>}>
-            {strong && (
-              <button type="button" className="btn dark big" onClick={() => start('lesson')}>
-                Take the lesson
-              </button>
-            )}
-            <button type="button" className="btn hot big" onClick={() => start(strong ? 'gauntlet' : 'lesson')}>
-              {strong ? 'Skip to gauntlet' : 'Start the lesson'}
-            </button>
-          </Bar>
-        </>
-      )}
-
-      {(phase === 'pretest' || phase === 'drill' || phase === 'gauntlet') && q && (
+      {(phase === 'drill' || phase === 'gauntlet') && q && (
         <QuestionCard
           key={`${item.id}-${item.attempt}-${idx}`}
           q={q}
           annot={phase === 'drill' ? drillAnnot : 'none'}
-          label={`${phase === 'pretest' ? 'Pretest' : phase === 'drill' ? 'Drill' : 'Gauntlet'} · ${idx + 1} of ${queue.length}${item.attempt ? ' · second look' : ''}`}
+          label={`${phase === 'drill' ? 'Drill' : 'Gauntlet'} · ${idx + 1} of ${queue.length}${item.attempt ? ' · second look' : ''}`}
           onDone={answered}
         />
       )}

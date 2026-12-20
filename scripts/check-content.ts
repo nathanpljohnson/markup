@@ -24,11 +24,10 @@ for (const m of all) {
   if (moduleIds.has(m.id)) errs.push(`${m.id}: duplicate module id`)
   moduleIds.add(m.id)
   const qids = new Set(m.questions.map((q) => q.id))
-  const refs = [...m.pretest, ...m.drill, ...m.gauntlet, ...m.concepts.map((c) => c.check)]
+  const refs = [...m.drill, ...m.gauntlet, ...m.concepts.map((c) => c.check)]
   for (const id of refs) if (!qids.has(id)) errs.push(`${m.id}: references missing question ${id}`)
   const used = new Set(refs)
   for (const id of qids) if (!used.has(id)) warns.push(`${m.id}: ${id} is never used`)
-  for (const id of m.pretest) if (!m.drill.includes(id)) warns.push(`${m.id}: pretest item ${id} is not in the drill`)
   for (const id of m.gauntlet) if (m.drill.includes(id)) errs.push(`${m.id}: gauntlet item ${id} also appears in the drill`)
 
   for (const c of m.concepts) {

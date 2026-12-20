@@ -96,7 +96,6 @@ export const pf: Module = {
       check: 'pf.c6',
     },
   ],
-  pretest: ["pf.d1", "pf.d4", "pf.d7", "pf.d10", "pf.d13"],
   drill: ["pf.d1", "pf.d2", "pf.d3", "pf.d4", "pf.d5", "pf.d6", "pf.d7", "pf.d8", "pf.d9", "pf.d10", "pf.d11", "pf.d12", "pf.d13", "pf.d14", "pf.d15", "pf.d16", "pf.d17", "pf.d18"],
   gauntlet: ["pf.g1", "pf.g2", "pf.g3", "pf.g4", "pf.g5", "pf.g6", "pf.g7", "pf.g8", "pf.g9", "pf.g10"],
   questions: [

@@ -80,7 +80,6 @@ export const pa: Module = {
       check: 'pa.c6',
     },
   ],
-  pretest: ["pa.d1", "pa.d4", "pa.d8", "pa.d11", "pa.d15"],
   drill: ["pa.d1", "pa.d2", "pa.d3", "pa.d4", "pa.d5", "pa.d6", "pa.d7", "pa.d8", "pa.d9", "pa.d10", "pa.d11", "pa.d12", "pa.d13", "pa.d14", "pa.d15", "pa.d16", "pa.d17", "pa.d18"],
   gauntlet: ["pa.g1", "pa.g2", "pa.g3", "pa.g4", "pa.g5", "pa.g6", "pa.g7", "pa.g8", "pa.g9", "pa.g10"],
   questions: [

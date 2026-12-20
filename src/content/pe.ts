@@ -90,7 +90,6 @@ export const pe: Module = {
       check: 'pe.c6',
     },
   ],
-  pretest: ["pe.d1", "pe.d4", "pe.d7", "pe.d10", "pe.d13"],
   drill: ["pe.d1", "pe.d2", "pe.d3", "pe.d4", "pe.d5", "pe.d6", "pe.d7", "pe.d8", "pe.d9", "pe.d10", "pe.d11", "pe.d12", "pe.d13", "pe.d14", "pe.d15", "pe.d16", "pe.d17", "pe.d18"],
   gauntlet: ["pe.g1", "pe.g2", "pe.g3", "pe.g4", "pe.g5", "pe.g6", "pe.g7", "pe.g8", "pe.g9", "pe.g10"],
   questions: [

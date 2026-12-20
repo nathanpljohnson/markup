@@ -82,7 +82,6 @@ export const pi: Module = {
       check: 'pi.c6',
     },
   ],
-  pretest: ["pi.d1", "pi.d4", "pi.d10", "pi.d13", "pi.d16"],
   drill: ["pi.d1", "pi.d2", "pi.d3", "pi.d4", "pi.d5", "pi.d6", "pi.d7", "pi.d8", "pi.d9", "pi.d10", "pi.d11", "pi.d12", "pi.d13", "pi.d14", "pi.d15", "pi.d16", "pi.d17", "pi.d18"],
   gauntlet: ["pi.g1", "pi.g2", "pi.g3", "pi.g4", "pi.g5", "pi.g6", "pi.g7", "pi.g8", "pi.g9", "pi.g10"],
   questions: [

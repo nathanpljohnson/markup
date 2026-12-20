@@ -38,14 +38,13 @@ Distractors get harder as you go up these tiers. Every module mixes tiers, and t
 
 ### How each module works (as built)
 Every section is open; there are no locks. The course map recommends an order.
-1. **Pretest (5 questions).** Trying before being taught improves retention even when you miss (the pretesting effect). Score 4/5 or better and you can skip straight to the gauntlet: that is the test-out.
-2. **Lesson.** 6 short concept cards, each beside a fully annotated passage, each followed by one retrieval check question.
-3. **Drill.** Annotations fade across the drill: full for the first third, only the marks that matter for that question in the middle, plain text at the end. A miss comes back 4 questions later as a "second look", at most twice (mastery learning). Order is interleaved across the module's concepts.
-4. **Gauntlet (10 + 2).** Plain text, no hints, in random order. 2 questions from earlier sections are mixed in (cumulative review). Pass mark is 80%. A pass is recorded but unlocks nothing.
-5. **Spaced review.** Every answer feeds a Leitner queue with intervals of 1, 3, 7, 16, and 35 days. A miss you marked "I'm sure" comes due immediately and goes to the front (hypercorrection effect). A right guess comes back in a day.
-6. **Confidence on every answer.** "Check, I'm sure" or "Check, I'm guessing". The home page shows how often you are right when you say you're sure.
+1. **Lesson.** 6 short concept cards, each beside a fully annotated passage, each followed by one retrieval check question.
+2. **Drill.** Annotations fade across the drill: full for the first third, only the marks that matter for that question in the middle, plain text at the end. A miss comes back 4 questions later as a "second look", at most twice (mastery learning). Order is interleaved across the module's concepts.
+3. **Gauntlet (10 + 2).** Plain text, no hints, in random order. 2 questions from earlier sections are mixed in (cumulative review). Pass mark is 80%. A pass is recorded but unlocks nothing.
+4. **Spaced review.** Every answer feeds a Leitner queue with intervals of 1, 3, 7, 16, and 35 days. A miss you marked "I'm sure" comes due immediately and goes to the front (hypercorrection effect). A right guess comes back in a day.
+5. **Confidence on every answer.** "Check, I'm sure" or "Check, I'm guessing". The home page shows how often you are right when you say you're sure.
 
-The course uses short lessons and offers the pretest first. Most questions are tiers 3–5. Every option has an explanation. The content checker reports the current question counts and flags unusually long correct choices.
+The course uses short lessons. Anyone who already knows a section can go straight to the gauntlet. Most questions are tiers 3–5. Every option has an explanation. The content checker reports the current question counts and flags unusually long correct choices.
 
 ### Color legend for the annotated phases
 | Color / mark | Meaning |

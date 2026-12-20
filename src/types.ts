@@ -56,7 +56,6 @@ export type Module = {
   blurb: string
   objectives: string[]
   concepts: Concept[]
-  pretest: string[]
   drill: string[]
   gauntlet: string[]
   questions: Question[]
