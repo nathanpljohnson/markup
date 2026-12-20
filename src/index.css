@@ -248,6 +248,29 @@ h2 {
   white-space: nowrap;
   cursor: pointer;
 }
+.theme-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-toggle svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-toggle:hover {
+  color: var(--mag);
+}
 .topnav a:hover,
 .steps button:hover {
   color: var(--mag);
@@ -2228,6 +2251,9 @@ a.unit.is-next:hover {
     gap: 0 14px;
     padding: 0 16px;
   }
+  .topbar.run .steps {
+    order: 1;
+  }
   .run-title {
     flex: 1;
     min-width: 0;
@@ -2265,8 +2291,11 @@ a.unit.is-next:hover {
   }
   .topnav a {
     gap: 4px;
-    padding: 0 7px;
+    padding: 0 6px;
     font-size: 15px;
+  }
+  .topbar:not(.run) .theme-toggle {
+    width: 36px;
   }
   .btn kbd,
   .bar .hint {
