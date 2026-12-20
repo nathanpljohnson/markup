@@ -6,6 +6,13 @@ export const pa: Module = {
   title: 'Fundamentals',
   blurb: 'Use legislative records to explain where a measure stands, what it can do, and which document answers the next question.',
   objectives: ["Explain bill status and measure types from the record", "Trace agreement, presentment, and enactment", "Find bill text, legislative history, and Senate executive business"],
+  reads: [
+    { t: 'Introduction to the Legislative Process in the U.S. Congress', by: 'CRS R42843', url: 'https://www.congress.gov/crs-product/R42843' },
+    { t: 'House and Senate Rules of Procedure: A Comparison', by: 'CRS RL30945', url: 'https://www.congress.gov/crs-product/RL30945' },
+    { t: 'Bills, Resolutions, Nominations, and Treaties: Characteristics and Examples of Use', by: 'CRS R46603', url: 'https://www.congress.gov/crs-product/R46603' },
+    { t: 'Federal Legislative History: A Research Guide for Congressional Staff', by: 'CRS R48533', url: 'https://www.congress.gov/crs-product/R48533' },
+    { t: 'How Our Laws Are Made', by: 'H. Doc. 110–49', url: 'https://www.govinfo.gov/app/details/CDOC-110hdoc49' },
+  ],
   concepts: [
     {
       id: "status", title: "Read the latest action",

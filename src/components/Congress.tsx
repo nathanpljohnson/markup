@@ -9,11 +9,16 @@ const UNITS = OUTLINE[1].titles.flatMap((t) => t.items)
 // Where each unit lives on the Hill: which building its line points to, and where its label
 // sits in the 1360 by 1060 drawing. `from` is where the line leaves the label.
 const PLACE: Record<string, { pin: keyof typeof PINS; x: number; y: number; from: [number, number] }> = {
-  pa: { pin: 'capitol', x: 735, y: 150, from: [860, 190] },
+  pa: { pin: 'capitol', x: 735, y: 120, from: [860, 160] },
+  pf: { pin: 'committees', x: 1072, y: 200, from: [1110, 240] },
   pb: { pin: 'committees', x: 1072, y: 316, from: [1110, 380] },
-  pc: { pin: 'floor', x: 1082, y: 790, from: [1090, 826] },
+  pg: { pin: 'committees', x: 1072, y: 432, from: [1110, 470] },
+  pc: { pin: 'floor', x: 1082, y: 760, from: [1090, 796] },
+  ph: { pin: 'floor', x: 1082, y: 876, from: [1090, 912] },
   pd: { pin: 'money', x: 30, y: 470, from: [200, 520] },
+  pi: { pin: 'money', x: 30, y: 586, from: [200, 620] },
   pe: { pin: 'agencies', x: 404, y: 214, from: [640, 250] },
+  pj: { pin: 'agencies', x: 404, y: 330, from: [640, 360] },
 }
 
 const lightOf = (s: Status, next: boolean): Light => (s.kind === 'unwritten' ? 'dark' : next || s.kind === 'passed' ? 'lit' : 'dim')
@@ -27,7 +32,10 @@ export function Congress({ go }: { go: (h: string) => void }) {
   })
   const by = (id: string) => units.find((u) => u.item.id === id)?.light ?? 'dark'
   const up = units.find((u) => u.next)
-  const brightest = (a: Light, b: Light): Light => (a === 'lit' || b === 'lit' ? 'lit' : a === 'dim' || b === 'dim' ? 'dim' : 'dark')
+  const brightest = (...ids: string[]): Light => {
+    const l = ids.map(by)
+    return l.includes('lit') ? 'lit' : l.includes('dim') ? 'dim' : 'dark'
+  }
 
   const label = (u: (typeof units)[number]) => {
     const inner = (
@@ -52,7 +60,12 @@ export function Congress({ go }: { go: (h: string) => void }) {
   return (
     <main className="congress fill">
       <div className="scene">
-        <Hill capitol={brightest(by('pa'), by('pc'))} committees={by('pb')} money={by('pd')} agencies={by('pe')}>
+        <Hill
+          capitol={brightest('pa', 'pc', 'ph')}
+          committees={brightest('pf', 'pb', 'pg')}
+          money={brightest('pd', 'pi')}
+          agencies={brightest('pe', 'pj')}
+        >
           {units.map((u) => {
             const at = PLACE[u.item.id]
             const p = pinAt(at.pin)

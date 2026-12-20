@@ -60,7 +60,11 @@ export type Module = {
   drill: string[]
   gauntlet: string[]
   questions: Question[]
+  reads?: Read[]
 }
+
+// Further reading shown on a unit's first page: a CRS report or another official source.
+export type Read = { t: string; by: string; url: string }
 
 export type OutlineItem = { id: string; label: string; title: string; built?: boolean }
 export type OutlineTitle = { title: string; items: OutlineItem[] }

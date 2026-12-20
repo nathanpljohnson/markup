@@ -230,6 +230,21 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
                     <li key={i}>{inline(o)}</li>
                   ))}
                 </ol>
+                {m.reads && (
+                  <>
+                    <h2 className="reads-head">Read more</h2>
+                    <ul className="reads">
+                      {m.reads.map((r) => (
+                        <li key={r.url}>
+                          <a href={r.url} target="_blank" rel="noreferrer">
+                            {r.t}
+                          </a>
+                          <span>{r.by}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </section>
             </div>
             {stepper}
