@@ -18,10 +18,11 @@ import { m14 } from './m14'
 import { m15 } from './m15'
 import { m16 } from './m16'
 import { m17 } from './m17'
+import { m18 } from './m18'
 
 export { PASSAGES } from './passages'
 
-export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17]
+export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18]
 export const MODULES = BUILT
 export const TRACK2: Module[] = [pa]
 // Every section that can be opened, across both tracks.
@@ -81,7 +82,7 @@ export const OUTLINE: OutlineDivision[] = [
         items: [
           { id: 'm16', label: 'Sec. 16', title: 'The documents around a bill', built: true },
           { id: 'm17', label: 'Sec. 17', title: 'Comparing versions', built: true },
-          { id: 'm18', label: 'Sec. 18', title: 'Capstone gauntlets: longer real bills' },
+          { id: 'm18', label: 'Sec. 18', title: 'Capstone gauntlets: longer real bills', built: true },
         ],
       },
     ],
