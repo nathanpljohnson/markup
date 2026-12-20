@@ -410,7 +410,7 @@ export const m18: Module = {
         { t: "Not clearly; it is a reasonableness test", ok: true, why: "A failure to reasonably comply is the trigger.", at: [2] },
         { t: "Yes; any miss is a violation", why: "The standard is reasonableness." },
         { t: "No; outages are expressly excused", why: "No outage exception appears." },
-        { t: "Yes, and criminally", why: "Section 3 enforcement is civil, by the FTC." },
+        { t: "Yes, and it faces criminal penalties", why: "Section 3 enforcement is civil, by the FTC." },
       ],
     },
     {

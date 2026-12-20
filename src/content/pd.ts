@@ -187,7 +187,7 @@ export const pd: Module = {
         { t: "Six weeks later", ok: true, why: "Not later than 6 weeks after the President submits.", at: [4] },
         { t: "February 15", why: "That is CBO.", at: [3] },
         { t: "April 1", why: "That is Senate Budget reporting.", at: [5] },
-        { t: "May 15", why: "That is House appropriations.", at: [7] },
+        { t: "With the President’s budget", why: "They are due six weeks after it.", at: [4] },
       ],
     },
     {
@@ -375,7 +375,7 @@ export const pd: Module = {
       ask: "The budget resolution has spending, revenue, and debt instructions. How many reconciliation bills can follow?",
       opts: [
         { t: "Up to three", ok: true, why: "One bill per type of instruction, per CRS R48444.", at: [3, 4, 5] },
-        { t: "Only one", why: "One per type, up to three.", at: [6] },
+        { t: "Only one bill", why: "One per type, up to three.", at: [6] },
         { t: "Unlimited", why: "One per type." },
         { t: "Two", why: "One per type, up to three.", at: [3, 4, 5] },
       ],

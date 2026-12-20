@@ -303,7 +303,7 @@ export const pc: Module = {
         { t: "An opponent of the bill", ok: true, why: "Clause 2(a).", at: [7] },
         { t: "The bill’s sponsor", why: "Preference goes to an opponent.", at: [7] },
         { t: "The committee chair", why: "Preference goes to an opponent.", at: [7] },
-        { t: "The Majority Leader", why: "Preference goes to an opponent.", at: [7] },
+        { t: "The Majority Leader’s designee", why: "Preference goes to an opponent.", at: [7] },
       ],
     },
     {
