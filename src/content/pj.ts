@@ -98,7 +98,6 @@ export const pj: Module = {
       check: 'pj.c6',
     },
   ],
-  pretest: ["pj.d1", "pj.d4", "pj.d7", "pj.d10", "pj.d13"],
   drill: ["pj.d1", "pj.d2", "pj.d3", "pj.d4", "pj.d5", "pj.d6", "pj.d7", "pj.d8", "pj.d9", "pj.d10", "pj.d11", "pj.d12", "pj.d13", "pj.d14", "pj.d15", "pj.d16", "pj.d17", "pj.d18"],
   gauntlet: ["pj.g1", "pj.g2", "pj.g3", "pj.g4", "pj.g5", "pj.g6", "pj.g7", "pj.g8", "pj.g9", "pj.g10"],
   questions: [

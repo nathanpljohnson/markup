@@ -1274,46 +1274,6 @@ h2 {
 .giant.ok {
   color: var(--ok);
 }
-.half {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-}
-.half.alone {
-  grid-template-columns: minmax(0, 760px);
-  justify-content: center;
-}
-.half-bill {
-  border-right: 1px solid var(--line);
-}
-.half-main {
-  display: flex;
-  flex-direction: column;
-  padding: 44px clamp(20px, 3.4vw, 48px);
-}
-.half-main h1 {
-  margin: 26px 0 8px;
-  font-size: clamp(28px, 3vw, 38px);
-}
-.half-main .stepper {
-  margin-top: auto;
-  padding-top: 30px;
-}
-.slips {
-  margin-top: 22px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-.slips h2 {
-  font-size: 17px;
-  letter-spacing: 0;
-}
-.slips li {
-  padding-top: 5px;
-}
-.slips span {
-  margin-left: 6px;
-  color: var(--ink2);
-}
 
 /* ---- End of a phase ---- */
 .drilled {
@@ -2169,7 +2129,6 @@ a.unit.is-next:hover {
   .qwrap,
   .lgrid,
   .intro-top,
-  .half,
   .drilled,
   .passed,
   .reviewed,
@@ -2195,9 +2154,6 @@ a.unit.is-next:hover {
     display: grid;
     gap: 10px;
     padding: 12px 0 0;
-  }
-  .half-bill {
-    display: none;
   }
   .intro-top,
   .drilled {

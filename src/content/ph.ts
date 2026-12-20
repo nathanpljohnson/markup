@@ -85,7 +85,6 @@ export const ph: Module = {
       check: 'ph.c6',
     },
   ],
-  pretest: ["ph.d1", "ph.d4", "ph.d7", "ph.d10", "ph.d13"],
   drill: ["ph.d1", "ph.d2", "ph.d3", "ph.d4", "ph.d5", "ph.d6", "ph.d7", "ph.d8", "ph.d9", "ph.d10", "ph.d11", "ph.d12", "ph.d13", "ph.d14", "ph.d15", "ph.d16", "ph.d17", "ph.d18"],
   gauntlet: ["ph.g1", "ph.g2", "ph.g3", "ph.g4", "ph.g5", "ph.g6", "ph.g7", "ph.g8", "ph.g9", "ph.g10"],
   questions: [

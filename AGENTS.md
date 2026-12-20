@@ -11,7 +11,6 @@ The design pass is done. The look lives in the files below. Unless your task say
 ## Content rules
 - **Module file:** `src/content/mN.ts` exports a `Module`. Copy the shape of `m1.ts`.
   - 6 concepts, each with a check question.
-  - A 5-question pretest, all drawn from the drill.
   - A drill of about 16+ questions, interleaving the concepts and ordered roughly easy to hard.
   - A gauntlet of 10 questions, none of which appear in the drill.
   - Question ids are `mN.cK` (concept checks), `mN.dK` (drill), and `mN.gK` (gauntlet).

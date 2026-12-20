@@ -77,7 +77,6 @@ export const m8: Module = {
       check: 'm8.c6',
     },
   ],
-  pretest: ["m8.d1", "m8.d4", "m8.d7", "m8.d10", "m8.d13"],
   drill: ["m8.d1", "m8.d2", "m8.d3", "m8.d4", "m8.d5", "m8.d6", "m8.d7", "m8.d8", "m8.d9", "m8.d10", "m8.d11", "m8.d12", "m8.d13", "m8.d14", "m8.d15", "m8.d16", "m8.d17", "m8.d18"],
   gauntlet: ["m8.g1", "m8.g2", "m8.g3", "m8.g4", "m8.g5", "m8.g6", "m8.g7", "m8.g8", "m8.g9", "m8.g10"],
   questions: [

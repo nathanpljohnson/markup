@@ -92,7 +92,6 @@ export const pc: Module = {
       check: 'pc.c6',
     },
   ],
-  pretest: ["pc.d1", "pc.d4", "pc.d7", "pc.d10", "pc.d13"],
   drill: ["pc.d1", "pc.d2", "pc.d3", "pc.d4", "pc.d5", "pc.d6", "pc.d7", "pc.d8", "pc.d9", "pc.d10", "pc.d11", "pc.d12", "pc.d13", "pc.d14", "pc.d15", "pc.d16", "pc.d17", "pc.d18"],
   gauntlet: ["pc.g1", "pc.g2", "pc.g3", "pc.g4", "pc.g5", "pc.g6", "pc.g7", "pc.g8", "pc.g9", "pc.g10"],
   questions: [

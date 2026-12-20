@@ -1,6 +1,6 @@
 # Markup
 
-A course in reading federal bill text, built for a tech-policy fellow. Each section follows the same arc: pretest, annotated lesson, a drill where the annotations fade, then a plain-text gauntlet. Spaced review and confidence tracking run underneath. Progress stays in your browser's localStorage.
+A course in reading federal bill text, built for a tech-policy fellow. Each section follows the same arc: annotated lesson, a drill where the annotations fade, then a plain-text gauntlet. Spaced review and confidence tracking run underneath. Progress stays in your browser's localStorage.
 
 ```bash
 npm install

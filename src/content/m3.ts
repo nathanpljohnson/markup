@@ -136,13 +136,6 @@ export const m3: Module = {
       check: "m3.c6"
     }
   ],
-  pretest: [
-    "m3.d1",
-    "m3.d4",
-    "m3.d7",
-    "m3.d10",
-    "m3.d12"
-  ],
   drill: [
     "m3.d1",
     "m3.d2",

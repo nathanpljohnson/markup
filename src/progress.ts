@@ -22,7 +22,6 @@ export function statusOf(item: OutlineItem, p?: ModuleProgress): Status {
     return { kind: 'near', steps: 3, text: `Gauntlet best ${pc(p.gauntletBest)}, need 80%`, short: `${pc(p.gauntletBest)}, need 80%` }
   if (p?.drillDone) return { kind: 'started', steps: 3, text: 'Drill done, gauntlet next', short: 'Gauntlet next' }
   if (p?.lessonDone) return { kind: 'started', steps: 2, text: 'Lesson done, drill next', short: 'Drill next' }
-  if (p?.pretest !== undefined) return { kind: 'started', steps: 1, text: `Pretest ${pc(p.pretest)}, lesson next`, short: 'Lesson next' }
   return { kind: 'new', steps: 0, text: 'Not started', short: 'Not started' }
 }
 
