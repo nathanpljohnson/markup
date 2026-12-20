@@ -11,7 +11,7 @@ export type ModuleProgress = {
 export type Card = { box: number; due: number }
 
 export type State = {
-  answers: Record<string, { seen: number; right: number }>
+  seen: string[]
   modules: Record<string, ModuleProgress>
   srs: Record<string, Card>
   calib: { sureRight: number; sureWrong: number; guessRight: number; guessWrong: number }
@@ -23,16 +23,24 @@ const DAY = 86_400_000
 const GAPS = [0, 1, 3, 7, 16, 35]
 
 const blank = (): State => ({
-  answers: {},
+  seen: [],
   modules: {},
   srs: {},
   calib: { sureRight: 0, sureWrong: 0, guessRight: 0, guessWrong: 0 },
 })
 
+// Older saves kept per-question counts under `answers`; only which questions were seen is ever read.
+type Saved = Partial<State> & { answers?: Record<string, unknown> }
+
+function migrate(d: Saved): State {
+  const { answers, ...rest } = d
+  return { ...blank(), ...rest, seen: rest.seen ?? Object.keys(answers ?? {}) }
+}
+
 function load(): State {
   try {
     const raw = localStorage.getItem(KEY)
-    return raw ? { ...blank(), ...JSON.parse(raw) } : blank()
+    return raw ? migrate(JSON.parse(raw)) : blank()
   } catch {
     return blank()
   }
@@ -56,7 +64,7 @@ function set(next: State) {
 
 hot?.snapshot(() => state)
 hot?.ready?.((d) => {
-  if (d && typeof d === 'object' && 'answers' in d && !Object.keys(state.answers).length) set({ ...blank(), ...(d as State) })
+  if (d && typeof d === 'object' && ('seen' in d || 'answers' in d) && !state.seen.length) set(migrate(d as Saved))
 })
 
 export function useStore() {
@@ -70,7 +78,6 @@ export function useStore() {
 }
 
 export function recordAnswer(qid: string, right: boolean, sure: boolean) {
-  const a = state.answers[qid] ?? { seen: 0, right: 0 }
   const c = { ...state.calib }
   if (sure) c[right ? 'sureRight' : 'sureWrong']++
   else c[right ? 'guessRight' : 'guessWrong']++
@@ -90,7 +97,7 @@ export function recordAnswer(qid: string, right: boolean, sure: boolean) {
 
   set({
     ...state,
-    answers: { ...state.answers, [qid]: { seen: a.seen + 1, right: a.right + (right ? 1 : 0) } },
+    seen: state.seen.includes(qid) ? state.seen : [...state.seen, qid],
     srs,
     calib: c,
   })

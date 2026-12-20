@@ -12,12 +12,22 @@ export const m9: Module = {
       body: [
         "An Act section and its U.S.C. parenthetical can identify the same provision in two publications. The enacting law and target Act are different documents.",
       ],
+      notes: [
+        { at: 5, t: "Act section, then its Code locator", b: "Both name the same provision in two publications." },
+        { at: 6, t: "Old (h) becomes (i)" },
+        { at: 7, t: "New (h) goes after (g)" },
+      ],
       check: 'm9.c1',
     },
     {
       id: "variants", title: "Decode notes, ranges, and publication numbers", p: "tid-history", hl: [1, 2, 3],
       body: [
         "A Code note locator points to associated note material. Et seq. means and following. Public Law and Stat. numbers locate enacted laws by Congress and sequence or by volume and page.",
+      ],
+      notes: [
+        { at: 1, t: "Note to § 609: short title" },
+        { at: 2, t: "Note to § 223a: section 3" },
+        { at: 3, t: "Note to § 223: severability" },
       ],
       check: 'm9.c2',
     },
@@ -26,12 +36,21 @@ export const m9: Module = {
       body: [
         "Start at the words containing the reference. Read backward for the antecedent and use the named statutory level.",
       ],
+      notes: [
+        { at: 4, t: "Such report: the one just named" },
+        { at: 6, t: "Agencies listed under section 5" },
+        { at: 7, t: "Such agencies: that same list" },
+      ],
       check: 'm9.c3',
     },
     {
       id: "external", title: "Choose the external publication", p: "tid-sec4", hl: [10],
       body: [
         "C.F.R. identifies codified regulations. Fed. Reg. identifies publication in the Federal Register. A Treaty Document identifies a treaty transmission to the Senate.",
+      ],
+      notes: [
+        { at: 9, t: "Exclusions from covered platform" },
+        { at: 10, t: "C.F.R. cite, or successor regulation" },
       ],
       check: 'm9.c4',
     },
@@ -40,12 +59,21 @@ export const m9: Module = {
       body: [
         "Inside inserted text, this Act normally refers to the Act into which the words are inserted. The unquoted instructions belong to the amending bill.",
       ],
+      notes: [
+        { at: 2, t: "Unquoted: the amending bill speaks" },
+        { at: 3, t: "Inside quotes, this Act is the target", b: "Section 5 here means section 5 of the Public Records Study Act." },
+        { at: 6, t: "Back outside the quotes" },
+      ],
       check: 'm9.c5',
     },
     {
       id: "history", title: "Resolve redesignation and version", p: "tid-amend2", hl: [2],
       body: [
         "A reference to a provision as so redesignated uses its new label. For a historical citation, verify the source version and any intervening changes.",
+      ],
+      notes: [
+        { at: 1, t: "Adds (h) to the defenses" },
+        { at: 2, t: "As so redesignated: the new (i)" },
       ],
       check: 'm9.c6',
     },
@@ -58,7 +86,7 @@ export const m9: Module = {
       id: "m9.c1", tier: 3, concept: "locator", p: "tid-top", hl: [5],
       ask: "Which Act-level reference does the text pair with 47 U.S.C. § 223?",
       opts: [
-        { t: "Section 223 of the Communications Act of 1934", ok: true, why: "The amendment names the underlying Act provision and puts its Code locator in parentheses." },
+        { t: "Section 223 of the Communications Act of 1934", ok: true, why: "The amendment names the underlying Act provision and puts its Code locator in parentheses.", at: [5] },
         { t: "Section 230 of the Communications Act of 1934", why: "This is a nearby section of the same Act, but it is not the target named in the passage." },
         { t: "Section 2 of the TAKE IT DOWN Act", why: "This is the amending section, rather than the underlying provision identified by the locator." },
         { t: "Section 3 of the TAKE IT DOWN Act", why: "This is an adjacent section of the amending law and does not supply the underlying citation." },
@@ -68,7 +96,7 @@ export const m9: Module = {
       id: "m9.c2", tier: 3, concept: "variants", p: "tid-history", hl: [2],
       ask: "Where would you look for the text of section 3 using its margin note?",
       opts: [
-        { t: "Notes associated with 47 U.S.C. 223a", ok: true, why: "The locator explicitly says note." },
+        { t: "Notes associated with 47 U.S.C. 223a", ok: true, why: "The locator explicitly says note.", at: [2] },
         { t: "Numbered § 223a alone", why: "The note label identifies a different location." },
         { t: "Title 47, appendix 223a", why: "The locator does not use App. or appendix." },
         { t: "Page 223a of volume 47 of the Statutes at Large", why: "The U.S.C. abbreviation identifies the Code." },
@@ -78,17 +106,17 @@ export const m9: Module = {
       id: "m9.c3", tier: 3, concept: "chain", p: "citation-chain", hl: [4],
       ask: "What is such report in paragraph (e)?",
       opts: [
-        { t: "The report the Director shall publish", ok: true, why: "It is the report introduced in the previous sentence." },
-        { t: "The list in section 5 of the bill", why: "That is a separate, unquoted instruction." },
+        { t: "The report the Director shall publish", ok: true, why: "It is the report introduced in the previous sentence.", at: [4] },
+        { t: "The list in section 5 of the bill", why: "That is a separate, unquoted instruction.", at: [1] },
         { t: "Any report sent to participating agencies", why: "The latter instruction points back to the published report." },
-        { t: "The supporting records in (f)", why: "Those records are a different object." },
+        { t: "The supporting records in (f)", why: "Those records are a different object.", at: [5] },
       ],
     },
     {
       id: "m9.c4", tier: 3, concept: "external", p: "tid-sec4", hl: [10],
       ask: "You need the text of the cited broadband regulation as it stood on a specific past day. Which record is the best direct starting point?",
       opts: [
-        { t: "The point-in-time text of title 47 of the C.F.R. for that day", ok: true, why: "It supplies the regulatory text in effect for the date sought, rather than assuming the current text matches." },
+        { t: "The point-in-time text of title 47 of the C.F.R. for that day", ok: true, why: "It supplies the regulatory text in effect for the date sought, rather than assuming the current text matches.", at: [10] },
         { t: "The latest online text of title 47 of the C.F.R.", why: "The current version may reflect later changes." },
         { t: "The adopting Federal Register notice alone", why: "It shows the rule as published then, but it may omit later changes in force on the research date." },
         { t: "The historical version of title 47 of the U.S. Code", why: "The reference identifies a regulation under the C.F.R., rather than the statute alone." },
@@ -98,9 +126,9 @@ export const m9: Module = {
       id: "m9.c5", tier: 3, concept: "quotes", p: "citation-chain", hl: [2, 3],
       ask: "Which section 5 defines Director in the quoted subsection (d)?",
       opts: [
-        { t: "Section 5 of the Public Records Study Act", ok: true, why: "The phrase this Act appears inside the inserted text." },
-        { t: "Section 5 of the amending bill", why: "That external section provides the agency list." },
-        { t: "Section 7 of the amending bill", why: "It is the amendment’s outer location." },
+        { t: "Section 5 of the Public Records Study Act", ok: true, why: "The phrase this Act appears inside the inserted text.", at: [3] },
+        { t: "Section 5 of the amending bill", why: "That external section provides the agency list.", at: [1] },
+        { t: "Section 7 of the amending bill", why: "It is the amendment’s outer location.", at: [2] },
         { t: "Section 9 of the Public Records Study Act", why: "That is the target section, but the reference names section 5." },
       ],
     },
@@ -108,8 +136,8 @@ export const m9: Module = {
       id: "m9.c6", tier: 3, concept: "history", p: "tid-amend2", hl: [2],
       ask: "What happened before the instruction refers to subsection (i) as so redesignated?",
       opts: [
-        { t: "Subsection (a) moved former subsection (h) to (i)", ok: true, why: "The reference uses the new designation assigned by the earlier instruction." },
-        { t: "Subsection (b) moved paragraph (1) to become (i)", why: "Subsection (b) changes words in a defense provision." },
+        { t: "Subsection (a) moved former subsection (h) to (i)", ok: true, why: "The reference uses the new designation assigned by the earlier instruction.", at: [2] },
+        { t: "Subsection (b) moved paragraph (1) to become (i)", why: "Subsection (b) changes words in a defense provision.", at: [1] },
         { t: "All existing text of (i) was deleted", why: "The clause follows a renumbering, not a strike instruction." },
         { t: "The Code editor supplied an editorial (i)", why: "The reference expressly points to subsection (a) of the Act." },
       ],
@@ -118,17 +146,17 @@ export const m9: Module = {
       id: "m9.d1", tier: 3, concept: "locator", p: "initiative-defs-act", hl: [1, 4],
       ask: "Which citation names the enacted definitions section rather than its Code classification?",
       opts: [
-        { t: "Pub. L. 116–283, div. E, § 5002", ok: true, why: "This gives the law, division, and section as enacted." },
+        { t: "Pub. L. 116–283, div. E, § 5002", ok: true, why: "This gives the law, division, and section as enacted.", at: [4] },
         { t: "15 U.S.C. § 9401", why: "This gives the Code location." },
         { t: "15 U.S.C. § 9401 note", why: "This points to associated material, not the numbered definition." },
-        { t: "Pub. L. 116–283, div. E, § 5001", why: "That is the short-title section." },
+        { t: "Pub. L. 116–283, div. E, § 5001", why: "That is the short-title section.", at: [2] },
       ],
     },
     {
       id: "m9.d2", tier: 3, concept: "variants", p: "tid-enforce", hl: [4],
       ask: "What does 15 U.S.C. 41 et seq. tell a researcher?",
       opts: [
-        { t: "Start at 15 U.S.C. 41 and follow the provisions after it", ok: true, why: "Et seq. indicates following material rather than just the starting provision." },
+        { t: "Start at 15 U.S.C. 41 and follow the provisions after it", ok: true, why: "Et seq. indicates following material rather than just the starting provision.", at: [4] },
         { t: "Read section 41 and its immediately preceding section", why: "The Latin abbreviation points forward." },
         { t: "Look for volume 15, page 41 of the Statutes at Large", why: "The citation identifies a Code title and section." },
         { t: "Read only the note associated with section 41", why: "The reference does not identify note placement." },
@@ -138,7 +166,7 @@ export const m9: Module = {
       id: "m9.d3", tier: 3, concept: "chain", p: "citation-chain", hl: [6, 7],
       ask: "Which agencies does such agencies refer to in subsection (c)?",
       opts: [
-        { t: "The agencies listed under section 5", ok: true, why: "The immediately preceding unquoted provision identifies them." },
+        { t: "The agencies listed under section 5", ok: true, why: "The immediately preceding unquoted provision identifies them.", at: [6, 7] },
         { t: "Every agency defined under another Act", why: "The nearby referent is the listed agencies." },
         { t: "Only an agency whose records were redacted", why: "The cited clause names agencies independently of redaction." },
         { t: "Agencies conducting the new § 9 review", why: "The report provision does not introduce that group." },
@@ -158,7 +186,7 @@ export const m9: Module = {
       id: "m9.d5", tier: 3, concept: "quotes", p: "citation-chain", hl: [1, 2, 6],
       ask: "Which section 5 supplies the agency list named in subsection (b)?",
       opts: [
-        { t: "Section 5 of the amending bill", ok: true, why: "The instruction is outside the inserted quotation." },
+        { t: "Section 5 of the amending bill", ok: true, why: "The instruction is outside the inserted quotation.", at: [1, 6] },
         { t: "Section 5 of the Public Records Study Act", why: "The inner reference uses this Act, but this one is outside." },
         { t: "Section 9 of the Public Records Study Act", why: "That section receives the amendment." },
         { t: "Section 7(a) of the amending bill", why: "That is the amendatory instruction, not the list." },
@@ -168,7 +196,7 @@ export const m9: Module = {
       id: "m9.d6", tier: 3, concept: "history", p: "ndaa-redesignation", hl: [2, 4, 5, 6],
       ask: "Which new subsection label belongs to original subsection (k)?",
       opts: [
-        { t: "(m)", ok: true, why: "The first pairing in the redesignation lists (k) and (m)." },
+        { t: "(m)", ok: true, why: "The first pairing in the redesignation lists (k) and (m).", at: [4] },
         { t: "(k)", why: "A new subsection receives that old label later in the instruction." },
         { t: "(n)", why: "That is assigned to original subsection (l)." },
         { t: "(l)", why: "That is assigned to original subsection (m)." },
@@ -178,7 +206,7 @@ export const m9: Module = {
       id: "m9.d7", tier: 4, concept: "locator", p: "chips-disclosure-rule", hl: [2],
       ask: "How do you locate the statutory exemption referenced in this provision?",
       opts: [
-        { t: "Read section 552 of title 5, United States Code", ok: true, why: "The construction clause sends the reader to that cited provision." },
+        { t: "Read section 552 of title 5, United States Code", ok: true, why: "The construction clause sends the reader to that cited provision.", at: [2] },
         { t: "Read section 10407 of title 5", why: "That is the CHIPS Act section, not the Code section." },
         { t: "Read section 552 of title IV of the CHIPS Act", why: "The reference explicitly identifies the United States Code." },
         { t: "Read only the original CHIPS Act’s table of contents", why: "The exemption comes from the external statute." },
@@ -198,8 +226,8 @@ export const m9: Module = {
       id: "m9.d9", tier: 4, concept: "chain", p: "tid-notice", hl: [8, 9],
       ask: "Where does paragraph (1)(A)(ii) resolve in the removal rule?",
       opts: [
-        { t: "Section 3(a)(1)(A)(ii)", ok: true, why: "The paragraph reference stays within subsection (a)." },
-        { t: "Section 3(a)(3)(A)(ii)", why: "Paragraph (3) contains the reference but (1) is the target." },
+        { t: "Section 3(a)(1)(A)(ii)", ok: true, why: "The paragraph reference stays within subsection (a).", at: [8] },
+        { t: "Section 3(a)(3)(A)(ii)", why: "Paragraph (3) contains the reference but (1) is the target.", at: [9] },
         { t: "Section 3(b)(1)(A)(ii)", why: "The possessive context does not shift to enforcement subsection (b)." },
         { t: "Section 2(a)(1)(A)(ii)", why: "The removal rule is in section 3." },
       ],
@@ -218,7 +246,7 @@ export const m9: Module = {
       id: "m9.d11", tier: 4, concept: "quotes", p: "quote-scope",
       ask: "Which location supplies the deadline and which supplies the recipients?",
       opts: [
-        { t: "Section 9 of the Records Access Act supplies the deadline. Section 4 of the amending bill supplies the recipients.", ok: true, why: "The inserted language lives inside the older Act. The transmission instruction remains outside the quote in the amending bill." },
+        { t: "Section 9 of the Records Access Act supplies the deadline. Section 4 of the amending bill supplies the recipients.", ok: true, why: "The inserted language lives inside the older Act. The transmission instruction remains outside the quote in the amending bill.", at: [2, 3] },
         { t: "Section 9 of the amending bill supplies the deadline. Section 4 of the Records Access Act supplies the recipients.", why: "This reverses the document context for both references." },
         { t: "The Records Access Act supplies both the deadline and the recipients.", why: "The older Act supplies the deadline, but the unquoted recipients clause points to the amending bill." },
         { t: "The amending bill supplies both the deadline and the recipients.", why: "The amending bill supplies the recipients. The inserted clause takes its reference from the older Act." },
@@ -228,7 +256,7 @@ export const m9: Module = {
       id: "m9.d12", tier: 4, concept: "history", p: "ndaa-redesignation", hl: [2, 4, 5, 6],
       ask: "Which section 1059(k) would you cite for text that existed in (k) before the displayed changes?",
       opts: [
-        { t: "The historical (k), or current (m) after confirming the edit", ok: true, why: "The text is redesignated and a different (k) is inserted." },
+        { t: "The historical (k), or current (m) after confirming the edit", ok: true, why: "The text is redesignated and a different (k) is inserted.", at: [4] },
         { t: "Current (k), because a designation never changes once enacted", why: "The old (k) moved." },
         { t: "Current (n), because it is the newest label in the section", why: "That is the destination of former (l)." },
         { t: "Section 632(k) of the amending Act", why: "The amending section’s numbering is separate." },
@@ -238,10 +266,10 @@ export const m9: Module = {
       id: "m9.d13", tier: 4, concept: "locator", p: "ndaa-data-council", hl: [2],
       ask: "Which source contains the definition borrowed for component?",
       opts: [
-        { t: "Pub. L. 117–263, § 1513", ok: true, why: "The parenthetical gives the law and associated Code location." },
+        { t: "Pub. L. 117–263, § 1513", ok: true, why: "The parenthetical gives the law and associated Code location.", at: [2] },
         { t: "Numbered text of 10 U.S.C. 4001 alone", why: "The locator specifies a note." },
         { t: "Section 1521 of the FY2024 NDAA itself", why: "It borrows the earlier definition." },
-        { t: "Section 238(d)(3) of the FY2019 NDAA", why: "That is the separate council amendment target." },
+        { t: "Section 238(d)(3) of the FY2019 NDAA", why: "That is the separate council amendment target.", at: [3] },
       ],
     },
     {
@@ -258,10 +286,10 @@ export const m9: Module = {
       id: "m9.d15", tier: 4, concept: "chain", p: "ndaa-data-council", hl: [2],
       ask: "What does consistent with such section refer to?",
       opts: [
-        { t: "Section 1513 of the FY2023 NDAA", ok: true, why: "That is the specified section in the immediately preceding reference." },
+        { t: "Section 1513 of the FY2023 NDAA", ok: true, why: "That is the specified section in the immediately preceding reference.", at: [2] },
         { t: "Section 1521 of the FY2024 NDAA", why: "The nearby antecedent is the earlier section expressly cited." },
         { t: "Section 4001 of title 10 as numbered text", why: "The Code locator points to a note rather than the referent’s section number." },
-        { t: "Section 238 of the FY2019 NDAA", why: "That appears in the later council paragraph." },
+        { t: "Section 238 of the FY2019 NDAA", why: "That appears in the later council paragraph.", at: [3] },
       ],
     },
     {
@@ -278,7 +306,7 @@ export const m9: Module = {
       id: "m9.d17", tier: 4, concept: "quotes", p: "ndaa-data-council", hl: [3, 4, 5],
       ask: "What is the home of the new establishment clause after the amendment takes effect?",
       opts: [
-        { t: "§ 238(d)(3)(A) of the FY2019 NDAA", ok: true, why: "The instruction replaces § 238(d)(3), which then includes (A)." },
+        { t: "§ 238(d)(3)(A) of the FY2019 NDAA", ok: true, why: "The instruction replaces § 238(d)(3), which then includes (A).", at: [3, 5] },
         { t: "§ 1521(a)(3)(A) of the FY2024 NDAA", why: "The outer text authorizes data access separately." },
         { t: "§ 1513 of the FY2023 NDAA", why: "That is the component definition source." },
         { t: "§ 238(d)(A) of the FY2019 NDAA", why: "The replacement paragraph (3) remains part of the path." },
@@ -288,8 +316,8 @@ export const m9: Module = {
       id: "m9.d18", tier: 4, concept: "history", p: "tid-top", hl: [5, 6, 7],
       ask: "Where is former section 223(h) after the amendment?",
       opts: [
-        { t: "Section 223(i)", ok: true, why: "The first instruction redesignates it before the insertion." },
-        { t: "New section 223(h)", why: "The amendment fills that designation with new matter." },
+        { t: "Section 223(i)", ok: true, why: "The first instruction redesignates it before the insertion.", at: [6] },
+        { t: "New section 223(h)", why: "The amendment fills that designation with new matter.", at: [7] },
         { t: "Section 223(g)", why: "It is the anchor for insertion, not the destination." },
         { t: "Section 2(i) of the new Act", why: "The edit changes the target Act’s section 223." },
       ],
@@ -298,17 +326,17 @@ export const m9: Module = {
       id: "m9.g1", tier: 5, concept: "locator", p: "ftc-classification",
       ask: "A memorandum cites § 18(a)(1)(B) of the Federal Trade Commission Act. Which Code passage from the source card would verify the cited rulemaking power?",
       opts: [
-        { t: "15 U.S.C. § 57a(a)(1)(B), defining unfair or deceptive practices", ok: true, why: "The source’s classification maps Act § 18 to Code § 57a, and the rulemaking clause keeps the same subsection path." },
-        { t: "15 U.S.C. § 57a(a)(1)(A), issuing interpretive rules and policy statements", why: "The Code section is right, but subparagraph (A) concerns a different power." },
+        { t: "15 U.S.C. § 57a(a)(1)(B), defining unfair or deceptive practices", ok: true, why: "The source’s classification maps Act § 18 to Code § 57a, and the rulemaking clause keeps the same subsection path.", at: [1, 3] },
+        { t: "15 U.S.C. § 57a(a)(1)(A), issuing interpretive rules and policy statements", why: "The Code section is right, but subparagraph (A) concerns a different power.", at: [2] },
         { t: "15 U.S.C. § 57a(a)(1), without selecting a subparagraph", why: "The parent paragraph is less precise and covers two different powers. The memorandum cites one of them." },
-        { t: "15 U.S.C. § 57a(a)(1)(B), issuing interpretive rules and policy statements", why: "The locator is right, but the description belongs to neighboring subparagraph (A)." },
+        { t: "15 U.S.C. § 57a(a)(1)(B), issuing interpretive rules and policy statements", why: "The locator is right, but the description belongs to neighboring subparagraph (A).", at: [2] },
       ],
     },
     {
       id: "m9.g2", tier: 5, concept: "variants", p: "initiative-defs-act", hl: [2, 3, 4],
       ask: "Which pair correctly distinguishes the short-title placement from the numbered definition placement?",
       opts: [
-        { t: "Short title in the § 9401 note. Definitions in numbered § 9401.", ok: true, why: "The enacted short-title provision appears with the statutory notes, while § 9401 codifies the definitions." },
+        { t: "Short title in the § 9401 note. Definitions in numbered § 9401.", ok: true, why: "The enacted short-title provision appears with the statutory notes, while § 9401 codifies the definitions.", at: [2, 4] },
         { t: "Short title in numbered § 9401. Definitions in the § 9401 note.", why: "This reverses the two placements." },
         { t: "Both the short title and definitions in numbered § 9401.", why: "The short title is separate from the section’s numbered text." },
         { t: "Both the short title and definitions in the § 9401 note.", why: "The definitions appear in numbered § 9401." },
@@ -318,10 +346,10 @@ export const m9: Module = {
       id: "m9.g3", tier: 5, concept: "chain", p: "citation-chain", hl: [4, 5],
       ask: "Which sentence immediately precedes subsection (f)’s sentence inside the inserted § 9 text?",
       opts: [
-        { t: "The Director may redact personal records from such report", ok: true, why: "The final sentence in the preceding subsection concerns redacting personal records. “Preceding sentence” identifies that sentence by adjacency rather than expressly incorporating subsection (e) as a whole." },
+        { t: "The Director may redact personal records from such report", ok: true, why: "The final sentence in the preceding subsection concerns redacting personal records. “Preceding sentence” identifies that sentence by adjacency rather than expressly incorporating subsection (e) as a whole.", at: [4] },
         { t: "The Director shall publish a report", why: "The redaction sentence intervenes." },
-        { t: "The Director has the meaning given in section 5", why: "That is earlier still, inside (d)." },
-        { t: "The Director shall send each report to listed agencies", why: "That text follows the close of the quotation." },
+        { t: "The Director has the meaning given in section 5", why: "That is earlier still, inside (d).", at: [3] },
+        { t: "The Director shall send each report to listed agencies", why: "That text follows the close of the quotation.", at: [6] },
       ],
     },
     {
@@ -338,7 +366,7 @@ export const m9: Module = {
       id: "m9.g5", tier: 5, concept: "quotes", p: "citation-chain", hl: [1, 2, 3, 6],
       ask: "If title II of the amending bill also has a definition of Director, does it automatically replace the older definition referenced inside (d)?",
       opts: [
-        { t: "No; the inserted clause expressly points to § 5 of the amended Act", ok: true, why: "The local reference survives unless another operative provision changes it." },
+        { t: "No; the inserted clause expressly points to § 5 of the amended Act", ok: true, why: "The local reference survives unless another operative provision changes it.", at: [3] },
         { t: "Yes; all terms inside amendment text inherit definitions of the amending bill", why: "The inserted text belongs to the target Act." },
         { t: "Yes; whichever definition is printed last overrides all others", why: "Placement alone cannot override the express reference." },
         { t: "No; defined terms always keep the oldest meaning", why: "The answer follows the specific citation, not a fixed time rule." },
@@ -348,7 +376,7 @@ export const m9: Module = {
       id: "m9.g6", tier: 5, concept: "history", p: "ndaa-redesignation", hl: [2, 4, 5, 6],
       ask: "An unchanged historical report cites (k) by its old name. Which method avoids citing the wrong current text?",
       opts: [
-        { t: "Track the redesignation and check whether the report means former (k)", ok: true, why: "The old text moved and a new provision reused the number." },
+        { t: "Track the redesignation and check whether the report means former (k)", ok: true, why: "The old text moved and a new provision reused the number.", at: [4] },
         { t: "Replace its citation with current (k), since the number still exists", why: "Current (k) contains newly inserted text." },
         { t: "Read only the new (l), where the text moved", why: "The first mapping takes former (k) to (m)." },
         { t: "Assume the report’s reference has no meaning after the change", why: "Historical citations can be read against the right version." },
@@ -358,7 +386,7 @@ export const m9: Module = {
       id: "m9.g7", tier: 4, concept: "locator", p: "initiative-defs-code", hl: [4, 6],
       ask: "To verify both definitions, where do “section 9414(a) of this title” and “section 105 of title 5” send you, respectively?",
       opts: [
-        { t: "15 U.S.C. § 9414(a) and 5 U.S.C. § 105", ok: true, why: "The first stays within the title of the excerpt. The second expressly changes titles." },
+        { t: "15 U.S.C. § 9414(a) and 5 U.S.C. § 105", ok: true, why: "The first stays within the title of the excerpt. The second expressly changes titles.", at: [4, 6] },
         { t: "5 U.S.C. § 9414(a) and 15 U.S.C. § 105", why: "This swaps the implicit and express titles." },
         { t: "15 U.S.C. § 9414(a) and 15 U.S.C. § 105", why: "The first is right. The second ignores the explicit reference to title 5." },
         { t: "5 U.S.C. § 9414(a) and 5 U.S.C. § 105", why: "The second is right. The first does not move out of title 15." },
@@ -368,7 +396,7 @@ export const m9: Module = {
       id: "m9.g8", tier: 5, concept: "variants", p: "ndaa-data-council", hl: [3],
       ask: "Your search returns the numbered text of 10 U.S.C. § 4061, a note before that section, and a note after it. Where should you verify the FY2019 NDAA language identified in subsection (b)?",
       opts: [
-        { t: "The preceding note, checking for § 238(d)(3) of the named Act", ok: true, why: "The parenthetical specifies a note preceding § 4061. The Act and provision are the verification keys." },
+        { t: "The preceding note, checking for § 238(d)(3) of the named Act", ok: true, why: "The parenthetical specifies a note preceding § 4061. The Act and provision are the verification keys.", at: [3] },
         { t: "The following note, checking for § 238(d)(3) of the named Act", why: "The correct provision is named, but “prec.” points to the material before the section." },
         { t: "The numbered text, treating § 238(d)(3) as part of § 4061", why: "The Code locator expressly points to a note, rather than the numbered section." },
         { t: "The preceding note, checking for § 1521(b) of the FY2024 NDAA as the original provision", why: "The direction is correct, but § 1521(b) is the later amendment. The target is in the FY2019 Act." },
@@ -378,7 +406,7 @@ export const m9: Module = {
       id: "m9.g9", tier: 5, concept: "quotes", p: "ndaa-data-council", hl: [3, 4, 5],
       ask: "Where does in this paragraph referred to as the Council scope the definition?",
       opts: [
-        { t: "The new § 238(d)(3) paragraph in the target Act", ok: true, why: "The words appear inside that replacement paragraph." },
+        { t: "The new § 238(d)(3) paragraph in the target Act", ok: true, why: "The words appear inside that replacement paragraph.", at: [4, 5] },
         { t: "The entire amending section 1521 of the NDAA", why: "The phrase says paragraph and is within the quoted replacement." },
         { t: "Only subparagraph (A) of the new paragraph", why: "The parenthetical expressly uses the broader paragraph level." },
         { t: "All of the FY2024 NDAA, wherever Council appears", why: "The new wording sets local scope." },
@@ -388,10 +416,10 @@ export const m9: Module = {
       id: "m9.g10", tier: 4, concept: "chain", p: "nist-construction-appropriation", hl: [4, 5],
       ask: "What is the preceding proviso referenced in the spending-plan clause?",
       opts: [
-        { t: "The immediately preceding administrative-cost proviso", ok: true, why: "That clause permits use of up to one percent." },
-        { t: "The first construction project set-aside proviso", why: "The one-percent proviso intervenes." },
-        { t: "The account opening appropriation", why: "That is not the immediately preceding proviso." },
-        { t: "The later budget-estimate proviso", why: "Preceding points backward." },
+        { t: "The immediately preceding administrative-cost proviso", ok: true, why: "That clause permits use of up to one percent.", at: [4] },
+        { t: "The first construction project set-aside proviso", why: "The one-percent proviso intervenes.", at: [3] },
+        { t: "The account opening appropriation", why: "That is not the immediately preceding proviso.", at: [2] },
+        { t: "The later budget-estimate proviso", why: "Preceding points backward.", at: [6] },
       ],
     },
   ],

@@ -13,13 +13,14 @@ function marks(where: string, text: string) {
 for (const p of Object.values(PASSAGES)) [...(p.head ?? []), ...p.blocks].forEach((b) => marks(`passage ${p.id}`, b))
 
 const built = new Set(OUTLINE.flatMap((d) => d.titles.flatMap((t) => t.items.filter((i) => i.built).map((i) => i.id))))
-for (const m of BUILT) if (!built.has(m.id)) errs.push(`${m.id}: in BUILT but not marked built in OUTLINE`)
-for (const id of built) if (!BUILT.some((m) => m.id === id)) errs.push(`${id}: marked built in OUTLINE but not in BUILT`)
+const all = [...BUILT, ...TRACK2]
+for (const m of all) if (!built.has(m.id)) errs.push(`${m.id}: in BUILT or TRACK2 but not marked built in OUTLINE`)
+for (const id of built) if (!all.some((m) => m.id === id)) errs.push(`${id}: marked built in OUTLINE but not in BUILT or TRACK2`)
 
 let longest = 0
 let total = 0
 const moduleIds = new Set<string>()
-for (const m of [...BUILT, ...TRACK2]) {
+for (const m of all) {
   if (moduleIds.has(m.id)) errs.push(`${m.id}: duplicate module id`)
   moduleIds.add(m.id)
   const qids = new Set(m.questions.map((q) => q.id))
@@ -34,6 +35,8 @@ for (const m of [...BUILT, ...TRACK2]) {
     c.body.forEach((b) => marks(`${m.id}/${c.id}`, b))
     if (c.p && !PASSAGES[c.p]) errs.push(`${m.id}/${c.id}: unknown passage ${c.p}`)
     if (c.p) for (const n of c.hl ?? []) if (n < 1 || n > PASSAGES[c.p].blocks.length) errs.push(`${m.id}/${c.id}: hl ${n} out of range`)
+    if (c.notes && !c.p) errs.push(`${m.id}/${c.id}: notes without passage`)
+    if (c.p) for (const n of c.notes ?? []) if (n.at < 1 || n.at > PASSAGES[c.p].blocks.length) errs.push(`${m.id}/${c.id}: note line ${n.at} out of range`)
   }
 
   const tiers = [0, 0, 0, 0, 0, 0]
@@ -55,6 +58,11 @@ for (const m of [...BUILT, ...TRACK2]) {
     if (q.hl && !q.p) errs.push(`${q.id}: hl without passage`)
     if (q.p && !PASSAGES[q.p]) errs.push(`${q.id}: unknown passage ${q.p}`)
     if (q.p) for (const n of q.hl ?? []) if (n < 1 || n > PASSAGES[q.p].blocks.length) errs.push(`${q.id}: hl ${n} out of range`)
+    for (const o of q.opts) {
+      if (o.at && !q.p) errs.push(`${q.id}: at without passage`)
+      if (q.p) for (const n of o.at ?? []) if (n < 1 || n > PASSAGES[q.p].blocks.length) errs.push(`${q.id}: at ${n} out of range`)
+    }
+    if (q.opts.some((o) => o.at) && !q.opts.find((o) => o.ok)?.at) errs.push(`${q.id}: a wrong option has lines but the right one does not`)
 
     const lens = q.opts.map((o) => o.t.length)
     const ci = q.opts.findIndex((o) => o.ok)

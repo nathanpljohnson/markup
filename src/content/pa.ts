@@ -14,6 +14,10 @@ export const pa: Module = {
         "An introduced header records the original sponsor and referral. Find the latest dated action before describing current status.",
         "A committee vote to order a bill reported, a published reported print, and floor passage are different milestones.",
       ],
+      notes: [
+        { at: 1, t: "Enacting clause: the body begins", b: "Sponsor, date and referral sit in the header above this line." },
+        { at: 3, t: "Short title says nothing of status" },
+      ],
       check: 'pa.c1',
     },
     {
@@ -39,6 +43,11 @@ export const pa: Module = {
         "An enrolled version reflects agreement and is prepared for presentment. A signature, veto override, or expiration of the constitutional period without return can enact a bill.",
         "The period is 10 days excluding Sundays. If adjournment prevents return and the President does not sign, the bill does not become law.",
       ],
+      notes: [
+        { at: 4, t: "Approval date: signed into law" },
+        { at: 8, t: "Senate passage" },
+        { at: 9, t: "House passage of the same vehicle" },
+      ],
       check: 'pa.c4',
     },
     {
@@ -55,6 +64,11 @@ export const pa: Module = {
       body: [
         "Use an action record for status, a bill version for wording at a particular stage, the slip law for text as enacted, and the Congressional Record for floor proceedings.",
         "A report explains the committee’s work. Check the measure it accompanied and compare its text with the provision you are researching.",
+      ],
+      notes: [
+        { at: 5, t: "Vehicle, companion in parentheses" },
+        { at: 6, t: "Report on the companion bill" },
+        { at: 7, t: "Record volume for floor remarks" },
       ],
       check: 'pa.c6',
     },
@@ -97,10 +111,10 @@ export const pa: Module = {
       id: "pa.c4", tier: 3, concept: "presentment", p: "tid-history", hl: [4, 5, 7, 8, 9],
       ask: "A timeline lists Senate passage, House passage, and the final dated entry shown in the passage. Which establishes that the measure became law?",
       opts: [
-        { t: "The May 19 entry", ok: true, why: "“Approved” in the enacted slip law records the presidential action that made the measure law." },
-        { t: "The April 28 entry", why: "It records final chamber passage. A separate presentment outcome still matters." },
-        { t: "The February 13 entry", why: "A single chamber’s passage is insufficient to establish enactment." },
-        { t: "The report accompanying H.R. 633", why: "That is a committee document for the companion bill rather than an enactment action on S. 146." },
+        { t: "The May 19 entry", ok: true, why: "“Approved” in the enacted slip law records the presidential action that made the measure law.", at: [4] },
+        { t: "The April 28 entry", why: "It records final chamber passage. A separate presentment outcome still matters.", at: [9] },
+        { t: "The February 13 entry", why: "A single chamber’s passage is insufficient to establish enactment.", at: [8] },
+        { t: "The report accompanying H.R. 633", why: "That is a committee document for the companion bill rather than an enactment action on S. 146.", at: [6] },
       ],
     },
     {
@@ -117,10 +131,10 @@ export const pa: Module = {
       id: "pa.c6", tier: 3, concept: "documents", p: "tid-history", hl: [7, 8, 9],
       ask: "Which record should you open to read House floor remarks associated with the passage action shown here?",
       opts: [
-        { t: "Congressional Record, volume 171, for April 28, 2025", ok: true, why: "The excerpt pairs the House action with April 28 and identifies volume 171." },
-        { t: "Congressional Record, volume 171, for February 13, 2025", why: "This is the Senate’s passage date in the excerpt." },
-        { t: "Congressional Record, volume 171, for May 19, 2025", why: "May 19 is the signature date rather than the date of House floor debate." },
-        { t: "The House report with the April 28 action date", why: "The report is a separate committee document. The debate belongs in the Congressional Record." },
+        { t: "Congressional Record, volume 171, for April 28, 2025", ok: true, why: "The excerpt pairs the House action with April 28 and identifies volume 171.", at: [9] },
+        { t: "Congressional Record, volume 171, for February 13, 2025", why: "This is the Senate’s passage date in the excerpt.", at: [8] },
+        { t: "Congressional Record, volume 171, for May 19, 2025", why: "May 19 is the signature date rather than the date of House floor debate.", at: [4] },
+        { t: "The House report with the April 28 action date", why: "The report is a separate committee document. The debate belongs in the Congressional Record.", at: [6] },
       ],
     },
     {
@@ -147,7 +161,7 @@ export const pa: Module = {
       id: "pa.d3", tier: 3, concept: "agreement", p: "tid-history",
       ask: "Which vehicle did the House and Senate both pass?",
       opts: [
-        { t: "S. 146", ok: true, why: "Both floor entries refer to the principal Senate vehicle in the history heading." },
+        { t: "S. 146", ok: true, why: "Both floor entries refer to the principal Senate vehicle in the history heading.", at: [5, 8, 9] },
         { t: "H.R. 633", why: "The House report accompanies this related measure." },
         { t: "H. Rept. 119–82", why: "This number identifies a committee report." },
         { t: "S. 146 and H.R. 633 together", why: "The parentheses identify the companion, without showing both were passed." },
@@ -237,7 +251,7 @@ export const pa: Module = {
       id: "pa.d12", tier: 3, concept: "documents", p: "tid-history", hl: [5, 6, 7, 8],
       ask: "The history lists S. 146 as the measure that became law and H.R. 633 in parentheses. Which attribution for H. Rept. 119–82 follows from the entries?",
       opts: [
-        { t: "The House report accompanied H.R. 633. February 13 records Senate floor action on S. 146.", ok: true, why: "The report line names the House vehicle. The Senate date appears under the separate Congressional Record heading." },
+        { t: "The House report accompanied H.R. 633. February 13 records Senate floor action on S. 146.", ok: true, why: "The report line names the House vehicle. The Senate date appears under the separate Congressional Record heading.", at: [6, 8] },
         { t: "The House report accompanied S. 146. February 13 records Senate floor action on H.R. 633.", why: "The report line expressly names H.R. 633, and the floor action is part of the history of S. 146." },
         { t: "The House report accompanied both measures. February 13 is its date of issue.", why: "Parenthetical companion status does not change the report’s attribution. The date marks Senate floor action." },
         { t: "The House report accompanied S. 146. February 13 is the date of the House report.", why: "The report line names H.R. 633. February 13 appears under the Congressional Record history." },
@@ -397,7 +411,7 @@ export const pa: Module = {
       id: "pa.g10", tier: 5, concept: "documents", p: "tid-history", hl: [5, 6],
       ask: "Which comparison best tests whether the House committee’s explanation of its companion bill describes the legal text that ultimately took effect?",
       opts: [
-        { t: "Compare the report’s account of H.R. 633 with the enacted text originating as S. 146.", ok: true, why: "The report concerns the House vehicle. The enacted text is the baseline for what took effect." },
+        { t: "Compare the report’s account of H.R. 633 with the enacted text originating as S. 146.", ok: true, why: "The report concerns the House vehicle. The enacted text is the baseline for what took effect.", at: [5, 6] },
         { t: "Compare the report’s account of H.R. 633 with S. 146 as introduced.", why: "This checks the starting Senate proposal, which may differ from the enacted language." },
         { t: "Compare the report’s account of H.R. 633 with S. 146 as engrossed by the Senate.", why: "This checks the Senate-passed stage rather than the final law." },
         { t: "Compare the report’s account of H.R. 633 with the reported House companion alone.", why: "This verifies the report against its own vehicle, but does not test whether the language survived enactment." },

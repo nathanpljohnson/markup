@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
+import { Congress } from './components/Congress'
 import { Home } from './components/Home'
 import { Reference } from './components/Reference'
 import { Review } from './components/Review'
 import { Runner } from './components/Runner'
-import { BUILT } from './content'
+import { Logo } from './components/ui'
+import { ALL } from './content'
+import { dueCards, useStore } from './store'
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash || '#course')
@@ -15,44 +18,49 @@ function useHash() {
   return hash
 }
 
+const NAV = [
+  { id: 'course', label: 'Course' },
+  { id: 'congress', label: 'Congress' },
+  { id: 'review', label: 'Review' },
+  { id: 'reference', label: 'Reference' },
+]
+
 export default function App() {
   const hash = useHash()
+  const due = dueCards(useStore()).length
   const go = (h: string) => {
     window.location.hash = h
     window.scrollTo(0, 0)
   }
-  const mod = hash.match(/^#(m\d+)$/)
-  const m = mod && BUILT.find((x) => x.id === mod[1])
-  const page = m ? 'module' : hash === '#review' ? 'review' : hash === '#reference' ? 'reference' : 'course'
+  const m = ALL.find((x) => `#${x.id}` === hash)
+  // A section has its own header, with the four steps in it.
+  if (m) return <Runner key={m.id} m={m} go={go} />
 
+  const page = NAV.find((n) => `#${n.id}` === hash)?.id ?? 'course'
   return (
-    <>
-      <nav className="topbar" aria-label="Main">
-        <a href="#course" className="brand">
-          <span className="brand-mark" aria-hidden="true" />
-          Markup
+    <div className={`shell page-${page}`}>
+      <header className="topbar">
+        <a href="#course" className="brand" aria-label="Markup, course home">
+          <Logo />
         </a>
-        <div className="topnav">
-          <a href="#course" aria-current={page === 'course' ? 'page' : undefined}>
-            Course
-          </a>
-          <a href="#review" aria-current={page === 'review' ? 'page' : undefined}>
-            Review
-          </a>
-          <a href="#reference" aria-current={page === 'reference' ? 'page' : undefined}>
-            Reference
-          </a>
-        </div>
-      </nav>
-      {m ? (
-        <Runner key={m.id} m={m} go={go} />
-      ) : page === 'review' ? (
+        <nav className="topnav" aria-label="Main">
+          {NAV.map((n) => (
+            <a key={n.id} href={`#${n.id}`} aria-current={page === n.id ? 'page' : undefined}>
+              {n.label}
+              {n.id === 'review' && due > 0 && <span className="count">{due}</span>}
+            </a>
+          ))}
+        </nav>
+      </header>
+      {page === 'review' ? (
         <Review go={go} />
       ) : page === 'reference' ? (
-        <Reference go={go} />
+        <Reference />
+      ) : page === 'congress' ? (
+        <Congress go={go} />
       ) : (
         <Home go={go} />
       )}
-    </>
+    </div>
   )
 }

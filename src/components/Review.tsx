@@ -1,66 +1,110 @@
 import { useState } from 'react'
+import { calibration } from '../progress'
 import { dueCards, useStore } from '../store'
-import { BUILT, MODULE_OF, QUESTIONS } from '../content'
+import { BUILT, MODULE_OF, OUTLINE, QUESTIONS } from '../content'
 import { QuestionCard } from './QuestionCard'
+import { Stat } from './ui'
 
-function mixed(seen: Record<string, unknown>) {
+function mixed(seen: string[]) {
   const pool = BUILT.flatMap((m) => [...m.drill, ...m.gauntlet])
   const unique = [...new Set(pool)]
-  const seenFirst = unique.filter((id) => seen[id])
+  const seenFirst = unique.filter((id) => seen.includes(id))
   const src = seenFirst.length >= 10 ? seenFirst : unique
   return src.sort(() => Math.random() - 0.5).slice(0, 10)
+}
+
+const ITEMS = OUTLINE.flatMap((d) => d.titles.flatMap((t) => t.items))
+const sectionOf = (id: string) => {
+  const item = ITEMS.find((i) => i.id === MODULE_OF[id].id)
+  const label = item?.label ?? ''
+  return { mark: label.replace('Sec. ', '§').replace('Unit ', ''), name: label.replace('Sec.', 'Section'), title: item?.title ?? '' }
 }
 
 export function Review({ go }: { go: (h: string) => void }) {
   const s = useStore()
   const [queue] = useState(() => {
-    const due = dueCards(s)
-    return due.length ? { kind: 'due' as const, ids: due.slice(0, 20) } : { kind: 'mixed' as const, ids: mixed(s.answers) }
+    // Skip ids whose question has since been removed from the course.
+    const due = dueCards(s).filter((id) => QUESTIONS[id])
+    return due.length ? { kind: 'due' as const, ids: due.slice(0, 20) } : { kind: 'mixed' as const, ids: mixed(s.seen) }
   })
-  const [idx, setIdx] = useState(0)
-  const [right, setRight] = useState(0)
+  const [marks, setMarks] = useState<boolean[]>([])
 
+  const idx = marks.length
   const id = queue.ids[idx]
-  return (
-    <div className="runner">
-      <header className="runner-head">
-        <button type="button" className="link" onClick={() => go('#course')}>
-          ← Course
-        </button>
-        <p className="runner-title">{queue.kind === 'due' ? 'Spaced review' : 'Mixed practice'}</p>
-        <div className="bar" role="progressbar" aria-valuenow={idx} aria-valuemax={queue.ids.length}>
-          <span style={{ width: `${(idx / Math.max(queue.ids.length, 1)) * 100}%` }} />
-        </div>
-      </header>
-      {id ? (
+  const name = queue.kind === 'due' ? 'Review' : 'Mixed practice'
+
+  if (id) {
+    const from = sectionOf(id)
+    return (
+      <div className="review">
+        <ol className="rail" aria-label={`${name}, question ${idx + 1} of ${queue.ids.length}`}>
+          {queue.ids.map((x, i) => (
+            <li key={x} className={i === idx ? 'now' : i < idx ? 'past' : ''} aria-current={i === idx ? 'step' : undefined}>
+              <b>{sectionOf(x).mark}</b>
+              {i < idx && <Stat kind={marks[i] ? 'passed' : 'near'} size={16} />}
+            </li>
+          ))}
+        </ol>
         <QuestionCard
           key={id + idx}
           q={QUESTIONS[id]}
           annot="none"
-          label={`${idx + 1} of ${queue.ids.length} · from Sec. ${MODULE_OF[id].num}`}
+          label={`${name} · ${idx + 1} of ${queue.ids.length}`}
+          from={`From ${from.name}, ${from.title}`}
           onDone={(r) => {
-            if (r.right) setRight(right + 1)
-            setIdx(idx + 1)
+            setMarks([...marks, r.right])
             window.scrollTo(0, 0)
           }}
         />
-      ) : (
-        <section className="done band-tight">
-          <p className="big">
-            {right}/{queue.ids.length}
-          </p>
-          <h1>{queue.kind === 'due' ? 'Review done.' : 'Practice set done.'}</h1>
-          <p>
-            Right answers move to a longer interval (1, 3, 7, 16, then 35 days). Misses come back tomorrow, confident misses
-            first.
-          </p>
-          <div className="actions">
-            <button type="button" className="btn primary" onClick={() => go('#course')}>
-              Back to course
-            </button>
-          </div>
-        </section>
-      )}
+      </div>
+    )
+  }
+
+  const right = marks.filter(Boolean).length
+  const c = s.calib
+  const cal = calibration(s)
+  const top = Math.max(c.sureRight, c.sureWrong, c.guessRight, c.guessWrong, 1)
+  const sq = (n: number, cls: string, what: string) => (
+    <div className={`sq ${cls}`} style={{ width: `${Math.max(22, Math.sqrt(n / top) * 100)}%` }}>
+      <b>{n}</b>
+      <span className="vh"> {what}</span>
     </div>
+  )
+  return (
+    <main className="fill reviewed">
+      <div>
+        <h1>{queue.kind === 'due' ? 'Queue cleared.' : 'Set done.'}</h1>
+        <p className="lede">
+          {right} of {queue.ids.length} right.
+        </p>
+        <p>
+          Right answers move to a longer interval (1, 3, 7, 16, then 35 days). Misses come back tomorrow, confident misses
+          first.
+        </p>
+        <div className="stack row">
+          <button type="button" className="btn hot big" onClick={() => go('#course')}>
+            Back to course
+          </button>
+        </div>
+      </div>
+      <section>
+        <h2>When you say you're sure, are you?</h2>
+        <p>
+          {cal.pct ? `${cal.pct} of the time. ` : ''}
+          {cal.note}
+        </p>
+        <div className="calib">
+          <span />
+          <b>Right</b>
+          <b>Wrong</b>
+          <b>Said sure</b>
+          {sq(c.sureRight, 'ok', 'sure and right')}
+          {sq(c.sureWrong, 'hot', 'sure and wrong')}
+          <b>Guessed</b>
+          {sq(c.guessRight, 'ok', 'guessed and right')}
+          {sq(c.guessWrong, 'dim', 'guessed and wrong')}
+        </div>
+      </section>
+    </main>
   )
 }
