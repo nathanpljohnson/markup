@@ -149,7 +149,7 @@ export const pe: Module = {
       ask: "How strong is the veto threat in this SAP?",
       opts: [
         { t: "Advisors would recommend one", ok: true, why: "Weaker than the President would veto.", at: [6] },
-        { t: "The President will veto", why: "That is stronger language.", at: [6] },
+        { t: "The President will surely veto", why: "That is stronger language.", at: [6] },
         { t: "No veto threat", why: "One is stated.", at: [6] },
         { t: "A pocket veto", why: "A pocket veto is not a threat in a SAP." },
       ],
@@ -190,7 +190,7 @@ export const pe: Module = {
       opts: [
         { t: "5:00 p.m., January 15, 2027", ok: true, why: "The letter sets it.", at: [3] },
         { t: "January 1, 2026", why: "That is the start of the documents period.", at: [4] },
-        { t: "30 days after receipt", why: "A date is given." },
+        { t: "30 days after NIST receives it", why: "A date is given." },
         { t: "No deadline", why: "One is given.", at: [3] },
       ],
     },
@@ -289,7 +289,7 @@ export const pe: Module = {
       ask: "To whom does an agency Inspector General report?",
       opts: [
         { t: "The agency head and Congress", ok: true, why: "IGs report to both." },
-        { t: "Only the agency head", why: "Congress also receives reports." },
+        { t: "Only the head of the agency", why: "Congress also receives reports." },
         { t: "Only GAO", why: "GAO is separate." },
         { t: "The courts", why: "Not the courts." },
       ],
@@ -320,7 +320,7 @@ export const pe: Module = {
       opts: [
         { t: "Removing the 3(c) exception", ok: true, why: "It strongly opposes that amendment.", at: [5] },
         { t: "The 1-year deadline", why: "That is opposed, not strongly.", at: [4] },
-        { t: "The transparency goal", why: "That is supported.", at: [3] },
+        { t: "The bill’s transparency goal", why: "That is supported.", at: [3] },
         { t: "The short title", why: "Not addressed." },
       ],
     },
@@ -400,7 +400,7 @@ export const pe: Module = {
       opts: [
         { t: "Likes goal; fix deadline; keep 3(c)", ok: true, why: "Supports goal, opposes deadline, strongly opposes removing 3(c).", at: [3, 4, 5] },
         { t: "Opposes everything", why: "It supports the goal." },
-        { t: "Supports it without changes", why: "It opposes the deadline." },
+        { t: "Supports it with no changes at all", why: "It opposes the deadline." },
         { t: "Takes no position", why: "It takes several." },
       ],
     },

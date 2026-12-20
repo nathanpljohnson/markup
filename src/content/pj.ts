@@ -216,9 +216,9 @@ export const pj: Module = {
       id: "pj.d6", tier: 4, concept: "rulemaking", p: "doc-fr", hl: [6],
       ask: "Why should a staffer read the supplementary information?",
       opts: [
-        { t: "It shows how the agency reads the law", ok: true, why: "Here, “categories of risk.”", at: [6] },
+        { t: "It shows the agency’s reading", ok: true, why: "Here, “categories of risk.”", at: [6] },
         { t: "It is binding text", why: "The rule text is separate.", at: [9] },
-        { t: "It sets the comment date", why: "That is the DATES line.", at: [5] },
+        { t: "It sets the comment deadline", why: "That is the DATES line.", at: [5] },
         { t: "It names the agency head", why: "Not its purpose." },
       ],
     },
@@ -438,7 +438,7 @@ export const pj: Module = {
       opts: [
         { t: "Its own date may be later", ok: true, why: "The latest of the dates controls.", at: [7, 11] },
         { t: "GAO must approve it", why: "GAO reports; it does not approve." },
-        { t: "The Senate must vote", why: "No vote is required." },
+        { t: "The Senate must vote on it first", why: "No vote is required." },
         { t: "OIRA delays it", why: "Not under section 801." },
       ],
     },

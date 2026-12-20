@@ -204,7 +204,7 @@ export const ph: Module = {
       ask: "Why can a bill be filibustered before it is even pending?",
       opts: [
         { t: "Its motion to proceed is debatable", ok: true, why: "Usually, per CRS 96-548." },
-        { t: "Its referral is debatable", why: "Referral is not the step." },
+        { t: "Its committee referral is debatable", why: "Referral is not the step." },
         { t: "The hotline is debatable", why: "The hotline is informal." },
         { t: "Holds stop all motions", why: "Holds signal objections only." },
       ],

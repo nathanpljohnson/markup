@@ -213,7 +213,7 @@ export const pi: Module = {
         { t: "After the bill is read", ok: true, why: "Clause 2(c)–(d).", at: [5, 6] },
         { t: "Any time", why: "Clause 2(c) restricts it.", at: [5] },
         { t: "Never", why: "Clause 2(d) allows it after reading.", at: [6] },
-        { t: "Only in the Senate", why: "This is a House rule." },
+        { t: "Only during general debate", why: "Only after the bill is read." },
       ],
     },
     {
@@ -381,7 +381,7 @@ export const pi: Module = {
       ask: "A CR includes a section extending an expiring AI authority. What kind of CR component is it?",
       opts: [
         { t: "Legislative", ok: true, why: "CRs sometimes extend or amend other laws, per CRS R46595." },
-        { t: "Anomaly", why: "Anomalies adjust funding." },
+        { t: "An anomaly", why: "Anomalies adjust funding." },
         { t: "Rate", why: "The rate sets funding." },
         { t: "Duration", why: "Duration sets the end date." },
       ],

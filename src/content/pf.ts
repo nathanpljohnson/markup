@@ -196,7 +196,7 @@ export const pf: Module = {
       opts: [
         { t: "The legislative correspondent", ok: true, why: "LCs draft and manage constituent mail.", at: [5] },
         { t: "The chief of staff", why: "The chief runs the whole office.", at: [2] },
-        { t: "The district caseworker", why: "Caseworkers handle agency cases.", at: [6] },
+        { t: "The district office caseworker", why: "Caseworkers handle agency cases.", at: [6] },
         { t: "The legislative director", why: "LDs lead the legislative team.", at: [3] },
       ],
     },
@@ -217,7 +217,7 @@ export const pf: Module = {
         { t: "The legislative director", ok: true, why: "LDs supervise and mentor legislative staff.", at: [3] },
         { t: "The scheduler", why: "Not a supervisory legislative role.", at: [7] },
         { t: "The caseworker", why: "Caseworkers are constituent staff.", at: [6] },
-        { t: "A committee clerk", why: "Committee staff are separate." },
+        { t: "A clerk on the committee staff", why: "Committee staff are separate." },
       ],
     },
     {
@@ -245,7 +245,7 @@ export const pf: Module = {
       ask: "What account pays House Members’ staff?",
       opts: [
         { t: "The Representational Allowance", ok: true, why: "Named in subsection (a).", at: [2] },
-        { t: "The campaign committee", why: "Official staff are paid with official funds." },
+        { t: "The Member’s campaign committee", why: "Official staff are paid with official funds." },
         { t: "The committee budget", why: "That pays committee staff." },
         { t: "Leadership office funds", why: "That pays leadership staff." },
       ],
@@ -345,7 +345,7 @@ export const pf: Module = {
       ask: "A chair asks an agency for records about many people, within the committee’s jurisdiction. Is written consent needed?",
       opts: [
         { t: "No; paragraph (9) covers it", ok: true, why: "Committees within jurisdiction are covered.", at: [5] },
-        { t: "Yes, from each person", why: "Paragraph (9) applies to committees." },
+        { t: "Yes, from each person named", why: "Paragraph (9) applies to committees." },
         { t: "Yes, from the chair", why: "The chair is not the record subject." },
         { t: "Only for tax records", why: "Not the test." },
       ],
@@ -365,7 +365,7 @@ export const pf: Module = {
       ask: "Brief your new intern: who does what on a legislative team?",
       opts: [
         { t: "LD leads; LAs own issues; LCs write", ok: true, why: "Lines 3 to 5.", at: [3, 4, 5] },
-        { t: "LCs lead, LDs answer mail", why: "Reversed." },
+        { t: "LCs lead; LDs answer constituent mail", why: "Reversed." },
         { t: "Caseworkers draft the bills", why: "LAs draft bills." },
         { t: "The scheduler sets the policy", why: "Schedulers manage time." },
       ],
@@ -407,7 +407,7 @@ export const pf: Module = {
         { t: "No campaign work on official time", ok: true, why: "Committee staff serve the committee, on official funds." },
         { t: "Nothing; staff may help", why: "Official resources are for official work." },
         { t: "Only the release’s format", why: "The purpose is the problem." },
-        { t: "Only if done in the office", why: "The work itself is the problem." },
+        { t: "Only if it is done in the office", why: "The work itself is the problem." },
       ],
     },
     {
@@ -415,7 +415,7 @@ export const pf: Module = {
       ask: "Your boss asks where the Constitution lists a Member’s duties. What do you say?",
       opts: [
         { t: "It sets only qualifications", ok: true, why: "It is silent on duties.", at: [2] },
-        { t: "Article I, Section 8", why: "That lists Congress’s powers." },
+        { t: "Article I, Section 8, clause 18", why: "That lists Congress’s powers." },
         { t: "Article II, Section 1", why: "That is the President." },
         { t: "The 17th Amendment", why: "That concerns Senate elections." },
       ],
