@@ -1471,6 +1471,52 @@ const list: Passage[] = [
     ],
     foot: 'Figures are invented for practice. A 302(a) allocation comes from the budget resolution; the Committee divides it into 302(b) suballocations.',
   },
+  {
+    id: 'oversight-letter', source: 'practice', label: 'Invented committee oversight letter, in the usual form.',
+    blocks: [
+      'c|Congress of the United States — Committee on Science, Space, and Technology',
+      'Dear Director:',
+      'The Committee is examining the National Institute of Standards and Technology’s implementation of its artificial intelligence evaluation program. [c:Pursuant to Rules X and XI of the Rules of the House of Representatives], [v:please provide] the following [t:by 5:00 p.m. on January 15, 2027]:',
+      '1|1. All documents and communications referring or relating to the selection of evaluation contractors since January 1, 2026.',
+      '1|2. A briefing for Committee staff on the program’s budget and staffing.',
+      'If you have questions about this request, please contact Committee staff. Thank you for your attention to this matter.',
+      'Sincerely, Chairman',
+    ],
+  },
+  {
+    id: 'cra-801', source: 'code', label: '5 U.S.C. 801(a)(1)(A), (a)(3), (b) (Congressional Review Act)',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap8-sec801.htm',
+    blocks: [
+      '§801. Congressional review',
+      '[e:(a)(1)(A)] [t:Before a rule can take effect], the [a:Federal agency promulgating such rule] [v:shall submit] to each House of the Congress and to the Comptroller General a report containing—',
+      '1|[e:(i)] a copy of the rule;',
+      '1|[e:(ii)] a concise general statement relating to the rule, including whether it is a [d:major rule]; and',
+      '1|[e:(iii)] the proposed effective date of the rule.',
+      'c|∗ ∗ ∗ ∗ ∗ ∗ ∗',
+      '[e:(3)] A [d:major rule] relating to a report submitted under paragraph (1) [v:shall take effect] on [t:the latest of]—',
+      '1|[e:(A)] the later of the date occurring [t:60 days after] the date on which—',
+      '2|[e:(i)] the Congress receives the report submitted under paragraph (1); or',
+      '2|[e:(ii)] the rule is published in the Federal Register, if so published;',
+      '1|[e:(C)] the date the rule would have otherwise taken effect, if not for this section ([c:unless a joint resolution of disapproval under section 802 is enacted]).',
+      'c|∗ ∗ ∗ ∗ ∗ ∗ ∗',
+      '[e:(b)(1)] A rule [v:shall not] take effect (or continue), [c:if the Congress enacts a joint resolution of disapproval], described under section 802, of the rule.',
+      '[e:(2)] A rule that does not take effect (or does not continue) under paragraph (1) [v:may not] be reissued in substantially the same form, and a new rule that is substantially the same as such a rule [v:may not] be issued, [c:unless the reissued or new rule is specifically authorized by a law enacted after the date of the joint resolution disapproving the original rule].',
+    ],
+    foot: 'Subparagraph (a)(3)(B), on the date when the President vetoes a disapproval resolution, is omitted.',
+  },
+  {
+    id: 'cra-802', source: 'code', label: '5 U.S.C. 802(a), (c), (d)(2) (Congressional Review Act)',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap8-sec802.htm',
+    blocks: [
+      '§802. Congressional disapproval procedure',
+      '[e:(a)] For purposes of this section, the term “[d:joint resolution]” means only a joint resolution introduced in the period beginning on the date on which the report referred to in section 801(a)(1)(A) is received by Congress and ending [t:60 days thereafter] ([c:excluding days either House of Congress is adjourned for more than 3 days during a session of Congress]), the matter after the resolving clause of which is as follows: “That Congress disapproves the rule submitted by the ____ relating to ____, and such rule shall have no force or effect.” (The blank spaces being appropriately filled in).',
+      'c|∗ ∗ ∗ ∗ ∗ ∗ ∗',
+      '[e:(c)] In the Senate, if the committee to which is referred a joint resolution described in subsection (a) has not reported such joint resolution (or an identical joint resolution) at the end of [t:20 calendar days] after the submission or publication date defined under subsection (b)(2), such committee [v:may be discharged] from further consideration of such joint resolution upon a petition supported in writing by [m:30] Members of the Senate, and such joint resolution shall be placed on the calendar.',
+      'c|∗ ∗ ∗ ∗ ∗ ∗ ∗',
+      '[e:(d)(2)] In the Senate, debate on the joint resolution, and on all debatable motions and appeals in connection therewith, [v:shall be limited to] [t:not more than 10 hours], which shall be divided equally between those favoring and those opposing the joint resolution. A motion further to limit debate is in order and not debatable. An amendment to, or a motion to postpone, or a motion to proceed to the consideration of other business, or a motion to recommit the joint resolution [v:is not in order].',
+    ],
+    foot: 'Subsections (b) and (d)(1) and later provisions are omitted.',
+  },
 ]
 
 export const PASSAGES: Record<string, Passage> = Object.fromEntries(list.map((p) => [p.id, p]))

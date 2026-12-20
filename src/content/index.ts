@@ -7,6 +7,7 @@ import { pa } from './pa'
 import { pb } from './pb'
 import { pc } from './pc'
 import { pd } from './pd'
+import { pe } from './pe'
 import { m4 } from './m4'
 import { m5 } from './m5'
 import { m6 } from './m6'
@@ -27,7 +28,7 @@ export { PASSAGES } from './passages'
 
 export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18]
 export const MODULES = BUILT
-export const TRACK2: Module[] = [pa, pb, pc, pd]
+export const TRACK2: Module[] = [pa, pb, pc, pd, pe]
 // Every section that can be opened, across both tracks.
 export const ALL: Module[] = [...BUILT, ...TRACK2]
 
@@ -101,7 +102,7 @@ export const OUTLINE: OutlineDivision[] = [
           { id: 'pb', label: 'Unit B', title: 'Committees and jurisdiction', built: true },
           { id: 'pc', label: 'Unit C', title: 'The floor and strategy', built: true },
           { id: 'pd', label: 'Unit D', title: 'Budget, appropriations, funding fights', built: true },
-          { id: 'pe', label: 'Unit E', title: 'Oversight and the executive branch' },
+          { id: 'pe', label: 'Unit E', title: 'Oversight and the executive branch', built: true },
         ],
       },
     ],
