@@ -12,10 +12,11 @@ import { m8 } from './m8'
 import { m9 } from './m9'
 import { m10 } from './m10'
 import { m11 } from './m11'
+import { m12 } from './m12'
 
 export { PASSAGES } from './passages'
 
-export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11]
+export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12]
 export const MODULES = BUILT
 export const TRACK2: Module[] = [pa]
 // Every section that can be opened, across both tracks.
@@ -64,7 +65,7 @@ export const OUTLINE: OutlineDivision[] = [
       {
         title: 'TITLE IV—MONEY AND THE EXECUTIVE BRANCH',
         items: [
-          { id: 'm12', label: 'Sec. 12', title: 'Money in authorizing bills' },
+          { id: 'm12', label: 'Sec. 12', title: 'Money in authorizing bills', built: true },
           { id: 'm13', label: 'Sec. 13', title: 'Appropriations: its own dialect' },
           { id: 'm14', label: 'Sec. 14', title: 'Provisions that direct the executive branch' },
           { id: 'm15', label: 'Sec. 15', title: 'NDAA and defense dialect' },
