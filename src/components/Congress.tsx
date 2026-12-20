@@ -1,4 +1,4 @@
-import { nextOf, statusOf, type Status } from '../progress'
+import { activeOf, nextOf, statusOf, type Status } from '../progress'
 import { useStore } from '../store'
 import { OUTLINE } from '../content/outline'
 import { Hill, type Light } from './Hill'
@@ -25,7 +25,8 @@ const lightOf = (s: Status, next: boolean): Light => (s.kind === 'unwritten' ? '
 
 export function Congress({ go }: { go: (h: string) => void }) {
   const s = useStore()
-  const next = nextOf(UNITS, s)
+  const unfinished = activeOf(UNITS, s)
+  const next = unfinished ?? nextOf(UNITS, s)
   const units = UNITS.map((item) => {
     const status = statusOf(item, s.modules[item.id])
     return { item, letter: item.label.replace('Unit ', ''), status, next: item === next, light: lightOf(status, item === next) }
@@ -94,8 +95,8 @@ export function Congress({ go }: { go: (h: string) => void }) {
         <div className="scene-foot">
           <p>It leaves a House committee, crosses the Capitol, and ends at the White House. A model, not to scale.</p>
           {up && (
-            <button type="button" className="btn hot big" onClick={() => go(`#${up.item.id}`)}>
-              {up.status.steps ? 'Continue' : 'Start'} {up.item.label}: {up.item.title}
+            <button type="button" className="btn hot big" onClick={() => go(`#${up.item.id}${unfinished ? '/resume' : ''}`)}>
+              {unfinished ? 'Resume' : up.status.steps ? 'Continue' : 'Start'} {up.item.label}: {up.item.title}
             </button>
           )}
           <p className="soft">This track is optional. The lights come on as you learn each unit.</p>

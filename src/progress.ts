@@ -18,6 +18,8 @@ const pc = (n: number) => `${Math.round(n * 100)}%`
 export function statusOf(item: OutlineItem, p?: ModuleProgress): Status {
   if (!item.built) return { kind: 'unwritten', steps: 0, text: 'Not yet written', short: 'Not yet written' }
   if (p?.passed) return { kind: 'passed', steps: 4, text: `Passed, ${pc(p.gauntletBest ?? 0)}`, short: pc(p.gauntletBest ?? 0) }
+  const practiceBest = p?.practiceBest ?? 0
+  if (practiceBest >= PASS) return { kind: 'passed', steps: 4, text: `Passed in practice, ${pc(practiceBest)}`, short: 'Practice pass' }
   if (p?.gauntletBest !== undefined)
     return { kind: 'near', steps: 3, text: `Gauntlet best ${pc(p.gauntletBest)}, need 80%`, short: `${pc(p.gauntletBest)}, need 80%` }
   if (p?.drillDone) return { kind: 'started', steps: 3, text: 'Drill done, gauntlet next', short: 'Gauntlet next' }
@@ -26,7 +28,14 @@ export function statusOf(item: OutlineItem, p?: ModuleProgress): Status {
 }
 
 // The recommended section: the first written one that is not passed. Nothing is locked.
-export const nextOf = (items: OutlineItem[], s: State) => items.find((i) => i.built && !s.modules[i.id]?.passed)
+export const nextOf = (items: OutlineItem[], s: State) => items.find((i) => i.built && statusOf(i, s.modules[i.id]).kind !== 'passed')
+
+export function activeOf(items: OutlineItem[], state: State) {
+  return items.filter((item) => {
+    const phase = state.sessions[item.id]?.phase
+    return item.built && (phase === 'lesson' || phase === 'drill' || phase === 'gauntlet')
+  }).sort((a, b) => (state.sessions[b.id]?.updatedAt ?? 0) - (state.sessions[a.id]?.updatedAt ?? 0))[0]
+}
 
 export function calibration(s: State) {
   const { sureRight, sureWrong } = s.calib

@@ -1,17 +1,27 @@
-import { calibration, ICONS, nextOf, statusOf, titleName } from '../progress'
+import { activeOf, calibration, ICONS, nextOf, statusOf, titleName } from '../progress'
 import { dueCards, useStore } from '../store'
 import { OUTLINE } from '../content/outline'
 import { Dome, type Stone } from './Dome'
+import type { Session } from '../session'
 import { Icon, Stat } from './ui'
 
 const ITEMS = OUTLINE[0].titles.flatMap((t) => t.items)
 const VERB = ['Start', 'Continue', 'Continue', 'Continue'] as const
 
+function action(n: number, steps: number, session?: Session) {
+  if (session?.phase === 'lesson') return `Resume lesson · Idea ${session.ci + 1}`
+  if (session?.phase === 'drill' || session?.phase === 'gauntlet') {
+    return `Resume ${session.phase} · ${session.idx + 1} of ${session.queue.length}`
+  }
+  return `${VERB[steps] ?? 'Continue'} Section ${n}`
+}
+
 export function Home({ go }: { go: (h: string) => void }) {
   const s = useStore()
   const due = dueCards(s).length
   const cal = calibration(s)
-  const next = nextOf(ITEMS, s)
+  const unfinished = activeOf(ITEMS, s)
+  const next = unfinished ?? nextOf(ITEMS, s)
   const stones: Stone[] = ITEMS.map((item, n) => ({ item, n, status: statusOf(item, s.modules[item.id]), next: item === next }))
   const passed = stones.filter((x) => x.status.kind === 'passed').length
   const up = stones.find((x) => x.next)
@@ -21,28 +31,19 @@ export function Home({ go }: { go: (h: string) => void }) {
       <div className="home-top">
         <div className="home-side">
           <div>
-            <h1>
-              Build{' '}
-              <br />
-              the{' '}
-              <br />
-              dome
-            </h1>
-            <p className="lede">
-              {ITEMS.length === 19 ? 'Nineteen' : ITEMS.length} sections, from the steps to the statue. Pass one and it turns
-              solid.
-            </p>
+            <h1>Learn to read federal bills</h1>
+            <p className="lede">Work through annotated legislation, practice on real bill text, and fill in the Capitol dome as you pass each section.</p>
           </div>
           <div className="home-next">
             {up ? (
               <>
-                <p className="eyebrow">Next stone</p>
+                <p className="eyebrow">Next in the course</p>
                 <p className="next-title">{up.item.title}</p>
                 <p className="next-note">
                   Section {up.n}. {up.status.text}.
                 </p>
-                <button type="button" className="btn hot big" onClick={() => go(`#${up.item.id}`)}>
-                  {VERB[up.status.steps] ?? 'Continue'} Section {up.n}
+                <button type="button" className="btn hot big" onClick={() => go(`#${up.item.id}${unfinished ? '/resume' : ''}`)}>
+                  {action(up.n, up.status.steps, s.sessions[up.item.id])}
                 </button>
               </>
             ) : (
@@ -53,6 +54,7 @@ export function Home({ go }: { go: (h: string) => void }) {
                 </button>
               </>
             )}
+            <button type="button" className="browse-outline" onClick={() => document.getElementById('course-outline')?.focus()}>Browse all sections</button>
             <dl className="facts">
               <div>
                 <dt>{passed}</dt>
@@ -75,7 +77,7 @@ export function Home({ go }: { go: (h: string) => void }) {
         <Dome stones={stones} />
       </div>
 
-      <nav className="sections" aria-label="All sections">
+      <nav className="sections" id="course-outline" tabIndex={-1} aria-label="All sections">
         {OUTLINE[0].titles.map((t, ti) => (
           <section key={t.title}>
             <h2>
@@ -100,8 +102,9 @@ export function Home({ go }: { go: (h: string) => void }) {
         ))}
         <a className="to-congress" href="#congress">
           <b>How Congress moves a bill</b>
-          <span>Procedure. Five optional units, on their own map.</span>
+          <span>Ten optional units on congressional procedure.</span>
         </a>
+        <p className="course-storage">Progress is saved in this browser. <a href="#reference/progress">Back up or restore progress</a>.</p>
       </nav>
     </main>
   )

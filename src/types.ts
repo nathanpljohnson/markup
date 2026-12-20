@@ -13,6 +13,8 @@ export type Passage = {
   source: Source
   label: string
   url?: string
+  adapted?: boolean
+  extraSources?: { label: string; url: string }[]
   head?: string[]
   // Each block: optional "N|" prefix sets the indent level, "c|" centers it.
   blocks: string[]
@@ -34,6 +36,7 @@ export type Question = {
   opts: Option[]
   p?: string
   hl?: number[]
+  evidence?: number
   annot?: Annot
   focus?: Mark[]
 }
@@ -58,6 +61,7 @@ export type Module = {
   concepts: Concept[]
   drill: string[]
   gauntlet: string[]
+  retest?: string[]
   questions: Question[]
   reads?: Read[]
 }

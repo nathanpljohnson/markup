@@ -1,14 +1,15 @@
 import type { Module } from '../types'
+import { capstoneRetest } from './m18-retest'
 
 export const m18: Module = {
   id: "m18",
   num: 18,
   title: "Capstone gauntlets: longer real bills",
-  blurb: "Put every skill together on longer enacted text: an AI initiative, an office created in a State Department bill, an omnibus frame, appropriations accounts, and a full notice-and-removal regime.",
-  objectives: ["Brief who, what, and when in an AI law", "Read an office created by amendment", "Navigate an omnibus’s frame", "Read appropriations accounts side by side", "Brief a platform’s duties", "Brief the enforcement scheme"],
+  blurb: "Put every skill together on longer enacted text: a super intelligence initiative, an office created in a State Department bill, an omnibus frame, appropriations accounts, and a full notice-and-removal regime.",
+  objectives: ["Brief who, what, and when in a super intelligence law", "Read an office created by amendment", "Navigate an omnibus’s frame", "Read appropriations accounts side by side", "Brief a platform’s duties", "Brief the enforcement scheme"],
   concepts: [
     {
-      id: "initiative", title: "Brief who, what, and when in an AI law", p: "naiia-5101", hl: [2, 7, 11, 14],
+      id: "initiative", title: "Brief who, what, and when in a super intelligence law", p: "naiia-5101", hl: [2, 7, 11, 14],
       body: [
         "Start with the actor and verb: the President shall establish the Initiative. Then find who does the work ({acting through}), what it must include, what it may not touch, and when it ends.",
         "{Include the following} introduces required activities without limiting the Initiative to them. A sunset tied to {the date of enactment of this Act} needs the enactment date to compute.",
@@ -101,7 +102,9 @@ export const m18: Module = {
   ],
   drill: ["m18.d1", "m18.d2", "m18.d3", "m18.d4", "m18.d5", "m18.d6", "m18.d7", "m18.d8", "m18.d9", "m18.d10", "m18.d11", "m18.d12", "m18.d13", "m18.d14", "m18.d15", "m18.d16", "m18.d17", "m18.d18"],
   gauntlet: ["m18.g1", "m18.g2", "m18.g3", "m18.g4", "m18.g5", "m18.g6", "m18.g7", "m18.g8", "m18.g9", "m18.g10"],
+  retest: capstoneRetest.map((question) => question.id),
   questions: [
+    ...capstoneRetest,
     {
       id: "m18.c1", tier: 3, concept: "initiative", p: "naiia-5101", hl: [14],
       ask: "Pub. L. 116–283 was enacted January 1, 2021. When does the Initiative end?",
@@ -413,7 +416,7 @@ export const m18: Module = {
       ],
     },
     {
-      id: "m18.g8", tier: 4, concept: "initiative", p: "naiia-5101", hl: [6],
+      id: "m18.g8", tier: 4, concept: "initiative", p: "naiia-5101", hl: [6], evidence: 6,
       ask: "Which purpose ties civilian, defense, and intelligence work together?",
       opts: [
         { t: "Purpose (4)", ok: true, why: "It coordinates activities among all three.", at: [6] },

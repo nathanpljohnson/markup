@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { SourceLink } from './SourceLink'
 import { inline, MARKS, usedMarks } from '../marks'
 import type { Annot, Mark, Passage } from '../types'
 
@@ -75,12 +76,13 @@ export function BillPage({
     <figure className="bill">
       {source && (
         <figcaption className={`source src-${p.source}`}>
-          <strong>{SOURCE[p.source]}</strong>
+          <strong>{p.adapted ? 'Source summary' : SOURCE[p.source]}</strong>
           <span className="source-label">
             {p.url ? (
-              <a href={p.url} target="_blank" rel="noreferrer">
-                {p.label}
-              </a>
+              <>
+                <SourceLink url={p.url}>{p.label}</SourceLink>
+                {p.extraSources?.map((item) => <span key={item.url}> · <SourceLink url={item.url}>{item.label}</SourceLink></span>)}
+              </>
             ) : (
               p.label.replace(/^Practice text\.\s*/, '')
             )}
@@ -110,14 +112,14 @@ export function BillPage({
             const f = on ? [...(annot === 'focus' ? (focus ?? []) : []), 'e' as Mark] : focus
             return (
               <li
+                value={n}
                 key={i}
                 data-line={n}
                 className={`${center ? 'c ' : ''}${hl.includes(n) && !draw ? 'hl ' : ''}${right ? 'is-right' : wrong ? 'is-wrong' : ''}`}
                 style={{ '--ind': ind } as CSSProperties}
               >
-                <span className="ln" aria-hidden="true">
-                  {n}
-                </span>
+                <span className="ln" aria-hidden="true">{n}</span>
+                <span className="vh">Line {n}. </span>
                 {draw?.wrong?.length ? <Bracket lines={draw.wrong} n={n} ind={depth(draw.wrong)} tone="wrong" /> : null}
                 {draw?.right.length ? <Bracket lines={draw.right} n={n} ind={depth(draw.right)} tone="right" /> : null}
                 <span className="lt">{inline(text, a, f)}</span>

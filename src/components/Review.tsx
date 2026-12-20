@@ -1,109 +1,105 @@
 import { useState } from 'react'
 import { calibration } from '../progress'
-import { dueCards, useStore } from '../store'
-import { BUILT, MODULE_OF, OUTLINE, QUESTIONS } from '../content'
+import { dueCards, nextDue, saveReview, seenQuestions, useStore } from '../store'
+import { OUTLINE } from '../content/outline'
+import { loadUnit, shuffled, unitOf, type UnitContent } from '../content/load'
 import { QuestionCard } from './QuestionCard'
-import { Stat } from './ui'
+import type { ReviewSession } from '../session'
 
-function mixed(seen: string[]) {
-  const pool = BUILT.flatMap((m) => [...m.drill, ...m.gauntlet])
-  const unique = [...new Set(pool)]
-  const seenFirst = unique.filter((id) => seen.includes(id))
-  const src = seenFirst.length >= 10 ? seenFirst : unique
-  return src.sort(() => Math.random() - 0.5).slice(0, 10)
-}
+const items = OUTLINE.flatMap((division) => division.titles.flatMap((title) => title.items))
+const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 
-const ITEMS = OUTLINE.flatMap((d) => d.titles.flatMap((t) => t.items))
-const sectionOf = (id: string) => {
-  const item = ITEMS.find((i) => i.id === MODULE_OF[id].id)
-  const label = item?.label ?? ''
-  return { mark: label.replace('Sec. ', '§').replace('Unit ', ''), name: label.replace('Sec.', 'Section'), title: item?.title ?? '' }
-}
+export function Review() {
+  const state = useStore()
+  const due = dueCards(state)
+  const next = nextDue(state)
+  const seen = seenQuestions(state)
+  const [units, setUnits] = useState<UnitContent[]>()
+  const [completed, setCompleted] = useState<ReviewSession>()
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<'due' | 'mixed' | 'resume'>()
+  const batch = state.review
+  const idx = batch?.marks.length ?? 0
+  const id = batch?.ids[idx]
 
-export function Review({ go }: { go: (h: string) => void }) {
-  const s = useStore()
-  const [queue] = useState(() => {
-    // Skip ids whose question has since been removed from the course.
-    const due = dueCards(s).filter((id) => QUESTIONS[id])
-    return due.length ? { kind: 'due' as const, ids: due.slice(0, 20) } : { kind: 'mixed' as const, ids: mixed(s.seen) }
-  })
-  const [marks, setMarks] = useState<boolean[]>([])
+  async function start(kind: ReviewSession['kind'] | 'resume') {
+    if (kind !== 'resume' && id && !window.confirm('Replace the unfinished review session?')) return
+    const ids = kind === 'resume' ? batch?.ids ?? []
+      : kind === 'due' ? due.slice(0, 20) : shuffled(seen).slice(0, 10)
+    setLoading(true)
+    setError(undefined)
+    try {
+      const loaded = await Promise.all([...new Set(ids.map(unitOf))].map(loadUnit))
+      const valid = ids.filter((id) => loaded.some(({ module }) => module.questions.some((q) => q.id === id)))
+      if (kind === 'resume' && batch && valid.length !== ids.length) throw new Error('The course content changed.')
+      if (kind !== 'resume') saveReview({ run: crypto.randomUUID(), kind, ids: valid, marks: [] })
+      setUnits(loaded)
+      setCompleted(undefined)
+      window.scrollTo(0, 0)
+    } catch {
+      setError(kind)
+    } finally {
+      setLoading(false)
+    }
+  }
 
-  const idx = marks.length
-  const id = queue.ids[idx]
-  const name = queue.kind === 'due' ? 'Review' : 'Mixed practice'
-
-  if (id) {
-    const from = sectionOf(id)
+  if (id && batch && units) {
+    const unit = units.find(({ module }) => module.id === unitOf(id))!
+    const question = unit.module.questions.find((q) => q.id === id)!
+    const from = items.find((item) => item.id === unit.module.id)
     return (
-      <div className="review">
-        <ol className="rail" aria-label={`${name}, question ${idx + 1} of ${queue.ids.length}`}>
-          {queue.ids.map((x, i) => (
-            <li key={x} className={i === idx ? 'now' : i < idx ? 'past' : ''} aria-current={i === idx ? 'step' : undefined}>
-              <b>{sectionOf(x).mark}</b>
-              {i < idx && <Stat kind={marks[i] ? 'passed' : 'near'} size={16} />}
-            </li>
-          ))}
-        </ol>
+      <main className="assessment">
         <QuestionCard
-          key={id + idx}
-          q={QUESTIONS[id]}
-          annot="none"
-          label={`${name} · ${idx + 1} of ${queue.ids.length}`}
-          from={`From ${from.name}, ${from.title}`}
-          onDone={(r) => {
-            setMarks([...marks, r.right])
+          key={`${id}-${idx}`}
+          q={question}
+          passage={unit.passages[question.p ?? '']}
+          hideHints
+          label={`${batch.kind === 'due' ? 'Review' : 'Mixed practice'} · ${idx + 1} of ${batch.ids.length}`}
+          from={from && `From ${from.label.replace('Sec.', 'Section')}, ${from.title}`}
+          persist={{ owner: 'review', key: `${batch.run}-${idx}-${id}` }}
+          onDone={(result) => {
+            const updated = { ...batch, marks: [...batch.marks, result.right] }
+            if (updated.marks.length === batch.ids.length) {
+              setCompleted(updated)
+              saveReview(undefined)
+            } else saveReview(updated)
             window.scrollTo(0, 0)
           }}
         />
-      </div>
+      </main>
     )
   }
 
-  const right = marks.filter(Boolean).length
-  const c = s.calib
-  const cal = calibration(s)
-  const top = Math.max(c.sureRight, c.sureWrong, c.guessRight, c.guessWrong, 1)
-  const sq = (n: number, cls: string, what: string) => (
-    <div className={`sq ${cls}`} style={{ width: `${Math.max(22, Math.sqrt(n / top) * 100)}%` }}>
-      <b>{n}</b>
-      <span className="vh"> {what}</span>
-    </div>
-  )
+  const cal = calibration(state)
   return (
     <main className="fill reviewed">
       <div>
-        <h1>{queue.kind === 'due' ? 'Queue cleared.' : 'Set done.'}</h1>
-        <p className="lede">
-          {right} of {queue.ids.length} right.
-        </p>
-        <p>
-          Right answers move to a longer interval (1, 3, 7, 16, then 35 days). Misses come back tomorrow, confident misses
-          first.
-        </p>
+        <h1>{completed ? 'Session complete' : 'Review'}</h1>
+        {completed && <p className="lede">{completed.marks.filter(Boolean).length} of {completed.ids.length} correct.</p>}
+        {id && batch && <button type="button" className="btn hot big" disabled={loading}
+          onClick={() => void start('resume')}>Resume {batch.kind === 'due' ? 'review' : 'mixed practice'} · {idx + 1} of {batch.ids.length}</button>}
+        <h2>Due now</h2>
+        <p>{due.length ? `${due.length} ${due.length === 1 ? 'question' : 'questions'} due.` : 'You’re caught up.'}</p>
+        {due.length > 0 && <button type="button" className="btn hot big" disabled={loading} onClick={() => void start('due')}>
+          {completed ? 'Start next batch' : 'Start review'} · {Math.min(due.length, 20)}
+        </button>}
+        {next && <p>Next due <time dateTime={new Date(next).toISOString()}>{dateFormat.format(next)}</time>.</p>}
+        <h2>Mixed practice</h2>
+        <p>{seen.length ? 'Revisit questions you’ve already answered.' : 'Answer a question in the course to start mixed practice.'}</p>
         <div className="stack row">
-          <button type="button" className="btn hot big" onClick={() => go('#course')}>
-            Back to course
-          </button>
+          {seen.length > 0 && <button type="button" className="btn plain big" disabled={loading} onClick={() => void start('mixed')}>Start mixed practice</button>}
+          <a href="#course" className="btn plain big">Back to course</a>
         </div>
+        {loading && <p role="status">Loading questions…</p>}
+        {error && <p role="alert">Questions couldn’t load. <button type="button" className="btn plain" onClick={() => void start(error)}>Retry</button></p>}
       </div>
       <section>
-        <h2>When you say you're sure, are you?</h2>
-        <p>
-          {cal.pct ? `${cal.pct} of the time. ` : ''}
-          {cal.note}
-        </p>
-        <div className="calib">
-          <span />
-          <b>Right</b>
-          <b>Wrong</b>
-          <b>Said sure</b>
-          {sq(c.sureRight, 'ok', 'sure and right')}
-          {sq(c.sureWrong, 'hot', 'sure and wrong')}
-          <b>Guessed</b>
-          {sq(c.guessRight, 'ok', 'guessed and right')}
-          {sq(c.guessWrong, 'dim', 'guessed and wrong')}
-        </div>
+        <h2>How accurate is your confidence?</h2>
+        <p>{cal.pct ? `${cal.pct} correct when sure. ` : ''}{cal.note}</p>
+        <dl>
+          <dt>Sure</dt><dd>{state.calib.sureRight} right, {state.calib.sureWrong} wrong</dd>
+          <dt>Guessed</dt><dd>{state.calib.guessRight} right, {state.calib.guessWrong} wrong</dd>
+        </dl>
       </section>
     </main>
   )

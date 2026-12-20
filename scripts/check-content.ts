@@ -24,9 +24,10 @@ for (const m of all) {
   if (moduleIds.has(m.id)) errs.push(`${m.id}: duplicate module id`)
   moduleIds.add(m.id)
   const qids = new Set(m.questions.map((q) => q.id))
-  const refs = [...m.drill, ...m.gauntlet, ...m.concepts.map((c) => c.check)]
+  const refs = [...m.drill, ...m.gauntlet, ...(m.retest ?? []), ...m.concepts.map((c) => c.check)]
   for (const id of refs) if (!qids.has(id)) errs.push(`${m.id}: references missing question ${id}`)
   const used = new Set(refs)
+  if (used.size !== refs.length) errs.push(`${m.id}: duplicate question across phases`)
   for (const id of qids) if (!used.has(id)) warns.push(`${m.id}: ${id} is never used`)
   for (const id of m.gauntlet) if (m.drill.includes(id)) errs.push(`${m.id}: gauntlet item ${id} also appears in the drill`)
 
@@ -54,6 +55,7 @@ for (const m of all) {
       marks(q.id, o.why)
     }
     marks(q.id, q.ask)
+    if (q.evidence && (!q.p || q.evidence < 1 || q.evidence > (PASSAGES[q.p]?.blocks.length ?? 0))) errs.push(`${q.id}: invalid evidence line`)
     if (q.hl && !q.p) errs.push(`${q.id}: hl without passage`)
     if (q.p && !PASSAGES[q.p]) errs.push(`${q.id}: unknown passage ${q.p}`)
     if (q.p) for (const n of q.hl ?? []) if (n < 1 || n > PASSAGES[q.p].blocks.length) errs.push(`${q.id}: hl ${n} out of range`)

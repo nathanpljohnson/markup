@@ -1,7 +1,6 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { inline } from '../marks'
-import type { Concept } from '../types'
-import { PASSAGES } from '../content'
+import type { Concept, Passage } from '../types'
 import { BillPage } from './BillPage'
 import { lineY, useMeasure } from './useLines'
 
@@ -25,9 +24,10 @@ function Body({ body }: { body: string[] }) {
 
 // The teaching sits in the margin beside the line it explains. A concept without its own
 // notes shows its whole text as one comment on its first highlighted line.
-export function Lesson({ c }: { c: Concept }) {
+export function Lesson({ c, passage: p }: { c: Concept; passage?: Passage }) {
   const box = useRef<HTMLDivElement>(null)
-  const p = c.p ? PASSAGES[c.p] : undefined
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => { title.current?.focus() }, [c.id])
   const notes = c.notes ?? []
   const pins = notes.length ? notes.map((n) => n.at) : [c.hl?.[0] ?? 0]
 
@@ -53,7 +53,7 @@ export function Lesson({ c }: { c: Concept }) {
   if (!p)
     return (
       <article className="lesson solo">
-        <h1>{c.title}</h1>
+        <h1 ref={title} tabIndex={-1}>{c.title}</h1>
         <Body body={c.body} />
       </article>
     )
@@ -61,7 +61,7 @@ export function Lesson({ c }: { c: Concept }) {
   return (
     <article className="lesson">
       <header className={`lhead ${notes.length ? '' : 'bare'}`}>
-        <h1>{c.title}</h1>
+        <h1 ref={title} tabIndex={-1}>{c.title}</h1>
         {notes.length > 0 && (
           <div className={c.body.length > 2 ? 'lbody two' : 'lbody'}>
             <Body body={c.body} />

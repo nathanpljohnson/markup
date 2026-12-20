@@ -844,7 +844,7 @@ h2 {
   font-weight: 600;
   color: var(--ink2);
 }
-.qask h2 {
+.qask h1 {
   font-size: clamp(22px, 2.1vw, 29px);
   line-height: 1.16;
   letter-spacing: -0.028em;
@@ -947,8 +947,15 @@ h2 {
 }
 
 /* ---- A confident miss takes the screen ---- */
+.takeover:not([open]) { display: none; }
 .takeover {
   position: fixed;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
   inset: 0;
   z-index: 20;
   display: flex;
@@ -2427,3 +2434,69 @@ a.unit.is-next:hover {
     transition: none !important;
   }
 }
+
+/* Keep the course map and bill-reading layout usable on narrow screens. */
+.home-side h1 { font-size: clamp(46px, 4.3vw, 68px); }
+.browse-outline {
+  display: block;
+  margin-top: 14px;
+  border: 0;
+  padding: 7px 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.course-storage, .route-status, .storage-warning { padding: 16px var(--pad, 16px); }
+.route-status a { margin-inline-start: 1rem; }
+.storage-warning { margin: 0; background: var(--p2); }
+.assessment { min-height: calc(100dvh - 60px); display: flex; flex-direction: column; min-width: 0; }
+.assessment > .bar { margin-top: auto; }
+.assessment :focus-visible, .sections:focus-visible { outline: 2px solid var(--mag); outline-offset: 3px; }
+.passage-jump { display: none; }
+.evidence-note { margin-block-end: 0; }
+.progress-controls input { max-width: 100%; }
+.ref-main .progress-controls { margin-block: 32px; }
+
+@media (max-width: 980px) {
+  .passage-jump { display: inline-flex; margin-block: 8px; }
+  .qbill > .passage-jump { margin-inline-start: 12px; }
+  .qask h1 { scroll-margin-block: 1rem 8rem; }
+}
+
+@media (max-width: 420px) {
+  .topbar:not(.run) {
+    height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 6px 12px 0;
+  }
+  .topbar:not(.run) .topnav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    min-width: 0;
+    margin-left: 0;
+  }
+  .topbar:not(.run) .topnav a { min-height: 40px; padding-inline: 4px; }
+  .topbar:not(.run) .theme-toggle { grid-row: 1; grid-column: 2; }
+  .topbar:not(.run) .logo-word { display: inline; }
+  .topbar:not(.run) .logo-caret { width: 12px; margin: 0 0 1px -1px; }
+  .topbar:not(.run) .caret { width: 12px; height: 13px; }
+  .assessment > .bar { min-height: 0; gap: 6px; padding: 6px 12px max(8px, env(safe-area-inset-bottom)); }
+  .assessment .bar-right { gap: 8px; }
+  .assessment .bar-right .btn { min-height: 44px; padding: 5px 8px; font-size: 15px; }
+  .assessment .verdict { font-size: 14px; margin: 0; }
+}
+
+.progress-controls form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.progress-controls form p { flex-basis: 100%; margin-bottom: 0; }
+
+.evidence-form { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 16px; border-top: 1px solid var(--line); }
+.evidence-form label { flex-basis: 100%; font-weight: 700; }
+.evidence-form select { min-height: 40px; font: inherit; color: var(--ink); background: var(--bg); }
+.qcard > .evidence-note { padding-inline: 16px; }
