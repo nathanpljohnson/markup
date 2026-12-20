@@ -34,6 +34,11 @@ export const m0: Module = {
         'Each law is first printed alone as a **slip law**, then compiled in the **Statutes at Large** by volume and page: {139 Stat. 55} is volume 139, page 55.',
         'Neither the slip law nor the Statutes at Large is updated when later laws amend it. They show the text as enacted, frozen.',
       ],
+      notes: [
+        { at: 1, t: "Enacting clause opens the Act" },
+        { at: 3, t: "Short title: the Act’s name" },
+        { at: 5, t: "Amends an Act, cites the Code", b: "Title 47 is not positive law, so the Act is amended and the Code cite only locates it." },
+      ],
       check: 'm0.c2',
     },
     {
@@ -78,6 +83,10 @@ export const m0: Module = {
         '- EH / ES: engrossed, as passed by the first chamber. Now headed "AN ACT".',
         '- ENR: enrolled, the identical text both chambers passed, sent to the President. Enrollment does not enact it. It can become law by signature, veto override, or after 10 days without a return (Sundays excepted), provided adjournment does not prevent return.',
         'A bill keeps its number in the other chamber. S. 146 stayed S. 146 in the House.',
+      ],
+      notes: [
+        { at: 1, t: "Same words in every printing", b: "The version code sits in the file name, such as BILLS-119s146is, not in these lines." },
+        { at: 3, t: "Short title, unchanged by version" },
       ],
       check: 'm0.c5',
     },
@@ -132,7 +141,7 @@ export const m0: Module = {
       id: 'm0.c3', tier: 3, concept: 'code', p: 'tid-history', hl: [2],
       ask: 'Section 3 of the Act (the takedown requirement) was placed at {47 USC 223a note}. What does that mean?',
       opts: [
-        { t: 'It is binding law filed in the notes under section 223a', ok: true, why: 'Freestanding provisions are routinely placed in notes. Their placement is editorial; their force comes from the Act.' },
+        { t: 'It is binding law filed in the notes under section 223a', ok: true, why: 'Freestanding provisions are routinely placed in notes. Their placement is editorial; their force comes from the Act.', at: [2] },
         { t: 'It is an explanatory comment by the Code editors and not law', why: 'Some notes are editorial, but this one is the enacted text of section 3. "Note" describes where it sits, not whether it binds.' },
         { t: 'It amends section 223a of title 47', why: 'An amendment would change 223a\'s text. Section 3 amends nothing; it stands on its own.' },
         { t: 'It will become law once the Code is next updated', why: 'The Act became law on enactment. Code placement follows; it does not trigger anything.' },
@@ -142,7 +151,7 @@ export const m0: Module = {
       id: 'm0.c4', tier: 3, concept: 'positive', p: 'tid-top', hl: [5],
       ask: 'Why does the Act amend {Section 223 of the Communications Act of 1934 (47 U.S.C. 223)} instead of simply "section 223 of title 47, United States Code"?',
       opts: [
-        { t: 'Title 47 is not positive law, so the Act is the law and the U.S.C. cite only locates it', ok: true, why: 'For non-positive-law titles, you amend the underlying Act and give the Code location in parentheses.' },
+        { t: 'Title 47 is not positive law, so the Act is the law and the U.S.C. cite only locates it', ok: true, why: 'For non-positive-law titles, you amend the underlying Act and give the Code location in parentheses.', at: [5] },
         { t: 'Title 47 is positive law, so the Act must be named first and the Code cite comes second', why: 'Backwards. For positive-law titles, bills amend the Code directly ("section X of title 18, United States Code").' },
         { t: 'It is only a style preference; both forms do the same thing and carry the same authority', why: 'The form tracks which text is legally authoritative. It is not interchangeable.' },
         { t: 'The Communications Act was repealed, so the Code is all that is left to amend', why: 'If the Act were repealed there would be nothing to amend. The Act is very much in force.' },
@@ -162,7 +171,7 @@ export const m0: Module = {
       id: 'm0.c6', tier: 3, concept: 'history', p: 'tid-history', hl: [5, 6],
       ask: 'The House report for this law (H. Rept. 119–82) accompanied H.R. 633, not S. 146. Why?',
       opts: [
-        { t: 'The report covered the House companion; the House then passed S. 146 itself', ok: true, why: 'This is common: the House committee works on its own bill, then the House passes the Senate\'s version so it can go straight to the President.' },
+        { t: 'The report covered the House companion; the House then passed S. 146 itself', ok: true, why: 'This is common: the House committee works on its own bill, then the House passes the Senate\'s version so it can go straight to the President.', at: [6] },
         { t: 'S. 146 was renumbered H.R. 633 when it reached the House', why: 'Bills keep their numbers in the other chamber. S. 146 stayed S. 146.' },
         { t: 'Senate bills cannot have committee reports', why: 'Senate committees can and do file reports. Here the report simply came from the House side, on a different bill.' },
         { t: 'H.R. 633 was the conference version reconciling the two chambers\' texts', why: 'Conference reports are reports, not H.R. bills, and this law did not go to conference.' },
@@ -244,7 +253,7 @@ export const m0: Module = {
       id: 'm0.d8', tier: 2, concept: 'code', p: 'tid-history', hl: [1],
       ask: 'The Act\'s short title (sec. 1) is placed at {47 USC 609 note}. Is the short title part of section 609\'s numbered text?',
       opts: [
-        { t: 'No. It is filed in the notes', ok: true, why: 'The note location is a filing decision by the Code editors.' },
+        { t: 'No. It is filed in the notes', ok: true, why: 'The note location is a filing decision by the Code editors.', at: [1] },
         { t: 'Yes. The note means it was inserted into section 609', why: 'Insertion into section 609 would be an amendment to 609. Nothing in sec. 1 amends anything.' },
         { t: 'No, because short titles are not law', why: 'Short titles are enacted text. The reason it is in a note is placement, not legal force.' },
         { t: 'Yes, but only after the next Code edition', why: 'Code editions do not turn notes into numbered sections.' },
@@ -284,17 +293,17 @@ export const m0: Module = {
       id: "m0.d12", tier: 2, concept: "code", p: "tid-history",
       ask: "The slip law gives a Code locator for section 3. Which placement should you expect the classification tables to confirm?",
       opts: [
-        { t: "A note to 47 U.S.C. 223a", ok: true, why: "The locator beside section 3 specifies the note after section 223a. The classification tables can confirm its placement." },
+        { t: "A note to 47 U.S.C. 223a", ok: true, why: "The locator beside section 3 specifies the note after section 223a. The classification tables can confirm its placement.", at: [2] },
         { t: "The numbered text of 47 U.S.C. 223a", why: "The locator includes “note,” which distinguishes the placement from the section itself." },
-        { t: "A note to 47 U.S.C. 223", why: "The slip law gives this locator for section 5, the severability clause." },
-        { t: "A note to 47 U.S.C. 609", why: "The slip law gives this locator for section 1, the short title." },
+        { t: "A note to 47 U.S.C. 223", why: "The slip law gives this locator for section 5, the severability clause.", at: [3] },
+        { t: "A note to 47 U.S.C. 609", why: "The slip law gives this locator for section 1, the short title.", at: [1] },
       ],
     },
     {
       id: 'm0.d13', tier: 3, concept: 'history', p: 'tid-history', hl: [5],
       ask: 'In the legislative history, {S. 146 (H.R. 633)} means:',
       opts: [
-        { t: 'H.R. 633 was a related House bill', ok: true, why: 'The parenthetical points you to related measures whose documents may be useful.' },
+        { t: 'H.R. 633 was a related House bill', ok: true, why: 'The parenthetical points you to related measures whose documents may be useful.', at: [5] },
         { t: 'S. 146 was renamed H.R. 633 in the House', why: 'Bills keep their original numbers in the other chamber.' },
         { t: 'H.R. 633 was the conference version', why: 'A conference produces a report, not a new H.R. number.' },
         { t: 'S. 146 amended H.R. 633', why: 'One unenacted bill does not amend another.' },
@@ -335,7 +344,7 @@ export const m0: Module = {
       id: 'm0.d17', tier: 3, concept: 'measures', p: 'initiative-defs-act', hl: [3],
       ask: "A draft cover memo calls section 5001 a separate bill because it gives Division E its own title. Which correction fits the text?",
       opts: [
-        { t: "It names a division within the enacted measure", ok: true, why: "The division can have a short title without being its own legislative vehicle." },
+        { t: "It names a division within the enacted measure", ok: true, why: "The division can have a short title without being its own legislative vehicle.", at: [3] },
         { t: "It makes Division E a joint resolution", why: "A citation name cannot change an enacted division into a different measure type." },
         { t: "It enrolls Division E for separate presentment", why: "The provision assigns a name, not any procedure." },
         { t: "It creates a new measure of the same Congress", why: "The named division remains part of the public law on the source label." },
@@ -345,7 +354,7 @@ export const m0: Module = {
       id: 'm0.d18', tier: 3, concept: 'numbers', p: 'ndaa-redesignation', hl: [1, 2],
       ask: "A colleague says the reference to section 631 identifies another public law. What does it identify here?",
       opts: [
-        { t: "An earlier section of the same Act", ok: true, why: "The instruction accounts for an amendment earlier in this Act before directing another." },
+        { t: "An earlier section of the same Act", ok: true, why: "The instruction accounts for an amendment earlier in this Act before directing another.", at: [2] },
         { t: "A public law whose law number is 631", why: "The text uses section with no separate law number or named Act for the reference." },
         { t: "Section 631 of title 10", why: "The Code target is section 1059 of title 10. Section 631 is the earlier amendatory section." },
         { t: "A prior bill version numbered 631", why: "Section numbering does not identify the printing." },
@@ -355,7 +364,7 @@ export const m0: Module = {
       id: 'm0.d19', tier: 4, concept: 'code', p: 'initiative-defs-code', hl: [2, 4],
       ask: "What accounts for the Code version’s reference to section 9414(a) rather than the enactment’s section 5104(a)?",
       opts: [
-        { t: "The Code reference points to the classified location of the same provision", ok: true, why: "The Code presents the text by subject and substitutes the corresponding Code citation here." },
+        { t: "The Code reference points to the classified location of the same provision", ok: true, why: "The Code presents the text by subject and substitutes the corresponding Code citation here.", at: [4] },
         { t: "A new bill with a lower number was introduced later", why: "These are two locations for the same provision, not two bills." },
         { t: "The Code reference creates another committee", why: "Both texts refer to the National Advisory Committee." },
         { t: "The Code quotation proves that the underlying division was repealed", why: "A changed locator can reflect classification without repeal." },
@@ -365,7 +374,7 @@ export const m0: Module = {
       id: 'm0.d20', tier: 4, concept: 'positive', p: 'ndaa-redesignation', hl: [2, 4],
       ask: "Why is this amendment directed straight at section 1059 of title 10?",
       opts: [
-        { t: "Title 10 is positive law and its numbered text is the amendment target", ok: true, why: "The instruction directly names the title and section." },
+        { t: "Title 10 is positive law and its numbered text is the amendment target", ok: true, why: "The instruction directly names the title and section.", at: [2] },
         { t: "The NDAA makes every defense provision positive law automatically", why: "Positive-law status attaches to enacted Code titles, not the topic of the bill." },
         { t: "Earlier amendments convert a Code title to positive law", why: "The reference to section 631 tells the reader to incorporate an earlier edit first." },
         { t: "The statute places this language in an editorial note", why: "The instruction changes the section’s numbered text." },
@@ -375,7 +384,7 @@ export const m0: Module = {
       id: 'm0.d21', tier: 3, concept: 'versions', p: 'tid-history', hl: [7, 8, 9],
       ask: "Which printing would give the Senate text immediately after the February 13 passage identified here?",
       opts: [
-        { t: "The ES print of S. 146", ok: true, why: "This is the Senate-engrossed version following that vote." },
+        { t: "The ES print of S. 146", ok: true, why: "This is the Senate-engrossed version following that vote.", at: [8] },
         { t: "The RS print of S. 146", why: "Reporting precedes the Senate floor passage in the scenario." },
         { t: "The ENR print of S. 146", why: "Enrollment comes after both chambers agree." },
         { t: "The RH print of H.R. 633", why: "That file concerns a different measure." },
@@ -385,9 +394,9 @@ export const m0: Module = {
       id: 'm0.d22', tier: 4, concept: 'history', p: 'tid-history', hl: [6, 7, 8],
       ask: "A House report seems to describe a Senate debate. Which record should you check for attribution of the floor remarks?",
       opts: [
-        { t: "The Congressional Record entry for February 13", ok: true, why: "The cited history gives that date for Senate consideration." },
-        { t: "The Congressional Record entry for April 28", why: "That is the date of House consideration in the same note." },
-        { t: "The House report’s heading alone", why: "A committee report is a separate record from Senate floor remarks." },
+        { t: "The Congressional Record entry for February 13", ok: true, why: "The cited history gives that date for Senate consideration.", at: [8] },
+        { t: "The Congressional Record entry for April 28", why: "That is the date of House consideration in the same note.", at: [9] },
+        { t: "The House report’s heading alone", why: "A committee report is a separate record from Senate floor remarks.", at: [6] },
         { t: "The Code entry for the Act’s short title", why: "Its filing location does not record who spoke." },
       ],
     },
@@ -395,7 +404,7 @@ export const m0: Module = {
       id: 'm0.d23', tier: 4, concept: 'code', p: 'chips-nist-authorization', hl: [1, 3],
       ask: "Which source is most direct for verifying the exact amount as enacted, even if a later law amended it?",
       opts: [
-        { t: "The § 10211 text in the slip law", ok: true, why: "The excerpt’s enactment source preserves the original authorized amount." },
+        { t: "The § 10211 text in the slip law", ok: true, why: "The excerpt’s enactment source preserves the original authorized amount.", at: [3] },
         { t: "A current Code compilation alone", why: "A current compilation may incorporate later changes." },
         { t: "The latest introduced print referring to § 10211", why: "A later proposal does not preserve the enacted text as its governing version." },
         { t: "An explanatory statement accompanying later appropriations", why: "It addresses another measure and may report a different amount." },

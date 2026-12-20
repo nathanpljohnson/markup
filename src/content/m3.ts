@@ -24,6 +24,12 @@ export const m3: Module = {
         "[v:Shall] and [v:must] state requirements in operative provisions. A [v:should] embedded in a roadmap clause can describe the roadmap’s subject.",
         "Match each modal to its own actor and action. Here the Director must establish a task force whose work includes a proposed roadmap."
       ],
+      notes: [
+        { at: 4, t: "Shall establish: the Director’s duty", b: "In coordination with the Office qualifies how the Director acts, not who acts." },
+        { at: 5, t: "First purpose: investigate feasibility" },
+        { at: 6, t: "Second purpose: propose a roadmap", b: "Should here describes the roadmap’s subject. It imposes no duty of its own." },
+        { at: 7, t: "Designation names the task force" },
+      ],
       check: "m3.c1"
     },
     {
@@ -37,6 +43,11 @@ export const m3: Module = {
       body: [
         "[v:May] and [v:is authorized to] generally grant power. A later [v:shall] directing action under that authority makes its exercise mandatory in the stated circumstances.",
         "The data-access grant and the council-establishment duty name separate actors."
+      ],
+      notes: [
+        { at: 2, t: "May access: a grant of power" },
+        { at: 3, t: "Instruction amending another Act" },
+        { at: 5, t: "Shall establish: the Secretary’s duty", b: "A different actor from the access grant in (a)." },
       ],
       check: "m3.c2"
     },
@@ -53,6 +64,12 @@ export const m3: Module = {
         "[v:May not], [v:no person may], and usually [v:shall not] prohibit conduct. House drafting guidance prefers may not.",
         "Check the actor, object, and exceptions. Whether forbidden conduct is legally ineffective can be a separate question."
       ],
+      notes: [
+        { at: 1, t: "May not, with a consent exception" },
+        { at: 2, t: "No contractor may: no exception" },
+        { at: 3, t: "Shall not: binds the Office" },
+        { at: 6, t: "Bars delivery outside the portal" },
+      ],
       check: "m3.c3"
     },
     {
@@ -67,6 +84,11 @@ export const m3: Module = {
       body: [
         "[v:Shall ensure] directs the actor to achieve an outcome. [v:Shall seek to] and [v:shall endeavor to] direct effort toward a stated objective.",
         "Read the specific outcome or effort before deciding what the facts establish about compliance."
+      ],
+      notes: [
+        { at: 1, t: "Shall ensure: an outcome" },
+        { at: 2, t: "Shall seek to: an effort" },
+        { at: 3, t: "Shall endeavor to: an effort" },
       ],
       check: "m3.c4"
     },
@@ -83,6 +105,11 @@ export const m3: Module = {
         "[c:To the maximum extent practicable] makes feasibility relevant. [c:As appropriate] conditions a requirement on appropriateness. [c:As the Director determines appropriate] assigns that judgment expressly.",
         "When an actor [v:considers] action necessary, the text puts that evaluation with the named actor."
       ],
+      notes: [
+        { at: 4, t: "Limited to what is practicable" },
+        { at: 5, t: "Conditioned on appropriateness" },
+        { at: 6, t: "The Director judges appropriateness", b: "Only (f) names who makes the call." },
+      ],
       check: "m3.c5"
     },
     {
@@ -98,6 +125,13 @@ export const m3: Module = {
       body: [
         "[v:Hereby] can signal that the sentence itself creates an entity or status. [v:Is deemed] and [v:shall treat as] assign a legal classification for the stated purpose.",
         "Passive commands such as [v:shall be deposited] specify the required event. Look elsewhere for the responsible actor if the sentence leaves that actor unnamed."
+      ],
+      notes: [
+        { at: 1, t: "Hereby: the statute creates the fund" },
+        { at: 2, t: "Passive voice: no depositor named" },
+        { at: 3, t: "Shall treat as: a reporting label" },
+        { at: 4, t: "Is deemed: an agency for filing only" },
+        { at: 5, t: "The filing duty the deeming reaches" },
       ],
       check: "m3.c6"
     }
@@ -156,7 +190,8 @@ export const m3: Module = {
         {
           t: "A roadmap describing how to establish and sustain it",
           ok: true,
-          why: "The object of propose is a roadmap with that content."
+          why: "The object of propose is a roadmap with that content.",
+          at: [6]
         },
         {
           t: "A roadmap and an operational resource",
@@ -168,7 +203,8 @@ export const m3: Module = {
         },
         {
           t: "An operational resource and a feasibility report",
-          why: "The provision calls for investigation and a proposed roadmap."
+          why: "The provision calls for investigation and a proposed roadmap.",
+          at: [5]
         }
       ]
     },
@@ -186,7 +222,8 @@ export const m3: Module = {
         {
           t: "The Chief Officer may access it, and the Secretary must establish the council",
           ok: true,
-          why: "The grant in (a) and the duty in the quoted text name different actors."
+          why: "The grant in (a) and the duty in the quoted text name different actors.",
+          at: [2, 5]
         },
         {
           t: "The Chief Officer must access it, and the Secretary may establish the council",
@@ -217,11 +254,13 @@ export const m3: Module = {
         {
           t: "The rule addressed to contractors",
           ok: true,
-          why: "Consent applies to agency staff under (a)."
+          why: "Consent applies to agency staff under (a).",
+          at: [2]
         },
         {
           t: "The rule addressed to agency staff",
-          why: "The consent exception removes that barrier for staff."
+          why: "The consent exception removes that barrier for staff.",
+          at: [1]
         },
         {
           t: "Both disclosure rules",
@@ -237,7 +276,7 @@ export const m3: Module = {
       id: "m3.c4", tier: 3, concept: "effort", p: "op-effort", hl: [1, 2],
       ask: "The Office made the required effort to decide an application within 30 days but missed that target. It sent an acknowledgment that never reached the applicant. Which assessment follows?",
       opts: [
-        { t: "The effort duty is met, but the acknowledgment duty is unmet.", ok: true, why: "Subsection (b) requires an effort. Subsection (a) requires the applicant to receive the acknowledgment." },
+        { t: "The effort duty is met, but the acknowledgment duty is unmet.", ok: true, why: "Subsection (b) requires an effort. Subsection (a) requires the applicant to receive the acknowledgment.", at: [1, 2] },
         { t: "Both duties are met because the Office made an effort on each.", why: "Sending the acknowledgment does not establish the actual receipt required by (a)." },
         { t: "Both duties are unmet because neither result occurred.", why: "The facts stipulate that the Office made the effort required by (b)." },
         { t: "The acknowledgment duty is met, but the decision duty is unmet.", why: "Sending is not receipt, and (b) does not guarantee a decision within 30 days." },
@@ -258,7 +297,8 @@ export const m3: Module = {
         {
           t: "The Director, using the Director’s own judgment",
           ok: true,
-          why: "The provision names the Director as the one who determines appropriateness."
+          why: "The provision names the Director as the one who determines appropriateness.",
+          at: [6]
         },
         {
           t: "The office with jurisdiction over each dataset",
@@ -289,19 +329,23 @@ export const m3: Module = {
         {
           t: "Subsection (a)",
           ok: true,
-          why: "Hereby establishes makes the account exist by force of the provision."
+          why: "Hereby establishes makes the account exist by force of the provision.",
+          at: [1]
         },
         {
           t: "Subsection (b)",
-          why: "This directs future deposits into the account."
+          why: "This directs future deposits into the account.",
+          at: [2]
         },
         {
           t: "Subsection (c)",
-          why: "This directs how deposits are classified for reporting."
+          why: "This directs how deposits are classified for reporting.",
+          at: [3]
         },
         {
           t: "Subsection (d)",
-          why: "This makes a limited classification of service providers."
+          why: "This makes a limited classification of service providers.",
+          at: [4]
         }
       ]
     },
@@ -309,7 +353,7 @@ export const m3: Module = {
       id: "m3.d1", tier: 2, concept: "duty", p: "chips-nist-report", hl: [2],
       ask: "Which phrase makes reporting mandatory while leaving the listed recipients to the rest of the sentence?",
       opts: [
-        { t: "“The Director shall submit a report”", ok: true, why: "The subject and mandatory verb impose the submission duty. The following phrases identify the recipients." },
+        { t: "“The Director shall submit a report”", ok: true, why: "The subject and mandatory verb impose the submission duty. The following phrases identify the recipients.", at: [2] },
         { t: "“Not later than 6 months”", why: "This sets the deadline for an obligation imposed by the operative verb." },
         { t: "“describing the Institute’s challenges”", why: "This specifies subject matter for the required report." },
         { t: "“The report shall include, at a minimum”", why: "This imposes a content requirement on the report. The earlier submission clause establishes that a report must be sent." },
@@ -329,11 +373,13 @@ export const m3: Module = {
         {
           t: "Enter a partnership to establish the Center",
           ok: true,
-          why: "Is authorized to grants the power to enter that partnership."
+          why: "Is authorized to grants the power to enter that partnership.",
+          at: [3]
         },
         {
           t: "Enter a partnership to award the Center’s research grants",
-          why: "Subsection (c) gives the Center its own grant authority."
+          why: "Subsection (c) gives the Center its own grant authority.",
+          at: [5]
         },
         {
           t: "Enter a partnership only when the Center requests one",
@@ -341,7 +387,8 @@ export const m3: Module = {
         },
         {
           t: "Enter a partnership only after providing training",
-          why: "Training is a separate Center function in (c)."
+          why: "Training is a separate Center function in (c).",
+          at: [8]
         }
       ]
     },
@@ -359,7 +406,8 @@ export const m3: Module = {
         {
           t: "Yes, both prohibit the contractor’s disclosure",
           ok: true,
-          why: "Each formulation negates permission to disclose."
+          why: "Each formulation negates permission to disclose.",
+          at: [2, 6]
         },
         {
           t: "Yes, both prohibit disclosure by all staff",
@@ -379,10 +427,10 @@ export const m3: Module = {
       id: "m3.d4", tier: 3, concept: "effort", p: "op-effort", hl: [4, 5, 6],
       ask: "Eight evaluation datasets are ready. Three can be published now. Technical constraints prevent publishing the other five. How many of the eight does subsection (d) require the Director to publish now?",
       opts: [
-        { t: "Three, the datasets that can be published now", ok: true, why: "The qualifier limits the mandatory duty to the amount practicable." },
+        { t: "Three, the datasets that can be published now", ok: true, why: "The qualifier limits the mandatory duty to the amount practicable.", at: [4] },
         { t: "Eight, because all eight datasets are ready", why: "Readiness does not resolve the obstacles to publication identified in the facts." },
         { t: "None, until all eight can be published together", why: "The text calls for publication to the extent practicable and sets no all-or-nothing threshold." },
-        { t: "Any number the Director chooses, from zero to three", why: "Subsection (d) requires the maximum practicable publication. It does not use the discretion language in (f)." },
+        { t: "Any number the Director chooses, from zero to three", why: "Subsection (d) requires the maximum practicable publication. It does not use the discretion language in (f).", at: [6] },
       ],
     },
     {
@@ -399,7 +447,8 @@ export const m3: Module = {
         {
           t: "The Secretary",
           ok: true,
-          why: "The paragraph expressly assigns the judgment to the Secretary."
+          why: "The paragraph expressly assigns the judgment to the Secretary.",
+          at: [10]
         },
         {
           t: "The Center",
@@ -419,9 +468,9 @@ export const m3: Module = {
       id: "m3.d6", tier: 3, concept: "effect", p: "passive-deposit",
       ask: "Which duty does subsection (b) expressly assign to the Treasurer or the Director by name?",
       opts: [
-        { t: "Neither is named as the person who must deposit.", ok: true, why: "Subsection (b) requires the deposit in passive voice. The surrounding clauses name different responsibilities." },
-        { t: "The Treasurer must deposit because the Treasurer maintains the fund.", why: "Maintenance under (a) does not supply a named subject for the deposit clause." },
-        { t: "The Director must deposit because the Director reports the proceeds.", why: "Reporting under (c) is a separate duty." },
+        { t: "Neither is named as the person who must deposit.", ok: true, why: "Subsection (b) requires the deposit in passive voice. The surrounding clauses name different responsibilities.", at: [2] },
+        { t: "The Treasurer must deposit because the Treasurer maintains the fund.", why: "Maintenance under (a) does not supply a named subject for the deposit clause.", at: [1] },
+        { t: "The Director must deposit because the Director reports the proceeds.", why: "Reporting under (c) is a separate duty.", at: [3] },
         { t: "Both must jointly make the deposit.", why: "The provision neither names both as depositors nor requires joint performance." },
       ],
     },
@@ -440,7 +489,8 @@ export const m3: Module = {
         {
           t: "The Director keeps the establishment duty and must coordinate with the Office",
           ok: true,
-          why: "The coordination phrase qualifies the Director’s action."
+          why: "The coordination phrase qualifies the Director’s action.",
+          at: [4]
         },
         {
           t: "The Office can assume the duty if the Director proposes a roadmap first",
@@ -470,11 +520,13 @@ export const m3: Module = {
         {
           t: "Subsection (e) requires use of the authority in (d)",
           ok: true,
-          why: "The backlog activates the later command to use an existing power."
+          why: "The backlog activates the later command to use an existing power.",
+          at: [5]
         },
         {
           t: "Subsection (d) requires archival as soon as authority exists",
-          why: "May is permissive in (d)."
+          why: "May is permissive in (d).",
+          at: [4]
         },
         {
           t: "Both subsections impose the duty only on request",
@@ -501,15 +553,18 @@ export const m3: Module = {
         {
           t: "They prohibit release but do not specify legal validity",
           ok: true,
-          why: "An act’s permissibility and its legal effect can be separate questions."
+          why: "An act’s permissibility and its legal effect can be separate questions.",
+          at: [1, 3, 6]
         },
         {
           t: "The shall not clause expressly voids every release",
-          why: "It contains no voidness language."
+          why: "It contains no voidness language.",
+          at: [3]
         },
         {
           t: "The may not clause invalidates releases only by staff",
-          why: "That formulation denies permission without specifying validity."
+          why: "That formulation denies permission without specifying validity.",
+          at: [1]
         },
         {
           t: "Both clauses authorize the release once it happens",
@@ -532,7 +587,8 @@ export const m3: Module = {
         {
           t: "Receipt was met; the missed target alone does not show breach of the effort duty",
           ok: true,
-          why: "Ensure specifies the first outcome. Seek to focuses on pursuit of the second."
+          why: "Ensure specifies the first outcome. Seek to focuses on pursuit of the second.",
+          at: [1, 2]
         },
         {
           t: "Both duties were breached because every target in the clause was binding",
@@ -552,7 +608,7 @@ export const m3: Module = {
       id: "m3.d11", tier: 4, concept: "discretion", p: "op-effort", hl: [4, 5, 6],
       ask: "Under subsections (d)–(f), which reading correctly pairs each publication requirement with its qualifier?",
       opts: [
-        { t: "Evaluation datasets as practicable, summaries as appropriate, and additional datasets as the Director finds appropriate", ok: true, why: "The three subsections use distinct qualifiers in that order." },
+        { t: "Evaluation datasets as practicable, summaries as appropriate, and additional datasets as the Director finds appropriate", ok: true, why: "The three subsections use distinct qualifiers in that order.", at: [4, 5, 6] },
         { t: "Evaluation datasets as appropriate, summaries as practicable, and additional datasets as the Director finds appropriate", why: "The first two qualifiers are swapped." },
         { t: "Evaluation datasets as the Director finds appropriate, summaries as appropriate, and additional datasets as practicable", why: "This transfers the specific discretion in (f) to (d)." },
         { t: "Evaluation datasets as practicable, summaries as the Director finds appropriate, and additional datasets as appropriate", why: "Only (f) expressly assigns the appropriateness determination to the Director." },
@@ -572,7 +628,8 @@ export const m3: Module = {
         {
           t: "Treat it as a violation of the specified FTC rule",
           ok: true,
-          why: "The statute gives that failure the legal treatment of the referenced rule violation."
+          why: "The statute gives that failure the legal treatment of the referenced rule violation.",
+          at: [2]
         },
         {
           t: "Wait for the Commission to issue a separate rule",
@@ -603,11 +660,13 @@ export const m3: Module = {
         {
           t: "Keep the audit copy while archival remains discretionary",
           ok: true,
-          why: "The request activates must retain. A backlog would separately activate (e)."
+          why: "The request activates must retain. A backlog would separately activate (e).",
+          at: [7]
         },
         {
           t: "Archive all files and keep the audit copy",
-          why: "The request does not activate the backlog-triggered command to archive."
+          why: "The request does not activate the backlog-triggered command to archive.",
+          at: [5]
         },
         {
           t: "Archive all files but discard the audit copy",
@@ -634,7 +693,8 @@ export const m3: Module = {
         {
           t: "Access is permissive and conditioned on consistency with the cited section",
           ok: true,
-          why: "The access clause states the condition. The council clause establishes a separate body."
+          why: "The access clause states the condition. The council clause establishes a separate body.",
+          at: [2]
         },
         {
           t: "Access is mandatory once the council approves",
@@ -646,7 +706,8 @@ export const m3: Module = {
         },
         {
           t: "Access is mandatory once the Secretary establishes the council",
-          why: "The council establishment duty does not change the access modal."
+          why: "The council establishment duty does not change the access modal.",
+          at: [5]
         }
       ]
     },
@@ -665,7 +726,8 @@ export const m3: Module = {
         {
           t: "No. It must also make reasonable efforts concerning known identical copies",
           ok: true,
-          why: "Subparagraphs (A) and (B) are both required."
+          why: "Subparagraphs (A) and (B) are both required.",
+          at: [10, 11]
         },
         {
           t: "Yes. Efforts on copies are only permitted",
@@ -677,7 +739,8 @@ export const m3: Module = {
         },
         {
           t: "Yes. Copies are covered only by a separate request for each one",
-          why: "Paragraph (3) links both duties to the same valid request."
+          why: "Paragraph (3) links both duties to the same valid request.",
+          at: [9]
         }
       ]
     },
@@ -696,7 +759,8 @@ export const m3: Module = {
         {
           t: "Propose a roadmap addressing establishment and sustainment",
           ok: true,
-          why: "The feasibility inquiry and roadmap are joined by and."
+          why: "The feasibility inquiry and roadmap are joined by and.",
+          at: [5, 6]
         },
         {
           t: "Establish the resource despite the finding",
@@ -727,15 +791,18 @@ export const m3: Module = {
         {
           t: "Not by that clause; it qualifies other activities under (6)",
           ok: true,
-          why: "The necessity language sits inside the last enumerated function."
+          why: "The necessity language sits inside the last enumerated function.",
+          at: [10]
         },
         {
           t: "Yes; it is a condition on all functions listed in subsection (c)",
-          why: "It does not appear in the lead-in governing the list."
+          why: "It does not appear in the lead-in governing the list.",
+          at: [4]
         },
         {
           t: "Yes; the determination is required before the partnership can form",
-          why: "The partnership power is in (b), outside the qualifier."
+          why: "The partnership power is in (b), outside the qualifier.",
+          at: [3]
         },
         {
           t: "No; paragraph (6) assigns the necessity judgment to the Center",
@@ -758,7 +825,8 @@ export const m3: Module = {
         {
           t: "No. The provider classification and deposit treatment have separate scopes",
           ok: true,
-          why: "One rule applies to filing actors while another applies to deposits for reporting."
+          why: "One rule applies to filing actors while another applies to deposits for reporting.",
+          at: [3, 4]
         },
         {
           t: "Yes. Agency status automatically controls all deposit treatment",
@@ -788,7 +856,8 @@ export const m3: Module = {
         {
           t: "Archive under (d) and retain an audit copy",
           ok: true,
-          why: "Two independent triggers are satisfied."
+          why: "Two independent triggers are satisfied.",
+          at: [5, 7]
         },
         {
           t: "Archive instead of retaining the copy",
@@ -796,7 +865,8 @@ export const m3: Module = {
         },
         {
           t: "Retain the copy while archival stays optional",
-          why: "The backlog triggers (e) even though (d) starts as an authority."
+          why: "The backlog triggers (e) even though (d) starts as an authority.",
+          at: [4]
         },
         {
           t: "Archive only the audit copy and discard the remaining files",
@@ -819,7 +889,8 @@ export const m3: Module = {
         {
           t: "The Center may grant funds after establishment, and the Secretary may enter the partnership",
           ok: true,
-          why: "Each provision gives a different actor an authority."
+          why: "Each provision gives a different actor an authority.",
+          at: [3, 5]
         },
         {
           t: "The Secretary must establish a partnership, and the Center must grant funds",
@@ -839,10 +910,10 @@ export const m3: Module = {
       id: "m3.g3", tier: 5, concept: "prohibition", p: "op-limits", hl: [1, 2, 3, 6],
       ask: "A contractor acting in that capacity delivers only an anonymized summary on a public website outside the secure portal. Which prohibition does that conduct breach?",
       opts: [
-        { t: "Subsection (f), delivery outside the secure portal", ok: true, why: "The summary is anonymized, but the contractor must still use the secure portal." },
-        { t: "Subsection (b), disclosure of raw responses", why: "The contractor delivered an anonymized summary, with no raw responses disclosed." },
-        { t: "Subsection (c), public release by the Office", why: "The contractor is not the Office, and the material is not a raw response." },
-        { t: "Subsection (a), disclosure by agency staff", why: "Neither the stated actor nor the material falls within (a)." },
+        { t: "Subsection (f), delivery outside the secure portal", ok: true, why: "The summary is anonymized, but the contractor must still use the secure portal.", at: [6] },
+        { t: "Subsection (b), disclosure of raw responses", why: "The contractor delivered an anonymized summary, with no raw responses disclosed.", at: [2] },
+        { t: "Subsection (c), public release by the Office", why: "The contractor is not the Office, and the material is not a raw response.", at: [3] },
+        { t: "Subsection (a), disclosure by agency staff", why: "Neither the stated actor nor the material falls within (a).", at: [1] },
       ],
     },
     {
@@ -861,19 +932,23 @@ export const m3: Module = {
         {
           t: "Ensure every applicant receives an acknowledgment",
           ok: true,
-          why: "The acknowledgment obligation is framed as an outcome without a feasibility qualifier."
+          why: "The acknowledgment obligation is framed as an outcome without a feasibility qualifier.",
+          at: [1]
         },
         {
           t: "Seek to decide every case within 30 days",
-          why: "Working toward the deadline is relevant to this separate effort duty."
+          why: "Working toward the deadline is relevant to this separate effort duty.",
+          at: [2]
         },
         {
           t: "Endeavor to publish statistics each week",
-          why: "This describes effort, and the facts do not establish what effort was made."
+          why: "This describes effort, and the facts do not establish what effort was made.",
+          at: [3]
         },
         {
           t: "Publish datasets to the maximum extent practicable",
-          why: "The facts do not establish any amount of practicable publication."
+          why: "The facts do not establish any amount of practicable publication.",
+          at: [4]
         }
       ]
     },
@@ -892,7 +967,8 @@ export const m3: Module = {
         {
           t: "The finding under (f) governs additional datasets only",
           ok: true,
-          why: "The express judgment in (f) does not carry back to the practicability standard in (d)."
+          why: "The express judgment in (f) does not carry back to the practicability standard in (d).",
+          at: [6]
         },
         {
           t: "Choosing zero under (f) makes publication under (d) discretionary",
@@ -924,7 +1000,8 @@ export const m3: Module = {
         {
           t: "No. Existing authority is expressly preserved",
           ok: true,
-          why: "Paragraph (1) assigns treatment and subparagraph (C) preserves other authority."
+          why: "Paragraph (1) assigns treatment and subparagraph (C) preserves other authority.",
+          at: [2, 5]
         },
         {
           t: "Yes. The assigned treatment becomes the sole source of authority",
@@ -932,7 +1009,8 @@ export const m3: Module = {
         },
         {
           t: "No. Existing authority survives only for organizations outside ordinary jurisdiction",
-          why: "The preservation clause is general. The nonprofit provision addresses a different issue."
+          why: "The preservation clause is general. The nonprofit provision addresses a different issue.",
+          at: [6]
         },
         {
           t: "Yes. Existing authority survives only if the Commission incorporates it by rule",
@@ -955,11 +1033,13 @@ export const m3: Module = {
         {
           t: "Paragraph (2)’s project-description requirement",
           ok: true,
-          why: "The minimum includes both an assessment and descriptions of disrupted projects."
+          why: "The minimum includes both an assessment and descriptions of disrupted projects.",
+          at: [4]
         },
         {
           t: "Paragraph (1)’s personnel-sharing requirement",
-          why: "The report does discuss that issue."
+          why: "The report does discuss that issue.",
+          at: [3]
         },
         {
           t: "Only the deadline in the opening sentence",
@@ -986,7 +1066,8 @@ export const m3: Module = {
         {
           t: "The permission concerns testing already required under (a), which (b) excepts here",
           ok: true,
-          why: "The words testing required under subsection (a) carry the exception through."
+          why: "The words testing required under subsection (a) carry the exception through.",
+          at: [11, 12]
         },
         {
           t: "Yes, if an eligible small agency requests it",
@@ -1018,7 +1099,8 @@ export const m3: Module = {
         {
           t: "The fund is established directly. The Director must treat proceeds as offsets for reporting",
           ok: true,
-          why: "Hereby creates the fund. Shall treat directs the Director’s handling of proceeds."
+          why: "Hereby creates the fund. Shall treat directs the Director’s handling of proceeds.",
+          at: [1, 3]
         },
         {
           t: "The Director must establish the fund. Proceeds become offsets for every purpose",
@@ -1047,7 +1129,8 @@ export const m3: Module = {
         {
           t: "It precludes reading the title to compel disclosure of exempt material",
           ok: true,
-          why: "The rule controls construction of required disclosure. It says nothing here about voluntary release."
+          why: "The rule controls construction of required disclosure. It says nothing here about voluntary release.",
+          at: [2]
         },
         {
           t: "It prohibits voluntary release while preserving a disclosure mandate",

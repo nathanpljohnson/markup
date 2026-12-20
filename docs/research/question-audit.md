@@ -109,3 +109,8 @@ The revisions use the existing enacted excerpts, new comparison cards, and label
 - **Option length.** Before this pass the correct option was the longest in 195/460 questions (42%), and 62 correct options ran more than 1.2× the longest distractor. Rewrote options in those 62 questions: shortened correct options where the `why` already carries the reasoning, and gave distractors near-miss detail that keeps them wrong. Result: longest in 161/460 (35%), none above 1.2×. The checker now warns on any correct option above 1.2× and on a longest share above 40%.
 - **m4 concept `offices`.** The lesson named NIST’s center “Center for Advancing Innovation and Standards for Super Intelligence”. Corrected to the official name, Center for AI Standards and Innovation (CAISI), per nist.gov/caisi.
 - **m4.d11.** Replaced the distractor “Senate Budget” with “Senate Homeland Security and Governmental Affairs”, which the practice definition also does not designate.
+
+## Margin comments and answer lines pass
+
+- Every concept with a passage now has margin comments (`notes`), and every question whose answer points to numbered lines has answer lines (`at`), across m0–m11 and pa. Questions about the bill header have none, because the header carries no line numbers.
+- m4.g1 asked about the deadline extension "in subsection (h)". In the actor-map passage, extensions are in (i) and (h) is the joint schedule, so the ask, the right option and one distractor's explanation now say (i).

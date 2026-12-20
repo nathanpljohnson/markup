@@ -5,10 +5,10 @@ import { BUILT, MODULE_OF, OUTLINE, QUESTIONS } from '../content'
 import { QuestionCard } from './QuestionCard'
 import { Stat } from './ui'
 
-function mixed(seen: Record<string, unknown>) {
+function mixed(seen: string[]) {
   const pool = BUILT.flatMap((m) => [...m.drill, ...m.gauntlet])
   const unique = [...new Set(pool)]
-  const seenFirst = unique.filter((id) => seen[id])
+  const seenFirst = unique.filter((id) => seen.includes(id))
   const src = seenFirst.length >= 10 ? seenFirst : unique
   return src.sort(() => Math.random() - 0.5).slice(0, 10)
 }
@@ -25,7 +25,7 @@ export function Review({ go }: { go: (h: string) => void }) {
   const [queue] = useState(() => {
     // Skip ids whose question has since been removed from the course.
     const due = dueCards(s).filter((id) => QUESTIONS[id])
-    return due.length ? { kind: 'due' as const, ids: due.slice(0, 20) } : { kind: 'mixed' as const, ids: mixed(s.answers) }
+    return due.length ? { kind: 'due' as const, ids: due.slice(0, 20) } : { kind: 'mixed' as const, ids: mixed(s.seen) }
   })
   const [marks, setMarks] = useState<boolean[]>([])
 
