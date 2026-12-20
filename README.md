@@ -16,6 +16,6 @@ npm run dev
 ## Deploy
 
 In the GitHub repository, open **Settings → Pages** and set **Source** to
-**GitHub Actions**. The workflow checks the content, builds the site, and
-publishes `dist/` on pushes to `main`. You can also run **Deploy to GitHub
+**GitHub Actions**. The workflow checks, lints, and builds every pull request,
+and on pushes to `main` it also publishes `dist/`. You can also run **Deploy to GitHub
 Pages** manually from the **Actions** tab.
