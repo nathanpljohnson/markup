@@ -2,15 +2,46 @@ import type { Module } from '../types'
 
 export const pd: Module = {
   id: 'pd',
-  num: 3,
-  title: 'Budget, appropriations, funding fights',
-  blurb: 'Follow the money from the budget resolution to the subcommittees, read a continuing resolution, and know what the Antideficiency Act and the Byrd rule forbid.',
-  objectives: ["Read 302(a) and 302(b) allocations", "Tell authorizers from appropriators", "Read a continuing resolution", "Know what a lapse forbids", "Know what reconciliation allows", "Spot budget points of order"],
+  num: 6,
+  title: 'The budget process',
+  blurb: 'Read the budget timetable and allocations, follow reconciliation from instructions to the floor, and know what the Byrd rule strikes.',
+  objectives: ["Read the budget timetable", "Know what the budget resolution does", "Read 302(a) and 302(b) allocations", "Read the reconciliation instructions", "Read the Byrd rule", "Spot budget points of order"],
+  reads: [
+    { t: 'Introduction to the Federal Budget Process', by: 'CRS R46240', url: 'https://www.congress.gov/crs-product/R46240' },
+    { t: 'The Congressional Budget Process Timeline', by: 'CRS R47235', url: 'https://www.congress.gov/crs-product/R47235' },
+    { t: 'The Congressional Budget Resolution: Frequently Asked Questions', by: 'CRS R48284', url: 'https://www.congress.gov/crs-product/R48284' },
+    { t: 'The Reconciliation Process: Frequently Asked Questions', by: 'CRS R48444', url: 'https://www.congress.gov/crs-product/R48444' },
+    { t: 'The Senate’s Byrd Rule: Frequently Asked Questions', by: 'CRS R48640', url: 'https://www.congress.gov/crs-product/R48640' },
+    { t: 'Congressional Budget Act, 2 U.S.C. 621 et seq.', by: 'U.S. Code', url: 'https://www.govinfo.gov/link/uscode/2/621?link-type=html' },
+  ],
   concepts: [
+    {
+      id: "timeline", title: "Read the budget timetable", p: "budget-timetable", hl: [2, 6, 7, 11],
+      body: [
+        "Section 300 of the Budget Act sets target dates: the President’s budget by the first Monday in February, the budget resolution by April 15, and the fiscal year starting October 1.",
+        "The dates are targets, with no penalty for missing them. In practice, Congress often adopts no budget resolution, or adopts one late.",
+      ],
+      notes: [
+        { at: 2, t: "President’s budget" },
+        { at: 4, t: "Views and estimates" },
+        { at: 6, t: "Budget resolution: April 15" },
+        { at: 7, t: "House may take up appropriations" },
+        { at: 11, t: "The fiscal year begins" },
+      ],
+      check: 'pd.c1',
+    },
+    {
+      id: "resolution", title: "Know what the budget resolution does",
+      body: [
+        "The budget resolution is a concurrent resolution. It never goes to the President and is not law, but it sets enforceable totals for spending and revenue, and it is the only way to start reconciliation.",
+        "Its text uses broad functional categories. The allocations to committees appear in the joint explanatory statement. In the Senate its debate is limited, so it can’t be filibustered.",
+      ],
+      check: 'pd.c2',
+    },
     {
       id: "alloc", title: "Read 302(a) and 302(b) allocations", p: "alloc-practice", hl: [2, 3, 4],
       body: [
-        "The budget resolution is a concurrent resolution. It never goes to the President and is not law, but it sets the 302(a) total for discretionary spending by the Appropriations Committees.",
+        "Section 302(a) allocates the budget resolution’s totals to committees, including a total for discretionary spending by the Appropriations Committees.",
         "Each Appropriations Committee divides its 302(a) among its 12 subcommittees. Those 302(b) suballocations cap each annual bill.",
       ],
       notes: [
@@ -19,50 +50,37 @@ export const pd: Module = {
         { at: 4, t: "CJS gets less", b: "CJS funds NIST, NSF, and NASA." },
         { at: 6, t: "Nine more subcommittees" },
       ],
-      check: 'pd.c1',
-    },
-    {
-      id: "authapprop", title: "Tell authorizers from appropriators",
-      body: [
-        "Authorizing committees create programs and agencies and can set ceilings with “authorized to be appropriated.” That language provides no money.",
-        "Appropriations Acts provide budget authority. An appropriation can be lower than the authorization, and can sometimes fund an unauthorized program.",
-      ],
-      check: 'pd.c2',
-    },
-    {
-      id: "cr", title: "Read a continuing resolution", p: "cr-practice", hl: [1, 2, 3, 6, 7],
-      body: [
-        "A CR funds agencies at a rate tied to the prior year’s act. It usually bars new projects and ends on a set date or when a full-year bill is enacted, whichever comes first.",
-        "An anomaly is a section that sets a different rate for one account. It starts with “notwithstanding” the general rate.",
-      ],
-      notes: [
-        { at: 1, t: "Prior year’s rate" },
-        { at: 2, t: "No new starts" },
-        { at: 3, t: "Ends at the first of three events" },
-        { at: 6, t: "The hard end date" },
-        { at: 7, t: "An anomaly for NIST" },
-      ],
       check: 'pd.c3',
     },
     {
-      id: "ada", title: "Know what a lapse forbids", p: "ada", hl: [2, 3, 4, 9],
+      id: "reconciliation", title: "Read the reconciliation instructions", p: "recon-641", hl: [2, 3, 4, 5, 7, 9],
       body: [
-        "The Antideficiency Act bars obligating more than an appropriation provides, or before it is made. When appropriations lapse, agencies must stop work that needs new obligations.",
-        "Section 1342 bars voluntary services, except in emergencies involving the safety of human life or the protection of property. Those excepted employees keep working during a shutdown.",
+        "A budget resolution can direct committees to change spending, revenue, or the debt limit. When several committees are instructed, the Budget Committee packages their changes without substantive revision.",
+        "In the Senate, debate on a reconciliation bill is capped at 20 hours, so it can pass by simple majority. At most one bill may respond to each type of instruction.",
       ],
       notes: [
-        { at: 2, t: "Applies to officers and employees" },
-        { at: 3, t: "Not more than available" },
-        { at: 4, t: "Not before it is made" },
-        { at: 9, t: "No volunteers, except emergencies", b: "Routine functions do not count as emergencies." },
+        { at: 2, t: "Only through a budget resolution" },
+        { at: 3, t: "Spending" },
+        { at: 4, t: "Revenue" },
+        { at: 5, t: "Debt limit" },
+        { at: 7, t: "Budget packages it" },
+        { at: 9, t: "20 hours" },
       ],
       check: 'pd.c4',
     },
     {
-      id: "reconciliation", title: "Know what reconciliation allows",
+      id: "byrd", title: "Read the Byrd rule", p: "byrd-644", hl: [2, 4, 6, 7, 8],
       body: [
-        "Reconciliation starts with instructions in a budget resolution. In the Senate, a reconciliation bill has 20 hours of debate and cannot be filibustered, so a simple majority passes it.",
-        "The Byrd rule strikes extraneous matter in the Senate, such as a provision with no budgetary effect or one whose effect is merely incidental. Waiving it takes three-fifths of Senators.",
+        "In the Senate, section 313 strikes extraneous matter from reconciliation bills: provisions with no budget effect, outside the committee’s jurisdiction, with merely incidental budget effects, or that add to deficits after the bill’s window.",
+        "A Senator must raise it; the Parliamentarian advises the Chair. A sustained point of order strikes only the offending text. Waiving it takes three-fifths of Senators duly chosen and sworn.",
+      ],
+      notes: [
+        { at: 2, t: "Struck on a point of order" },
+        { at: 4, t: "No budget effect" },
+        { at: 6, t: "Wrong committee" },
+        { at: 7, t: "Merely incidental" },
+        { at: 8, t: "Out-year deficits" },
+        { at: 9, t: "No Social Security changes" },
       ],
       check: 'pd.c5',
     },
@@ -83,7 +101,27 @@ export const pd: Module = {
   gauntlet: ["pd.g1", "pd.g2", "pd.g3", "pd.g4", "pd.g5", "pd.g6", "pd.g7", "pd.g8", "pd.g9", "pd.g10"],
   questions: [
     {
-      id: "pd.c1", tier: 3, concept: "alloc", p: "alloc-practice", hl: [4],
+      id: "pd.c1", tier: 3, concept: "timeline", p: "budget-timetable", hl: [6],
+      ask: "Under the Budget Act timetable, when should Congress finish the budget resolution?",
+      opts: [
+        { t: "April 15", ok: true, why: "The target in section 300.", at: [6] },
+        { t: "April 1", why: "That is the Senate Budget Committee’s reporting date.", at: [5] },
+        { t: "First Monday in February", why: "That is the President’s budget.", at: [2] },
+        { t: "October 1", why: "That is the start of the fiscal year.", at: [11] },
+      ],
+    },
+    {
+      id: "pd.c2", tier: 3, concept: "resolution",
+      ask: "Why doesn’t the budget resolution need the President’s signature?",
+      opts: [
+        { t: "It is a concurrent resolution", ok: true, why: "It binds Congress only and is not law, per CRS R48284." },
+        { t: "It is a joint resolution", why: "Joint resolutions go to the President." },
+        { t: "The President proposed it", why: "The President’s budget is separate." },
+        { t: "It passes by two-thirds", why: "No such rule." },
+      ],
+    },
+    {
+      id: "pd.c3", tier: 3, concept: "alloc", p: "alloc-practice", hl: [4],
       ask: "How does the CJS suballocation change from FY2026 to FY2027?",
       opts: [
         { t: "Down $2 billion", ok: true, why: "From 68,000 to 66,000 million.", at: [4] },
@@ -93,43 +131,23 @@ export const pd: Module = {
       ],
     },
     {
-      id: "pd.c2", tier: 3, concept: "authapprop",
-      ask: "A law says “there is authorized to be appropriated $50,000,000” for an AI program. Can the agency spend it?",
-      opts: [
-        { t: "Not without an appropriation", ok: true, why: "Authorization provides no money." },
-        { t: "Yes, immediately", why: "Authorization is not budget authority." },
-        { t: "Yes, after a 30-day wait", why: "No waiting period makes it money." },
-        { t: "Only half of it", why: "None is available without an appropriation." },
-      ],
-    },
-    {
-      id: "pd.c3", tier: 3, concept: "cr", p: "cr-practice", hl: [3, 4, 5, 6],
-      ask: "The full-year CJS bill is enacted December 5. When does CR funding for NIST end?",
-      opts: [
-        { t: "December 5", ok: true, why: "Whichever of the events occurs first.", at: [3, 4] },
-        { t: "December 18", why: "An earlier event came first.", at: [6] },
-        { t: "September 30", why: "No event names that date." },
-        { t: "It continues alongside", why: "Enactment ends the CR funding.", at: [4] },
-      ],
-    },
-    {
-      id: "pd.c4", tier: 3, concept: "ada", p: "ada", hl: [4],
-      ask: "During a lapse, may an agency sign a new contract for AI services?",
-      opts: [
-        { t: "No, unless authorized by law", ok: true, why: "No obligations before an appropriation is made.", at: [4] },
-        { t: "Yes, if the price is small", why: "No small-dollar exception." },
-        { t: "Yes, if the agency repays later", why: "Repayment does not cure the violation." },
-        { t: "Yes, with OMB approval", why: "OMB cannot override the Act." },
-      ],
-    },
-    {
-      id: "pd.c5", tier: 3, concept: "reconciliation",
+      id: "pd.c4", tier: 3, concept: "reconciliation",
       ask: "Why is reconciliation attractive to a Senate majority?",
       opts: [
         { t: "It cannot be filibustered", ok: true, why: "Debate is limited, so a simple majority passes it." },
         { t: "It needs no House vote", why: "Both chambers must pass it." },
         { t: "It needs no signature", why: "It goes to the President." },
         { t: "It can carry any policy", why: "The Byrd rule limits contents." },
+      ],
+    },
+    {
+      id: "pd.c5", tier: 3, concept: "byrd", p: "byrd-644", hl: [7],
+      ask: "A reconciliation provision sets AI safety standards; its budget effect is a small fee. What is the Byrd rule problem?",
+      opts: [
+        { t: "Its effect is incidental", ok: true, why: "Paragraph (b)(1)(D).", at: [3, 7] },
+        { t: "It reduces revenue", why: "A fee raises money.", at: [3, 4] },
+        { t: "It is outside the window", why: "No out-year effect is described.", at: [3, 8] },
+        { t: "It changes Social Security", why: "It does not.", at: [3, 9] },
       ],
     },
     {
@@ -143,7 +161,37 @@ export const pd: Module = {
       ],
     },
     {
-      id: "pd.d1", tier: 2, concept: "alloc",
+      id: "pd.d1", tier: 2, concept: "timeline", p: "budget-timetable", hl: [2],
+      ask: "When is the President’s budget due?",
+      opts: [
+        { t: "Early February", ok: true, why: "Section 300 and 31 U.S.C. 1105(a).", at: [2] },
+        { t: "Mid-February", why: "February 15 is CBO’s report.", at: [3] },
+        { t: "April 15", why: "That is the budget resolution.", at: [6] },
+        { t: "October 1", why: "That is the fiscal year.", at: [11] },
+      ],
+    },
+    {
+      id: "pd.d2", tier: 3, concept: "timeline", p: "budget-timetable", hl: [7],
+      ask: "After what date may the House consider appropriations bills under the timetable?",
+      opts: [
+        { t: "May 15", ok: true, why: "Annual appropriation bills may be considered in the House.", at: [7] },
+        { t: "April 15", why: "That is the budget resolution target.", at: [6] },
+        { t: "June 10", why: "That is the last House committee report.", at: [8] },
+        { t: "June 30", why: "That is House completion.", at: [10] },
+      ],
+    },
+    {
+      id: "pd.d3", tier: 3, concept: "timeline", p: "budget-timetable", hl: [4],
+      ask: "When are committees’ views and estimates due to the Budget Committees?",
+      opts: [
+        { t: "Six weeks later", ok: true, why: "Not later than 6 weeks after the President submits.", at: [4] },
+        { t: "February 15", why: "That is CBO.", at: [3] },
+        { t: "April 1", why: "That is Senate Budget reporting.", at: [5] },
+        { t: "May 15", why: "That is House appropriations.", at: [7] },
+      ],
+    },
+    {
+      id: "pd.d4", tier: 2, concept: "resolution",
       ask: "Does the budget resolution go to the President?",
       opts: [
         { t: "No", ok: true, why: "It is a concurrent resolution." },
@@ -153,7 +201,27 @@ export const pd: Module = {
       ],
     },
     {
-      id: "pd.d2", tier: 3, concept: "alloc", p: "alloc-practice", hl: [2],
+      id: "pd.d5", tier: 3, concept: "resolution",
+      ask: "Where do committee allocations of the budget resolution appear?",
+      opts: [
+        { t: "The explanatory statement", ok: true, why: "Section 302(a)(1) puts them in the statement accompanying the conference report." },
+        { t: "In the resolution’s text", why: "The text uses functional categories." },
+        { t: "In the President’s budget", why: "Congress sets allocations." },
+        { t: "In each appropriations act", why: "Appropriations come later." },
+      ],
+    },
+    {
+      id: "pd.d6", tier: 3, concept: "resolution", p: "recon-641", hl: [2],
+      ask: "What is the only way to start reconciliation?",
+      opts: [
+        { t: "A budget resolution", ok: true, why: "Section 310(a).", at: [2, 3] },
+        { t: "A motion in the Senate", why: "Reconciliation needs instructions.", at: [2] },
+        { t: "A presidential request", why: "The resolution directs committees.", at: [2] },
+        { t: "A House special rule", why: "The resolution directs committees.", at: [2] },
+      ],
+    },
+    {
+      id: "pd.d7", tier: 3, concept: "alloc", p: "alloc-practice", hl: [2],
       ask: "Where does the 302(a) total come from?",
       opts: [
         { t: "The budget resolution", ok: true, why: "It allocates totals to committees.", at: [2] },
@@ -163,7 +231,7 @@ export const pd: Module = {
       ],
     },
     {
-      id: "pd.d3", tier: 3, concept: "alloc", p: "alloc-practice", hl: [6],
+      id: "pd.d8", tier: 3, concept: "alloc", p: "alloc-practice", hl: [6],
       ask: "How many appropriations subcommittees does each chamber have?",
       opts: [
         { t: "12", ok: true, why: "Three named plus nine more.", at: [6] },
@@ -173,97 +241,17 @@ export const pd: Module = {
       ],
     },
     {
-      id: "pd.d4", tier: 3, concept: "authapprop",
-      ask: "Which committee writes NIST’s authorization in the House?",
+      id: "pd.d9", tier: 4, concept: "alloc",
+      ask: "A House committee gets no allocation in the budget resolution. What is its allocation?",
       opts: [
-        { t: "Science", ok: true, why: "Science authorizes NIST; Appropriations funds it." },
-        { t: "Appropriations", why: "Appropriations funds it." },
-        { t: "Budget", why: "Budget sets totals." },
-        { t: "Ways and Means", why: "That is taxes." },
+        { t: "Zero", ok: true, why: "Section 302(a)(4) deems it zero." },
+        { t: "Last year’s level", why: "No carryover rule." },
+        { t: "Unlimited", why: "It is deemed zero." },
+        { t: "Whatever the Speaker sets", why: "The statute deems it zero." },
       ],
     },
     {
-      id: "pd.d5", tier: 3, concept: "authapprop",
-      ask: "An appropriation gives $30 million to a program authorized at $50 million. Is that allowed?",
-      opts: [
-        { t: "Yes", ok: true, why: "Appropriations can be lower than authorizations." },
-        { t: "No; it must match", why: "No such requirement." },
-        { t: "Only with a waiver", why: "No waiver is needed." },
-        { t: "No; the agency can spend $50 million", why: "It can spend only what is appropriated." },
-      ],
-    },
-    {
-      id: "pd.d6", tier: 4, concept: "authapprop",
-      ask: "What gives an agency legal authority to obligate funds?",
-      opts: [
-        { t: "Budget authority", ok: true, why: "Appropriations provide it." },
-        { t: "An authorization of appropriations", why: "That provides no money." },
-        { t: "A budget request", why: "A request is not law." },
-        { t: "A 302(b) suballocation", why: "That is a cap on bills." },
-      ],
-    },
-    {
-      id: "pd.d7", tier: 3, concept: "cr", p: "cr-practice", hl: [2],
-      ask: "Under the CR, may an agency begin a new AI program not funded in FY2026?",
-      opts: [
-        { t: "No; no new starts", ok: true, why: "Section 102 bars initiating new projects.", at: [2] },
-        { t: "Yes, at the prior rate", why: "There was no prior rate." },
-        { t: "Yes, if authorized", why: "Authorization does not override 102." },
-        { t: "Only through December 18", why: "No date makes it allowed." },
-      ],
-    },
-    {
-      id: "pd.d8", tier: 3, concept: "cr", p: "cr-practice", hl: [7],
-      ask: "What makes section 104 an anomaly?",
-      opts: [
-        { t: "It sets a different rate", ok: true, why: "Notwithstanding 101, it sets NIST’s rate.", at: [7] },
-        { t: "It ends the CR early", why: "It sets a rate.", at: [7] },
-        { t: "It creates NIST", why: "NIST exists." },
-        { t: "It bars new starts", why: "That is 102.", at: [2] },
-      ],
-    },
-    {
-      id: "pd.d9", tier: 3, concept: "cr", p: "cr-practice", hl: [6],
-      ask: "What is the CR’s latest end date?",
-      opts: [
-        { t: "December 18, 2026", ok: true, why: "Paragraph (3).", at: [6] },
-        { t: "September 30, 2027", why: "That is the fiscal year end." },
-        { t: "October 1, 2026", why: "That is the fiscal year start." },
-        { t: "No end date", why: "Paragraph (3) sets one.", at: [6] },
-      ],
-    },
-    {
-      id: "pd.d10", tier: 3, concept: "ada", p: "ada", hl: [3],
-      ask: "An agency obligates $12 million from a $10 million appropriation. Which clause is broken?",
-      opts: [
-        { t: "(a)(1)(A)", ok: true, why: "Exceeding an amount available.", at: [3] },
-        { t: "(a)(1)(B)", why: "That is obligating before an appropriation.", at: [4] },
-        { t: "(a)(1)(C)", why: "That is sequestered funds.", at: [5] },
-        { t: "Section 1342", why: "That is voluntary services.", at: [9] },
-      ],
-    },
-    {
-      id: "pd.d11", tier: 3, concept: "ada", p: "ada", hl: [9],
-      ask: "During a lapse, may unpaid staff volunteer to keep a public AI help line running?",
-      opts: [
-        { t: "No; it is not an emergency", ok: true, why: "Routine functions are not emergencies.", at: [9] },
-        { t: "Yes, if they volunteer", why: "1342 bars voluntary services." },
-        { t: "Yes, with a waiver", why: "No waiver exists." },
-        { t: "Only part-time", why: "Hours do not matter." },
-      ],
-    },
-    {
-      id: "pd.d12", tier: 4, concept: "ada", p: "ada", hl: [2],
-      ask: "Who is bound by section 1341(a)(1)?",
-      opts: [
-        { t: "Federal and DC employees", ok: true, why: "The text names both.", at: [2] },
-        { t: "Only agency heads and their deputies", why: "Any officer or employee." },
-        { t: "Contractors", why: "It binds government personnel." },
-        { t: "Members of Congress", why: "Not the subject." },
-      ],
-    },
-    {
-      id: "pd.d13", tier: 3, concept: "reconciliation",
+      id: "pd.d10", tier: 3, concept: "reconciliation",
       ask: "How long is debate on a reconciliation bill in the Senate?",
       opts: [
         { t: "20 hours", ok: true, why: "Section 310(e) of the Budget Act." },
@@ -273,7 +261,27 @@ export const pd: Module = {
       ],
     },
     {
-      id: "pd.d14", tier: 4, concept: "reconciliation",
+      id: "pd.d11", tier: 3, concept: "reconciliation", p: "recon-641", hl: [5],
+      ask: "Which change can reconciliation instructions direct?",
+      opts: [
+        { t: "The public debt limit", ok: true, why: "Paragraph (a)(3).", at: [5] },
+        { t: "Discretionary appropriations", why: "Instructions target direct spending, revenue, and debt.", at: [3, 4, 5] },
+        { t: "Senate rules", why: "Not a budget matter." },
+        { t: "Committee jurisdiction", why: "Instructions go to committees with jurisdiction.", at: [3] },
+      ],
+    },
+    {
+      id: "pd.d12", tier: 4, concept: "reconciliation", p: "recon-641", hl: [7],
+      ask: "Three committees are instructed. Who reports the reconciliation bill?",
+      opts: [
+        { t: "The Budget Committee", ok: true, why: "It packages them without substantive revision.", at: [7] },
+        { t: "Each committee separately", why: "They submit to Budget.", at: [7] },
+        { t: "The Rules Committee", why: "Section 310(b)(2) names Budget.", at: [7] },
+        { t: "The leadership", why: "Section 310(b)(2) names Budget.", at: [7] },
+      ],
+    },
+    {
+      id: "pd.d13", tier: 4, concept: "byrd",
       ask: "A reconciliation bill includes a provision renaming an agency, with no budget effect. What happens in the Senate?",
       opts: [
         { t: "The Byrd rule applies", ok: true, why: "No budgetary effect makes it extraneous." },
@@ -283,13 +291,23 @@ export const pd: Module = {
       ],
     },
     {
-      id: "pd.d15", tier: 3, concept: "reconciliation",
+      id: "pd.d14", tier: 3, concept: "byrd",
       ask: "How many votes does it take to waive the Byrd rule?",
       opts: [
         { t: "60", ok: true, why: "Three-fifths of Senators duly chosen and sworn." },
         { t: "51", why: "A majority is not enough." },
         { t: "67", why: "Not two-thirds." },
         { t: "It cannot be waived", why: "It can." },
+      ],
+    },
+    {
+      id: "pd.d15", tier: 3, concept: "byrd", p: "byrd-644", hl: [8],
+      ask: "A Senate provision cuts taxes in years after the bill’s window, with no offset. Which test does it fail?",
+      opts: [
+        { t: "(b)(1)(E)", ok: true, why: "Out-year deficit increases are extraneous.", at: [3, 8] },
+        { t: "(b)(1)(C)", why: "That is jurisdiction.", at: [3, 6] },
+        { t: "(b)(1)(A)", why: "It does change revenue.", at: [3, 4] },
+        { t: "(b)(1)(F)", why: "That is Social Security.", at: [3, 9] },
       ],
     },
     {
@@ -333,37 +351,37 @@ export const pd: Module = {
       ],
     },
     {
-      id: "pd.g2", tier: 5, concept: "authapprop",
-      ask: "Your boss’s bill authorizes a new AI office “such sums as may be necessary.” What is still needed for staff?",
+      id: "pd.g2", tier: 5, concept: "timeline", p: "budget-timetable", hl: [6],
+      ask: "It is June 1 and Congress has no budget resolution. Has it broken the law?",
       opts: [
-        { t: "An appropriation", ok: true, why: "Authorization provides no money." },
-        { t: "Nothing", why: "Authorization is not funding." },
-        { t: "A budget resolution", why: "That does not fund agencies." },
-        { t: "A 302(b) increase", why: "Still needs an appropriation." },
+        { t: "No; the dates are targets", ok: true, why: "The timetable has no penalty, per CRS R47235.", at: [6] },
+        { t: "Yes; April 15 is binding", why: "It is a target.", at: [6] },
+        { t: "Yes; the President can impound", why: "No such remedy." },
+        { t: "Only the Senate has", why: "The target applies to Congress.", at: [6] },
       ],
     },
     {
-      id: "pd.g3", tier: 5, concept: "cr", p: "cr-practice", hl: [1, 7],
-      ask: "NIST got $1.4 billion in FY2026. What rate does it get under this CR?",
+      id: "pd.g3", tier: 5, concept: "resolution",
+      ask: "Your boss wants the budget resolution to fund a new NIST AI lab. What can it actually do?",
       opts: [
-        { t: "$1.2 billion", ok: true, why: "Section 104 overrides the general rate.", at: [7] },
-        { t: "$1.4 billion", why: "The anomaly overrides that.", at: [1] },
-        { t: "Zero", why: "It is funded." },
-        { t: "$2.6 billion", why: "They do not add." },
+        { t: "Set totals only", ok: true, why: "It sets levels; appropriations provide money." },
+        { t: "Appropriate the money", why: "A concurrent resolution is not law." },
+        { t: "Authorize the lab", why: "It does not create programs." },
+        { t: "Direct NIST by law", why: "It binds only Congress." },
       ],
     },
     {
-      id: "pd.g4", tier: 5, concept: "ada", p: "ada", hl: [4, 9],
-      ask: "Which employees can keep working during a lapse?",
+      id: "pd.g4", tier: 5, concept: "reconciliation", p: "recon-641", hl: [3, 4, 5],
+      ask: "The budget resolution has spending, revenue, and debt instructions. How many reconciliation bills can follow?",
       opts: [
-        { t: "Those protecting life or property", ok: true, why: "The 1342 emergency exception.", at: [9] },
-        { t: "All employees, unpaid", why: "That would be voluntary services." },
-        { t: "Only the political appointees", why: "Not the test." },
-        { t: "None at all", why: "Excepted employees work." },
+        { t: "Up to three", ok: true, why: "One bill per type of instruction, per CRS R48444.", at: [3, 4, 5] },
+        { t: "Only one", why: "One per type, up to three.", at: [6] },
+        { t: "Unlimited", why: "One per type." },
+        { t: "Two", why: "One per type, up to three.", at: [3, 4, 5] },
       ],
     },
     {
-      id: "pd.g5", tier: 5, concept: "reconciliation",
+      id: "pd.g5", tier: 5, concept: "byrd",
       ask: "Your boss wants an AI regulatory framework in reconciliation. What is the main risk?",
       opts: [
         { t: "Struck under the Byrd rule", ok: true, why: "Regulatory policy is often merely incidental to the budget." },
@@ -383,27 +401,27 @@ export const pd: Module = {
       ],
     },
     {
-      id: "pd.g7", tier: 5, concept: "cr", p: "cr-practice", hl: [2, 3],
-      ask: "Why do agencies dislike long CRs?",
+      id: "pd.g7", tier: 5, concept: "reconciliation", p: "recon-641", hl: [9],
+      ask: "A Senate reconciliation bill is pending. Can opponents filibuster it?",
       opts: [
-        { t: "No new starts; unclear end", ok: true, why: "Sections 102 and 103.", at: [2, 3] },
-        { t: "CRs cut all funding", why: "They continue funding." },
-        { t: "CRs need two-thirds votes", why: "A majority passes them." },
-        { t: "CRs bypass the President", why: "CRs are signed." },
+        { t: "No; debate is capped at 20 hours", ok: true, why: "Section 310(e)(2), so no cloture is needed.", at: [9] },
+        { t: "Yes, unless 60 invoke cloture", why: "Debate is limited by law.", at: [9] },
+        { t: "Only on amendments", why: "Debate on amendments counts in the 20 hours.", at: [9] },
+        { t: "Yes, on the motion to proceed", why: "The budget law limits debate, per CRS R48444." },
       ],
     },
     {
-      id: "pd.g8", tier: 5, concept: "ada", p: "ada", hl: [3, 4],
-      ask: "An agency signs a contract December 1 for work after a CR expires December 18. What is the risk?",
+      id: "pd.g8", tier: 5, concept: "byrd", p: "byrd-644", hl: [2],
+      ask: "The Chair sustains a Byrd point of order against one section. What happens to the bill?",
       opts: [
-        { t: "Obligating before funds exist", ok: true, why: "Clause (B), unless authorized by law.", at: [4] },
-        { t: "Exceeding a 302(b)", why: "That limits bills, not agencies." },
-        { t: "Violating the Byrd rule", why: "Unrelated." },
-        { t: "None; contracts are exempt here", why: "No exemption." },
+        { t: "Only that section is stricken", ok: true, why: "The rule is applied surgically.", at: [2] },
+        { t: "The whole bill falls", why: "Only the extraneous part is struck.", at: [2] },
+        { t: "It goes back to committee", why: "It stays before the Senate." },
+        { t: "It needs 60 votes to pass", why: "Waivers need 60; passage does not." },
       ],
     },
     {
-      id: "pd.g9", tier: 4, concept: "alloc",
+      id: "pd.g9", tier: 4, concept: "resolution",
       ask: "Congress never adopts a budget resolution. Can appropriations still move?",
       opts: [
         { t: "Yes, under a deeming resolution", ok: true, why: "Chambers can deem allocations without a resolution." },
@@ -413,13 +431,13 @@ export const pd: Module = {
       ],
     },
     {
-      id: "pd.g10", tier: 5, concept: "authapprop",
-      ask: "An appropriations bill funds a program whose authorization expired. In the House, what can a Member do?",
+      id: "pd.g10", tier: 5, concept: "alloc",
+      ask: "The House gives Energy and Commerce an amount already allocated to Ways and Means. What does the statute say?",
       opts: [
-        { t: "Raise a point of order", ok: true, why: "House rules bar unauthorized appropriations unless waived." },
-        { t: "Nothing; it is routine", why: "House rule XXI applies." },
-        { t: "File cloture", why: "That is the Senate." },
-        { t: "Veto the line", why: "There is no line-item veto." },
+        { t: "It is barred", ok: true, why: "Section 302(a)(2)." },
+        { t: "It is fine if both agree", why: "The statute bars it." },
+        { t: "Only the Senate bars it", why: "The bar is for the House." },
+        { t: "The Speaker decides", why: "The statute decides." },
       ],
     },
   ],
