@@ -1443,6 +1443,34 @@ const list: Passage[] = [
       'Ordered, That at 11:00 a.m. on Wednesday, the Senate proceed to the consideration of S. 880; that the only amendments in order be the following: Peters amendment No. 1540 and Lee amendment No. 1541; that each amendment be subject to a 60-affirmative-vote threshold for adoption; that there be 2 hours of debate equally divided on the bill; and that upon the use or yielding back of that time, the Senate vote on passage of the bill, as amended, if amended.',
     ],
   },
+  {
+    id: 'ada', source: 'code', label: '31 U.S.C. 1341(a)(1), 1342 (Antideficiency Act)',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title31/html/USCODE-2023-title31-subtitleII-chap13-subchapIII-sec1341.htm',
+    blocks: [
+      '§1341. Limitations on expending and obligating amounts',
+      '[e:(a)(1)] [c:Except as specified in this subchapter or any other provision of law], an [a:officer or employee of the United States Government or of the District of Columbia government] [v:may not]—',
+      '1|[e:(A)] make or authorize an expenditure or obligation exceeding an amount available in an appropriation or fund for the expenditure or obligation;',
+      '1|[e:(B)] involve either government in a contract or obligation for the payment of money [t:before an appropriation is made] [c:unless authorized by law];',
+      '1|[e:(C)] make or authorize an expenditure or obligation of funds required to be sequestered under [r:section 252 of the Balanced Budget and Emergency Deficit Control Act of 1985]; or',
+      '1|[e:(D)] involve either government in a contract or obligation for the payment of money required to be sequestered under [r:section 252 of the Balanced Budget and Emergency Deficit Control Act of 1985].',
+      'c|∗ ∗ ∗ ∗ ∗ ∗ ∗',
+      '§1342. Limitation on voluntary services',
+      'An [a:officer or employee of the United States Government or of the District of Columbia government] [v:may not] accept voluntary services for either government or employ personal services exceeding that authorized by law [c:except for emergencies involving the safety of human life or the protection of property]. This section does not apply to a corporation getting amounts to make loans (except paid in capital amounts) without legal liability of the United States Government. As used in this section, the term “[d:emergencies involving the safety of human life or the protection of property]” does not include ongoing, regular functions of government the suspension of which would not imminently threaten the safety of human life or the protection of property.',
+    ],
+  },
+  {
+    id: 'alloc-practice', source: 'practice', label: 'Invented budget allocations, in the format of a committee report.',
+    head: ['SUBALLOCATIONS OF BUDGET AUTHORITY, FISCAL YEAR 2027 (millions of dollars)'],
+    blocks: [
+      'Subcommittee · FY2027 302(b) · FY2026 enacted',
+      'Total 302(a) allocation to the Committee on Appropriations · 1,606,000 · 1,590,000',
+      'Defense · 852,000 · 831,000',
+      'Commerce, Justice, Science · 66,000 · 68,000',
+      'Energy and Water Development · 59,500 · 58,000',
+      'Remaining 9 subcommittees · 628,500 · 633,000',
+    ],
+    foot: 'Figures are invented for practice. A 302(a) allocation comes from the budget resolution; the Committee divides it into 302(b) suballocations.',
+  },
 ]
 
 export const PASSAGES: Record<string, Passage> = Object.fromEntries(list.map((p) => [p.id, p]))
