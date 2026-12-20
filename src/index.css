@@ -2227,6 +2227,12 @@ a.unit.is-next:hover {
   .bar-right .btn {
     flex: 1 1 0;
   }
+  .bar-right:has(.skip-check) {
+    flex-wrap: wrap;
+  }
+  .bar-right .skip-check {
+    flex-basis: 100%;
+  }
   .review {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;

@@ -142,12 +142,14 @@ export function QuestionCard({
   q,
   annot = 'none',
   onDone,
+  onSkip,
   label,
   from,
 }: {
   q: Question
   annot?: Annot
   onDone: (r: Result) => void
+  onSkip?: () => void
   label?: string
   from?: string
 }) {
@@ -193,8 +195,8 @@ export function QuestionCard({
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return
-      // Let Enter press whatever else has focus: a link, or a button in the full-screen miss.
-      const on = e.target instanceof Element ? e.target.closest('a[href], .takeover button') : null
+      // Let Enter activate focused links and buttons.
+      const on = e.target instanceof Element ? e.target.closest('a[href], button') : null
       if (e.key === 'Enter' && on) return
       const n = Number(e.key)
       if (e.key === 'Enter') e.preventDefault()
@@ -265,6 +267,11 @@ export function QuestionCard({
             </>
           }
         >
+          {onSkip && (
+            <button type="button" className="btn dark big skip-check" onClick={onSkip}>
+              Skip check
+            </button>
+          )}
           <button type="button" className="btn dark big" disabled={pick === null} onClick={() => check(false)}>
             Check, I'm guessing <kbd>G</kbd>
           </button>

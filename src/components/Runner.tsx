@@ -87,6 +87,17 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
     window.scrollTo(0, 0)
   }
 
+  function advanceLesson() {
+    if (ci + 1 < m.concepts.length) {
+      setChecking(false)
+      setCi(ci + 1)
+      window.scrollTo(0, 0)
+    } else {
+      updateModule(m.id, { lessonDone: true })
+      start('drill')
+    }
+  }
+
   function answered(r: Result) {
     const it = queue[idx]
     const first = it.attempt === 0
@@ -323,15 +334,8 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
             q={QUESTIONS[m.concepts[ci].check]}
             annot="full"
             label={`Check · idea ${ci + 1} of ${m.concepts.length}`}
-            onDone={() => {
-              setChecking(false)
-              if (ci + 1 < m.concepts.length) setCi(ci + 1)
-              else {
-                updateModule(m.id, { lessonDone: true })
-                start('drill')
-              }
-              window.scrollTo(0, 0)
-            }}
+            onDone={advanceLesson}
+            onSkip={advanceLesson}
           />
         ) : (
           <>
@@ -360,6 +364,9 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
                   Back
                 </button>
               )}
+              <button type="button" className="btn dark big" onClick={advanceLesson}>
+                Skip check
+              </button>
               <button
                 type="button"
                 className="btn hot big"
