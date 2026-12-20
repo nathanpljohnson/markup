@@ -2,16 +2,35 @@ import type { Module } from '../types'
 
 export const pe: Module = {
   id: 'pe',
-  num: 4,
-  title: 'Oversight and the executive branch',
-  blurb: 'Read an oversight letter, the Congressional Review Act, a proposed rule and a veto threat, and know which tool reaches which part of the executive branch.',
-  objectives: ["Read an oversight request", "Know what GAO and IGs do", "Read the CRA’s submission rule", "Read the CRA’s disapproval path", "Read a proposed rule", "Read a Statement of Administration Policy"],
+  num: 8,
+  title: 'Oversight and investigations',
+  blurb: 'Read the House oversight duty, a committee letter, the subpoena rule and the contempt statutes, and know what GAO, IGs and a SAP add.',
+  objectives: ["Know where oversight power comes from", "Read an oversight request", "Read the subpoena rule", "Know how contempt works", "Know what GAO and IGs do", "Read a Statement of Administration Policy"],
+  reads: [
+    { t: 'Congressional Oversight and Investigations', by: 'CRS IF10015', url: 'https://www.congress.gov/crs-product/IF10015' },
+    { t: 'Congressional Oversight Manual', by: 'CRS RL30240', url: 'https://www.congress.gov/crs-product/RL30240' },
+    { t: 'Rules of the House of Representatives, 119th Congress (Rules X and XI)', by: 'Clerk of the House', url: 'https://clerk.house.gov/legislative/house-rules.pdf' },
+    { t: 'Contempt of Congress, 2 U.S.C. 192–194', by: 'U.S. Code', url: 'https://www.govinfo.gov/link/uscode/2/192?link-type=html' },
+  ],
   concepts: [
+    {
+      id: "authority", title: "Know where oversight power comes from", p: "hrule-x-oversight", hl: [2, 5, 7],
+      body: [
+        "No clause of the Constitution mentions oversight, but the Supreme Court treats the power to investigate as implied by Congress’s legislative power. Each House delegates it to committees, so an inquiry must fit the committee’s jurisdiction and serve a valid legislative purpose (CRS IF10015).",
+        "House Rule X makes oversight a standing duty: committees review the laws and agencies in their jurisdiction on a continuing basis. By March 1 of the first session, each committee adopts an authorization and oversight plan in an open meeting.",
+      ],
+      notes: [
+        { at: 2, t: "Continuing review" },
+        { at: 5, t: "Over 20 members: oversight subcommittee" },
+        { at: 7, t: "Plan due March 1, in public" },
+      ],
+      check: 'pe.c1',
+    },
     {
       id: "letter", title: "Read an oversight request", p: "oversight-letter", hl: [3, 4, 5],
       body: [
         "A committee letter asks an agency for documents, briefings, or testimony by a deadline. It rests on the committee’s jurisdiction under House Rules X and XI.",
-        "A letter is a request. A subpoena compels, and refusing one can lead to contempt. Many committees let the chair issue subpoenas.",
+        "A letter is a request. A subpoena compels, and refusing one can lead to contempt. In the House almost every committee lets the chair issue subpoenas; most Senate committees need the ranking member’s consent first, per CRS IF10015.",
       ],
       notes: [
         { at: 3, t: "Authority and deadline" },
@@ -19,55 +38,40 @@ export const pe: Module = {
         { at: 5, t: "A staff briefing" },
         { at: 7, t: "Signed by the chair" },
       ],
-      check: 'pe.c1',
+      check: 'pe.c2',
+    },
+    {
+      id: "subpoena", title: "Read the subpoena rule", p: "hrule-xi-subpoena", hl: [3, 5, 7],
+      body: [
+        "Rule XI lets a committee or subcommittee require testimony and documents by subpoena. The committee authorizes a subpoena with a majority present, or delegates that power to the chair, as almost every House committee now does.",
+        "Compliance is enforced only as the House authorizes or directs. Ranking members and individual Members cannot issue subpoenas, though they can seek information voluntarily (CRS IF10015).",
+      ],
+      notes: [
+        { at: 3, t: "Witnesses and papers" },
+        { at: 4, t: "The chair can swear witnesses" },
+        { at: 5, t: "A majority present, or the chair" },
+        { at: 7, t: "The House decides enforcement" },
+        { at: 8, t: "Reaches the White House" },
+      ],
+      check: 'pe.c3',
+    },
+    {
+      id: "contempt", title: "Know how contempt works", p: "contempt-usc", hl: [2, 5],
+      body: [
+        "Under 2 U.S.C. 192, a summoned witness who willfully defaults, or refuses a pertinent question, commits a misdemeanor: a fine of $100 to $1,000 and one to twelve months in jail.",
+        "Under section 194 the Speaker or President of the Senate certifies the failure to the U.S. attorney, who takes it to a grand jury. In practice the full House votes first, and prosecution is then up to the executive branch (CRS RL30240). Congress can instead ask a court to order compliance.",
+      ],
+      notes: [
+        { at: 2, t: "Willful default is a misdemeanor" },
+        { at: 5, t: "Certified to the U.S. attorney" },
+      ],
+      check: 'pe.c4',
     },
     {
       id: "gaoig", title: "Know what GAO and IGs do",
       body: [
         "GAO is a legislative branch agency, led by the Comptroller General. It audits and evaluates programs at the request of committees and Members, or as a statute directs.",
         "Inspectors General sit inside agencies and report to both the agency head and Congress, including in semiannual reports. They investigate waste, fraud, and abuse.",
-      ],
-      check: 'pe.c2',
-    },
-    {
-      id: "submit", title: "Read the CRA’s submission rule", p: "cra-801", hl: [2, 4, 7, 8],
-      body: [
-        "Before any rule can take effect, the agency must send a report to both Houses and to the Comptroller General.",
-        "A major rule cannot take effect until 60 days after the later of Congress receiving the report or the rule’s publication.",
-      ],
-      notes: [
-        { at: 2, t: "Report before effect" },
-        { at: 4, t: "Says whether it is major" },
-        { at: 7, t: "Major rules: the latest date" },
-        { at: 8, t: "60 days from the later event" },
-        { at: 11, t: "Or the rule’s own date" },
-      ],
-      check: 'pe.c3',
-    },
-    {
-      id: "disapprove", title: "Read the CRA’s disapproval path", p: "cra-802", hl: [2, 4, 6],
-      body: [
-        "A disapproval resolution is a joint resolution, so it needs the President’s signature or a veto override. In the Senate it can be discharged by 30 Senators and debated for no more than 10 hours, so a majority can pass it.",
-        "Once disapproved, the rule cannot be reissued in substantially the same form without a new law.",
-      ],
-      notes: [
-        { at: 2, t: "60-day window to introduce" },
-        { at: 4, t: "30 Senators can discharge" },
-        { at: 6, t: "10 hours, no amendments" },
-      ],
-      check: 'pe.c4',
-    },
-    {
-      id: "rulemaking", title: "Read a proposed rule", p: "doc-fr", hl: [4, 5, 6, 9],
-      body: [
-        "Agencies usually issue a notice of proposed rulemaking, take public comment, then publish a final rule. The proposed rule shows how the agency reads the statute.",
-        "Under Executive Order 12866, OIRA in the Office of Management and Budget reviews significant rules before they are published.",
-      ],
-      notes: [
-        { at: 4, t: "Proposed, not final" },
-        { at: 5, t: "Comment deadline" },
-        { at: 6, t: "The agency’s reading of the statute" },
-        { at: 9, t: "Proposed rule text" },
       ],
       check: 'pe.c5',
     },
@@ -91,7 +95,17 @@ export const pe: Module = {
   gauntlet: ["pe.g1", "pe.g2", "pe.g3", "pe.g4", "pe.g5", "pe.g6", "pe.g7", "pe.g8", "pe.g9", "pe.g10"],
   questions: [
     {
-      id: "pe.c1", tier: 3, concept: "letter", p: "oversight-letter", hl: [3],
+      id: "pe.c1", tier: 3, concept: "authority",
+      ask: "Where does the House’s power to investigate come from?",
+      opts: [
+        { t: "Implied by its legislative power", ok: true, why: "The Supreme Court treats it as essential to legislating, per CRS IF10015." },
+        { t: "An express clause in Article I", why: "No clause states it." },
+        { t: "The Speaker’s own authority", why: "Each House delegates it to committees." },
+        { t: "Consent of the executive", why: "Congress does not need it." },
+      ],
+    },
+    {
+      id: "pe.c2", tier: 3, concept: "letter", p: "oversight-letter", hl: [3],
       ask: "NIST misses the letter’s deadline. Is it in contempt of Congress?",
       opts: [
         { t: "No; a letter is a request", ok: true, why: "Contempt follows a subpoena, not a letter.", at: [3] },
@@ -101,43 +115,33 @@ export const pe: Module = {
       ],
     },
     {
-      id: "pe.c2", tier: 3, concept: "gaoig",
+      id: "pe.c3", tier: 3, concept: "subpoena", p: "hrule-xi-subpoena", hl: [5],
+      ask: "Without a delegation to the chair, how does a House committee authorize a subpoena?",
+      opts: [
+        { t: "By vote, a majority present", ok: true, why: "Clause 2(m)(3)(A)(i).", at: [5] },
+        { t: "The chair signs it alone", why: "Only if the committee delegates the power.", at: [5] },
+        { t: "The Speaker approves it", why: "The committee authorizes it.", at: [5] },
+        { t: "Any two members request it", why: "A majority must be present.", at: [5] },
+      ],
+    },
+    {
+      id: "pe.c4", tier: 3, concept: "contempt", p: "contempt-usc", hl: [2],
+      ask: "What is the longest jail term under 2 U.S.C. 192?",
+      opts: [
+        { t: "Twelve months", ok: true, why: "Not less than one month nor more than twelve.", at: [2] },
+        { t: "Five years", why: "It is a misdemeanor." },
+        { t: "Thirty days", why: "One month is the minimum.", at: [2] },
+        { t: "None; only a fine", why: "Fine and imprisonment.", at: [2] },
+      ],
+    },
+    {
+      id: "pe.c5", tier: 3, concept: "gaoig",
       ask: "In which branch is GAO?",
       opts: [
         { t: "Legislative", ok: true, why: "GAO works for Congress." },
         { t: "Executive", why: "Inspectors General are in agencies." },
         { t: "Judicial", why: "GAO is not a court." },
         { t: "Independent of all three", why: "It is a legislative agency." },
-      ],
-    },
-    {
-      id: "pe.c3", tier: 3, concept: "submit", p: "cra-801", hl: [8, 9, 10],
-      ask: "Congress gets a major rule’s report March 1; it is published March 10. When is the earliest it can take effect?",
-      opts: [
-        { t: "60 days after March 10", ok: true, why: "The later of the two dates, plus 60 days.", at: [8, 9, 10] },
-        { t: "60 days after March 1", why: "The later date controls." },
-        { t: "March 10", why: "Major rules wait 60 days." },
-        { t: "30 days after March 10", why: "The wait is 60 days." },
-      ],
-    },
-    {
-      id: "pe.c4", tier: 3, concept: "disapprove", p: "cra-802", hl: [6],
-      ask: "Can a Senator filibuster a CRA disapproval resolution?",
-      opts: [
-        { t: "No; debate is capped at 10 hours", ok: true, why: "Limited debate means a majority can pass it.", at: [6] },
-        { t: "Yes; cloture is needed", why: "Debate is capped by statute." },
-        { t: "Yes, after 10 hours", why: "Debate ends at 10 hours." },
-        { t: "Only on the motion to proceed", why: "The motion is not debatable this way." },
-      ],
-    },
-    {
-      id: "pe.c5", tier: 3, concept: "rulemaking", p: "doc-fr", hl: [4, 9],
-      ask: "Does § 990.3 bind developers today?",
-      opts: [
-        { t: "No; it is only proposed", ok: true, why: "A notice of proposed rulemaking is not final.", at: [4] },
-        { t: "Yes; it says shall", why: "Shall in a proposed rule binds no one yet.", at: [9] },
-        { t: "Yes, after comments close", why: "It needs a final rule first.", at: [5] },
-        { t: "Only for Federal agencies", why: "It is not in force for anyone." },
       ],
     },
     {
@@ -151,7 +155,37 @@ export const pe: Module = {
       ],
     },
     {
-      id: "pe.d1", tier: 2, concept: "letter", p: "oversight-letter", hl: [3],
+      id: "pe.d1", tier: 2, concept: "authority", p: "hrule-x-oversight", hl: [7],
+      ask: "By when must a House committee adopt its authorization and oversight plan?",
+      opts: [
+        { t: "March 1 of the first session", ok: true, why: "Clause 2(d)(1).", at: [7] },
+        { t: "January 3", why: "That is when Congress convenes." },
+        { t: "April 15", why: "That is the budget resolution target." },
+        { t: "Thirty days after organizing", why: "The rule sets a date.", at: [7] },
+      ],
+    },
+    {
+      id: "pe.d2", tier: 3, concept: "authority", p: "hrule-x-oversight", hl: [7],
+      ask: "Which committees need not adopt an oversight plan?",
+      opts: [
+        { t: "Appropriations, Ethics, Rules", ok: true, why: "Clause 2(d)(1) exempts them.", at: [7] },
+        { t: "Oversight and Government Reform", why: "It receives the plans.", at: [7] },
+        { t: "Every committee under 20 members", why: "Size triggers the subcommittee rule, not the plan.", at: [5] },
+        { t: "None", why: "Three are exempt.", at: [7] },
+      ],
+    },
+    {
+      id: "pe.d3", tier: 4, concept: "authority", p: "hrule-x-oversight", hl: [5],
+      ask: "A House committee has 25 members. What does clause 2(b)(2) require of it?",
+      opts: [
+        { t: "Oversight by a subcommittee", ok: true, why: "An oversight subcommittee, or oversight by each subcommittee.", at: [5] },
+        { t: "A second ranking member", why: "No such rule." },
+        { t: "Nothing extra", why: "More than 20 members triggers it.", at: [5] },
+        { t: "A joint hearing each year", why: "No such rule." },
+      ],
+    },
+    {
+      id: "pe.d4", tier: 2, concept: "letter", p: "oversight-letter", hl: [3],
       ask: "When is NIST’s response due?",
       opts: [
         { t: "5:00 p.m., January 15, 2027", ok: true, why: "The letter sets it.", at: [3] },
@@ -161,7 +195,7 @@ export const pe: Module = {
       ],
     },
     {
-      id: "pe.d2", tier: 3, concept: "letter", p: "oversight-letter", hl: [3],
+      id: "pe.d5", tier: 3, concept: "letter", p: "oversight-letter", hl: [3],
       ask: "What authority does the letter cite?",
       opts: [
         { t: "House Rules X and XI", ok: true, why: "Jurisdiction and committee procedure.", at: [3] },
@@ -171,7 +205,7 @@ export const pe: Module = {
       ],
     },
     {
-      id: "pe.d3", tier: 3, concept: "letter",
+      id: "pe.d6", tier: 3, concept: "letter",
       ask: "What can a committee use to compel documents?",
       opts: [
         { t: "A subpoena", ok: true, why: "Subpoenas compel." },
@@ -181,7 +215,67 @@ export const pe: Module = {
       ],
     },
     {
-      id: "pe.d4", tier: 3, concept: "gaoig",
+      id: "pe.d7", tier: 2, concept: "subpoena", p: "hrule-xi-subpoena", hl: [3],
+      ask: "What can a House committee subpoena require?",
+      opts: [
+        { t: "Testimony and documents", ok: true, why: "Witnesses and papers both.", at: [3] },
+        { t: "Only sworn testimony", why: "Papers and documents too.", at: [3] },
+        { t: "Only agency documents", why: "Witnesses too.", at: [3] },
+        { t: "A written legal opinion", why: "Subpoenas compel witnesses and papers." },
+      ],
+    },
+    {
+      id: "pe.d8", tier: 3, concept: "subpoena", p: "hrule-xi-subpoena", hl: [4],
+      ask: "Who may administer oaths to committee witnesses?",
+      opts: [
+        { t: "The chair or a designee", ok: true, why: "Clause 2(m)(2).", at: [4] },
+        { t: "Only the Parliamentarian", why: "Not named." },
+        { t: "Any member present", why: "The chair or a member the chair designates.", at: [4] },
+        { t: "A court officer", why: "Not required." },
+      ],
+    },
+    {
+      id: "pe.d9", tier: 3, concept: "subpoena", p: "hrule-xi-subpoena", hl: [7],
+      ask: "Who decides how a House subpoena is enforced?",
+      opts: [
+        { t: "The House", ok: true, why: "Only as authorized or directed by the House.", at: [7] },
+        { t: "The chair alone", why: "Enforcement needs the House.", at: [7] },
+        { t: "The Justice Department", why: "It prosecutes only after certification." },
+        { t: "The witness’s agency", why: "Agencies do not decide." },
+      ],
+    },
+    {
+      id: "pe.d10", tier: 2, concept: "contempt", p: "contempt-usc", hl: [2],
+      ask: "Under section 192, defaulting on a subpoena is what kind of offense?",
+      opts: [
+        { t: "A misdemeanor", ok: true, why: "The statute says so.", at: [2] },
+        { t: "A felony", why: "It is a misdemeanor.", at: [2] },
+        { t: "A civil violation", why: "It is a crime.", at: [2] },
+        { t: "An ethics violation", why: "It is a crime." },
+      ],
+    },
+    {
+      id: "pe.d11", tier: 3, concept: "contempt", p: "contempt-usc", hl: [5],
+      ask: "Who certifies a House contempt to the U.S. attorney?",
+      opts: [
+        { t: "The Speaker", ok: true, why: "Section 194.", at: [5] },
+        { t: "The committee chair", why: "The Speaker certifies.", at: [5] },
+        { t: "The Clerk", why: "Not named." },
+        { t: "The Attorney General", why: "The U.S. attorney receives it.", at: [5] },
+      ],
+    },
+    {
+      id: "pe.d12", tier: 3, concept: "contempt", p: "contempt-usc", hl: [5],
+      ask: "After certification, what is the U.S. attorney’s duty under section 194?",
+      opts: [
+        { t: "Bring it to a grand jury", ok: true, why: "The statute says so.", at: [5] },
+        { t: "Arrest the witness", why: "Not in the statute." },
+        { t: "Return it to the House", why: "No such step." },
+        { t: "Set the fine", why: "A court sentences." },
+      ],
+    },
+    {
+      id: "pe.d13", tier: 3, concept: "gaoig",
       ask: "Who leads GAO?",
       opts: [
         { t: "The Comptroller General", ok: true, why: "The head of GAO." },
@@ -191,7 +285,7 @@ export const pe: Module = {
       ],
     },
     {
-      id: "pe.d5", tier: 3, concept: "gaoig",
+      id: "pe.d14", tier: 3, concept: "gaoig",
       ask: "To whom does an agency Inspector General report?",
       opts: [
         { t: "The agency head and Congress", ok: true, why: "IGs report to both." },
@@ -201,103 +295,13 @@ export const pe: Module = {
       ],
     },
     {
-      id: "pe.d6", tier: 4, concept: "gaoig",
+      id: "pe.d15", tier: 4, concept: "gaoig",
       ask: "Your boss wants an outside audit of a Federal AI program. Whom do you ask?",
       opts: [
         { t: "GAO", ok: true, why: "GAO audits programs for Congress." },
         { t: "CBO", why: "CBO estimates costs." },
         { t: "CRS", why: "CRS gives research and analysis, not audits." },
         { t: "OIRA", why: "OIRA reviews rules." },
-      ],
-    },
-    {
-      id: "pe.d7", tier: 3, concept: "submit", p: "cra-801", hl: [2],
-      ask: "To whom must an agency send its CRA report?",
-      opts: [
-        { t: "Both Houses and GAO", ok: true, why: "Each House and the Comptroller General.", at: [2] },
-        { t: "Only the Senate", why: "Both Houses get it." },
-        { t: "Only OIRA", why: "OIRA is not named." },
-        { t: "The Federal Register", why: "Publication is separate." },
-      ],
-    },
-    {
-      id: "pe.d8", tier: 3, concept: "submit", p: "cra-801", hl: [4],
-      ask: "Who first says whether a rule is major?",
-      opts: [
-        { t: "The agency, in its report", ok: true, why: "The report states whether it is a major rule.", at: [4] },
-        { t: "The Comptroller General", why: "The agency states it." },
-        { t: "The Senate", why: "The agency states it." },
-        { t: "A court", why: "The agency states it." },
-      ],
-    },
-    {
-      id: "pe.d9", tier: 4, concept: "submit", p: "cra-801", hl: [7, 11],
-      ask: "A major rule sets its own effective date 90 days after publication. When does it take effect?",
-      opts: [
-        { t: "On day 90", ok: true, why: "The latest of the dates controls.", at: [7, 11] },
-        { t: "On day 60", why: "The rule’s own later date controls." },
-        { t: "On publication", why: "Major rules wait." },
-        { t: "When Congress votes", why: "No vote is needed." },
-      ],
-    },
-    {
-      id: "pe.d10", tier: 3, concept: "disapprove", p: "cra-802", hl: [2],
-      ask: "What kind of measure disapproves a rule under the CRA?",
-      opts: [
-        { t: "A joint resolution", ok: true, why: "Section 802(a).", at: [2] },
-        { t: "A simple resolution", why: "Those act for one chamber." },
-        { t: "A concurrent resolution", why: "Those are not presented." },
-        { t: "A letter", why: "Letters have no legal effect." },
-      ],
-    },
-    {
-      id: "pe.d11", tier: 3, concept: "disapprove", p: "cra-802", hl: [4],
-      ask: "How many Senators can discharge a CRA resolution from committee?",
-      opts: [
-        { t: "30", ok: true, why: "A written petition of 30 Members.", at: [4] },
-        { t: "60", why: "That is cloture." },
-        { t: "51", why: "The statute says 30." },
-        { t: "218", why: "That is the House discharge number." },
-      ],
-    },
-    {
-      id: "pe.d12", tier: 4, concept: "disapprove", p: "cra-802", hl: [6],
-      ask: "May a Senator amend a CRA resolution on the floor?",
-      opts: [
-        { t: "No", ok: true, why: "An amendment is not in order.", at: [6] },
-        { t: "Yes, if germane", why: "No amendments." },
-        { t: "Yes, by consent", why: "The statute bars them." },
-        { t: "Only to change the date", why: "No amendments." },
-      ],
-    },
-    {
-      id: "pe.d13", tier: 3, concept: "rulemaking", p: "doc-fr", hl: [5],
-      ask: "When do comments close?",
-      opts: [
-        { t: "June 1, 2027", ok: true, why: "The DATES line.", at: [5] },
-        { t: "When the rule is final", why: "Comments close first." },
-        { t: "There is no deadline", why: "One is given.", at: [5] },
-        { t: "60 days after publication", why: "A date is given." },
-      ],
-    },
-    {
-      id: "pe.d14", tier: 3, concept: "rulemaking",
-      ask: "Which office reviews significant rules before publication?",
-      opts: [
-        { t: "OIRA", ok: true, why: "Under Executive Order 12866." },
-        { t: "GAO", why: "GAO receives CRA reports." },
-        { t: "CBO", why: "CBO scores bills." },
-        { t: "The Parliamentarian", why: "Legislative only." },
-      ],
-    },
-    {
-      id: "pe.d15", tier: 4, concept: "rulemaking", p: "doc-fr", hl: [6],
-      ask: "Why should a staffer read the supplementary information?",
-      opts: [
-        { t: "It shows how the agency reads the law", ok: true, why: "Here, “categories of risk.”", at: [6] },
-        { t: "It is binding text", why: "The rule text is separate.", at: [9] },
-        { t: "It sets the comment date", why: "That is the DATES line.", at: [5] },
-        { t: "It names the agency head", why: "Not its purpose." },
       ],
     },
     {
@@ -341,43 +345,43 @@ export const pe: Module = {
       ],
     },
     {
-      id: "pe.g2", tier: 5, concept: "disapprove", p: "cra-802", hl: [2, 4, 6],
-      ask: "Why do CRA resolutions usually succeed only early in a new Administration?",
+      id: "pe.g2", tier: 5, concept: "authority",
+      ask: "A chair opens an inquiry outside the committee’s jurisdiction. What is the problem?",
       opts: [
-        { t: "The President must sign them", ok: true, why: "A joint resolution faces a veto from the President who issued the rule." },
-        { t: "They need 60 Senate votes", why: "Debate is capped; a majority passes it." },
-        { t: "Committees refuse them", why: "Thirty Senators can discharge." },
-        { t: "They need a conference", why: "Not required." },
+        { t: "Committees have only delegated power", ok: true, why: "Inquiries must fit the jurisdiction the House gave, per CRS IF10015." },
+        { t: "Inquiries need the Speaker’s consent", why: "No such rule." },
+        { t: "Oversight needs a floor vote", why: "Committees act under delegated authority." },
+        { t: "The ranking member must agree", why: "Not a House requirement." },
       ],
     },
     {
-      id: "pe.g3", tier: 5, concept: "disapprove", p: "cra-801", hl: [13, 14],
-      ask: "A rule is disapproved. Can the agency issue a nearly identical rule next year?",
+      id: "pe.g3", tier: 5, concept: "subpoena", p: "hrule-xi-subpoena", hl: [5],
+      ask: "The ranking member wants to subpoena NIST’s contractor. What can the ranking member do?",
       opts: [
-        { t: "Not without a new law", ok: true, why: "Substantially the same rule needs specific authorization.", at: [14] },
-        { t: "Yes, after a year", why: "No time limit cures it." },
-        { t: "Yes, with OIRA approval", why: "OIRA cannot authorize it." },
-        { t: "Yes, under a new name", why: "Substance controls." },
+        { t: "Ask for it voluntarily", ok: true, why: "Ranking members cannot issue subpoenas, per CRS IF10015." },
+        { t: "Issue it with two cosponsors", why: "No such rule." },
+        { t: "Issue it after 7 days", why: "No such rule." },
+        { t: "File a discharge petition", why: "Discharge is for measures." },
       ],
     },
     {
-      id: "pe.g4", tier: 5, concept: "submit", p: "cra-801", hl: [2],
-      ask: "An agency never sends its CRA report for a rule. What does section 801 say?",
+      id: "pe.g4", tier: 5, concept: "contempt",
+      ask: "The Justice Department declines to prosecute an official the House held in contempt. What else can the House try?",
       opts: [
-        { t: "Report comes before effect", ok: true, why: "Before a rule can take effect, the agency shall submit it.", at: [2] },
-        { t: "Nothing; the report is optional", why: "It is required." },
-        { t: "GAO files it instead", why: "The agency must." },
-        { t: "Only major rules need one", why: "All rules need one." },
+        { t: "Ask a court to enforce it", ok: true, why: "Civil enforcement, per CRS IF10015." },
+        { t: "Ask GAO to prosecute", why: "GAO cannot prosecute." },
+        { t: "Pass a CRA resolution", why: "That disapproves rules." },
+        { t: "Ask the IG to arrest", why: "IGs do not enforce subpoenas." },
       ],
     },
     {
-      id: "pe.g5", tier: 5, concept: "rulemaking", p: "doc-fr", hl: [6, 9],
-      ask: "Your boss disagrees with the FTC’s reading of “categories of risk.” What is the best near-term step?",
+      id: "pe.g5", tier: 5, concept: "authority", p: "hrule-x-oversight", hl: [2, 3],
+      ask: "Science’s oversight plan skips a NIST program in its jurisdiction. Must the committee still oversee it?",
       opts: [
-        { t: "File a comment by June 1", ok: true, why: "The notice invites comment on that reading.", at: [5, 6] },
-        { t: "Pass a CRA resolution now", why: "The rule is not final." },
-        { t: "Ask GAO to veto it", why: "GAO cannot veto rules." },
-        { t: "Wait for the SAP", why: "SAPs concern bills." },
+        { t: "Yes; review is continuing", ok: true, why: "Clause 2(b)(1) is a standing duty.", at: [2, 3] },
+        { t: "No; the plan sets the limits", why: "The plan does not cap the duty." },
+        { t: "Only if GAO asks", why: "The duty is the committee’s." },
+        { t: "Only Appropriations must", why: "Appropriations is the one committee excluded from (b)(1).", at: [2] },
       ],
     },
     {
@@ -401,13 +405,13 @@ export const pe: Module = {
       ],
     },
     {
-      id: "pe.g8", tier: 4, concept: "disapprove", p: "cra-802", hl: [2],
-      ask: "When must a CRA resolution be introduced to get fast-track treatment?",
+      id: "pe.g8", tier: 4, concept: "subpoena", p: "hrule-xi-subpoena", hl: [5],
+      ask: "Your committee’s rules delegate subpoena power to the chair. Must the chair hold a vote before each subpoena?",
       opts: [
-        { t: "Within the 60-day window", ok: true, why: "Excluding long adjournments.", at: [2] },
-        { t: "Any time in the Congress", why: "Only within the window." },
-        { t: "Within 10 days", why: "The window is 60 days." },
-        { t: "After the rule takes effect", why: "The window starts with the report." },
+        { t: "No; the chair may issue it", ok: true, why: "The committee may delegate the power.", at: [5] },
+        { t: "Yes, with a majority present", why: "Delegation removes that step.", at: [5] },
+        { t: "Only for executive agencies", why: "The rule draws no such line.", at: [8] },
+        { t: "Only during a recess", why: "No such rule." },
       ],
     },
     {
@@ -421,13 +425,13 @@ export const pe: Module = {
       ],
     },
     {
-      id: "pe.g10", tier: 5, concept: "submit", p: "cra-801", hl: [7, 8, 11],
-      ask: "Why does a major rule sometimes take effect later than 60 days after publication?",
+      id: "pe.g10", tier: 5, concept: "contempt", p: "contempt-usc", hl: [2],
+      ask: "A witness appears but refuses a question unrelated to the inquiry. Is that contempt under section 192?",
       opts: [
-        { t: "Its own date may be later", ok: true, why: "The latest of the dates controls.", at: [7, 11] },
-        { t: "GAO must approve it", why: "GAO reports; it does not approve." },
-        { t: "The Senate must vote", why: "No vote is required." },
-        { t: "OIRA delays it", why: "Not under section 801." },
+        { t: "Likely not; not pertinent", ok: true, why: "The question must be pertinent to the inquiry.", at: [2] },
+        { t: "Yes; any refusal counts", why: "Only pertinent questions count.", at: [2] },
+        { t: "Yes, if the chair says so", why: "The statute sets the test." },
+        { t: "Only if under oath", why: "The statute does not turn on the oath." },
       ],
     },
   ],

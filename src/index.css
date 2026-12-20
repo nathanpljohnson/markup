@@ -1208,9 +1208,10 @@ h2 {
   font-weight: 600;
 }
 .intro h1 {
-  font-size: clamp(42px, 6.8vw, 92px);
+  font-size: clamp(42px, min(6.8vw, 12.4vw - 80px), 92px);
   line-height: 0.93;
   letter-spacing: -0.05em;
+  hyphens: auto;
 }
 .intro .lede {
   max-width: 620px;
@@ -2201,6 +2202,9 @@ a.unit.is-next:hover {
   .intro-top,
   .drilled {
     gap: 32px;
+  }
+  .intro h1 {
+    font-size: clamp(42px, 6.8vw, 92px);
   }
   .act {
     margin: 24px var(--pad) 0;

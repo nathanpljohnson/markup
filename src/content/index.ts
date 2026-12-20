@@ -12,6 +12,7 @@ import { pb } from './pb'
 import { pc } from './pc'
 import { pd } from './pd'
 import { pe } from './pe'
+import { pj } from './pj'
 import { m4 } from './m4'
 import { m5 } from './m5'
 import { m6 } from './m6'
@@ -32,7 +33,7 @@ export { PASSAGES } from './passages'
 
 export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18]
 export const MODULES = BUILT
-export const TRACK2: Module[] = [pa, pf, pb, pg, pc, ph, pd, pi, pe]
+export const TRACK2: Module[] = [pa, pf, pb, pg, pc, ph, pd, pi, pe, pj]
 // Every section that can be opened, across both tracks.
 export const ALL: Module[] = [...BUILT, ...TRACK2]
 
@@ -111,7 +112,7 @@ export const OUTLINE: OutlineDivision[] = [
           { id: 'pd', label: 'Unit G', title: 'The budget process', built: true },
           { id: 'pi', label: 'Unit H', title: 'Appropriations and continuing resolutions', built: true },
           { id: 'pe', label: 'Unit I', title: 'Oversight and investigations', built: true },
-          { id: 'pj', label: 'Unit J', title: 'Rulemaking and the Congressional Review Act' },
+          { id: 'pj', label: 'Unit J', title: 'Rulemaking and the Congressional Review Act', built: true },
         ],
       },
     ],
