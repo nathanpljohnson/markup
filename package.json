@@ -4,11 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "npm run generate && vite",
+    "build": "npm run generate && tsc -b && vite build && node scripts/build-section-pages.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
-    "check": "rolldown scripts/check-content.ts --file node_modules/.cache/check-content.mjs --format esm --platform node --log-level silent && node node_modules/.cache/check-content.mjs"
+    "check:sources": "rolldown scripts/check-sources.ts --file node_modules/.cache/check-sources.mjs --format esm --platform node --log-level silent && node node_modules/.cache/check-sources.mjs",
+    "check": "rolldown scripts/check-content.ts --file node_modules/.cache/check-content.mjs --format esm --platform node --log-level silent && node node_modules/.cache/check-content.mjs",
+    "generate": "rolldown scripts/generate-content.ts --file node_modules/.cache/generate-content.mjs --format esm --platform node --log-level silent && node node_modules/.cache/generate-content.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

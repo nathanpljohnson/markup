@@ -1,136 +1,164 @@
 import { useState } from 'react'
 import { inline } from '../marks'
 import { ICONS, PASS, titleName } from '../progress'
-import { updateModule, useStore } from '../store'
-import type { Module } from '../types'
-import { BUILT, MODULE_OF, MODULES, OUTLINE, PASSAGES, QUESTIONS, TRACK2 } from '../content'
+import { getState, saveSession, updateModule, useStore } from '../store'
+import { blankScore, type Result, type Score, type Session, type Step } from '../session'
+import { loadUnit, sectionLink, shuffled, unitOf, type UnitContent } from '../content/load'
+import { OUTLINE } from '../content/outline'
+import contentIndex from '../../generated/index.json'
 import { BillPage } from './BillPage'
 import { Lesson } from './Lesson'
-import { QuestionCard, type Result } from './QuestionCard'
+import { SourceLink } from './SourceLink'
+import { QuestionCard } from './QuestionCard'
 import { Bar, Cells, Icon, Logo, Stat, ThemeToggle } from './ui'
-
-type Phase = 'intro' | 'lesson' | 'drill' | 'gauntlet' | 'done'
-type Item = { id: string; attempt: number }
-type Step = 'lesson' | 'drill' | 'gauntlet'
-type Score = { right: number; total: number; missed: string[]; log: { id: string; right: boolean }[] }
 
 const STEPS: { id: Step; label: string }[] = [
   { id: 'lesson', label: 'Lesson' },
   { id: 'drill', label: 'Drill' },
   { id: 'gauntlet', label: 'Gauntlet' },
 ]
-const blank = (): Score => ({ right: 0, total: 0, missed: [], log: [] })
 const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
 
-function cumulative(m: Module) {
-  const earlier = BUILT.filter((b) => b.num < m.num)
-  const pool = earlier.flatMap((b) => b.gauntlet)
-  return pool.sort(() => Math.random() - 0.5).slice(0, Math.min(2, pool.length))
-}
+const tracks = OUTLINE.map((division) => division.titles.flatMap((title) => title.items).filter((item) => item.built))
+const index: Record<string, (typeof contentIndex)[keyof typeof contentIndex]> = contentIndex
 
-const conceptOf = (id: string) => {
-  const m = MODULE_OF[id]
-  const i = m.concepts.findIndex((c) => c.id === QUESTIONS[id].concept)
-  return { m, i, title: m.concepts[i]?.title ?? m.title }
-}
-
-// Misses grouped by the idea they test, worst first.
-function byIdea(log: Score['log']) {
-  const rows = new Map<string, { title: string; m: Module; i: number; marks: boolean[]; missed: string[] }>()
-  for (const { id, right } of log) {
-    const { m, i, title } = conceptOf(id)
-    const key = `${m.id}/${i}`
-    const r = rows.get(key) ?? { title, m, i, marks: [], missed: [] }
-    r.marks.push(right)
-    if (!right) r.missed.push(id)
-    rows.set(key, r)
+export function Runner({ units, go, idea, resumeOnOpen }: { units: UnitContent[]; go: (hash: string) => void; idea?: number; resumeOnOpen?: boolean }) {
+  const m = units[0].module
+  const [content, setContent] = useState(units)
+  const QUESTIONS = Object.fromEntries(content.flatMap(({ module }) => module.questions.map((q) => [q.id, q])))
+  const PASSAGES = Object.assign({}, ...content.map((unit) => unit.passages)) as UnitContent['passages']
+  const conceptOf = (id: string) => {
+    const module = content.find((unit) => unit.module.id === unitOf(id))!.module
+    const i = module.concepts.findIndex((c) => c.id === QUESTIONS[id].concept)
+    return { m: module, i, title: module.concepts[i]?.title ?? module.title }
   }
-  return [...rows.values()]
-    .map((r) => ({ ...r, marks: r.marks.sort((a, b) => Number(b) - Number(a)) }))
-    .sort((a, b) => b.missed.length - a.missed.length)
-}
 
-export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
+  // Misses grouped by the idea they test, worst first.
+  function byIdea(log: Score['log']) {
+    const rows = new Map<string, { title: string; m: typeof m; i: number; marks: boolean[]; missed: string[] }>()
+    for (const { id, right } of log) {
+      const { m, i, title } = conceptOf(id)
+      const key = `${m.id}/${i}`
+      const r = rows.get(key) ?? { title, m, i, marks: [], missed: [] }
+      r.marks.push(right)
+      if (!right) r.missed.push(id)
+      rows.set(key, r)
+    }
+    return [...rows.values()]
+      .map((r) => ({ ...r, marks: r.marks.sort((a, b) => Number(b) - Number(a)) }))
+      .sort((a, b) => b.missed.length - a.missed.length)
+  }
   const store = useStore()
   const prog = store.modules[m.id] ?? {}
-  const [phase, setPhase] = useState<Phase>('intro')
-  const [queue, setQueue] = useState<Item[]>([])
-  const [idx, setIdx] = useState(0)
-  const [score, setScore] = useState<Score>(blank)
-  const [ci, setCi] = useState(0)
-  const [checking, setChecking] = useState(false)
-  const [last, setLast] = useState<Phase>('intro')
+  const [session, setSession] = useState<Session>(() => {
+    const saved = getState().sessions[m.id]
+    if (saved && saved.ci < m.concepts.length && saved.queue.every((item) => QUESTIONS[item.id]) &&
+        saved.score.log.every((item) => QUESTIONS[item.id])) return saved
+    return { run: '', phase: 'intro', queue: [], idx: 0, score: blankScore(), ci: 0, checking: false, last: 'intro' }
+  })
+  const { queue, idx, score, last, practice } = session
+  const [opened, setOpened] = useState(!!resumeOnOpen)
+  const [reading, setReading] = useState<number | undefined>(idea)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<Step>()
+  const phase = reading !== undefined ? 'lesson' : opened ? session.phase : 'intro'
+  const ci = reading ?? session.ci
+  const checking = reading === undefined && session.checking
 
-  const two = TRACK2.includes(m)
+  function save(patch: Partial<Session>) {
+    const next = { ...session, ...patch, updatedAt: Date.now() }
+    saveSession(m.id, next)
+    setSession(next)
+  }
+
+  const two = tracks[1].some((item) => item.id === m.id)
   const home = two ? '#congress' : '#course'
-  const items = OUTLINE[two ? 1 : 0].titles.flatMap((t) => t.items)
+  const items = tracks[two ? 1 : 0]
   const name = items.find((i) => i.id === m.id)?.label.replace('Sec.', 'Section') ?? `Section ${m.num}`
   const title = OUTLINE[0].titles.findIndex((t) => t.items.some((i) => i.id === m.id))
   const place = two ? 'Procedure' : titleName(OUTLINE[0].titles[title].title)
 
-  function start(p: Phase) {
-    setPhase(p)
-    setIdx(0)
-    setScore(blank())
-    setCi(0)
-    setChecking(false)
-    const ids =
-      p === 'drill'
-        ? m.drill
-        : p === 'gauntlet'
-          ? [...m.gauntlet, ...(two ? [] : cumulative(m))].sort(() => Math.random() - 0.5)
-          : []
-    setQueue(ids.map((id) => ({ id, attempt: 0 })))
+  const active = session.phase === 'lesson' || session.phase === 'drill' || session.phase === 'gauntlet'
+  const resume = () => {
+    setReading(undefined)
+    setOpened(true)
     window.scrollTo(0, 0)
   }
 
+  async function start(p: Step, restart = false, retry = false) {
+    if (loading) return
+    if (active && session.phase === p && !restart) {
+      resume()
+      return
+    }
+    if (active && !retry && !window.confirm(`Replace the unfinished ${session.phase}?`)) return
+    setError(undefined)
+    setLoading(true)
+    try {
+      const earlier = two ? [] : items.slice(0, items.findIndex((item) => item.id === m.id))
+      const seen = new Set(getState().seen)
+      const cumulative = p === 'gauntlet' ? shuffled(earlier.flatMap((item) => index[item.id].gauntlet.filter((id) => seen.has(id)))).slice(0, 2) : []
+      const holdout = (m.retest ?? []).filter((id) => !seen.has(id))
+      const initial = m.gauntlet.filter((id) => !seen.has(id))
+      const fresh = [...initial, ...holdout]
+      const isPractice = p === 'gauntlet' && fresh.length < m.gauntlet.length
+      const pool = isPractice ? [...fresh, ...shuffled([...m.gauntlet, ...(m.retest ?? [])].filter((id) => !fresh.includes(id)))] : fresh
+      const ids = p === 'drill' ? m.drill : p === 'gauntlet'
+        ? shuffled([...pool.slice(0, m.gauntlet.length), ...cumulative]) : []
+      const sources = [...new Set(ids.map(unitOf))].filter((id) => id !== m.id)
+      setContent([units[0], ...await Promise.all(sources.map(loadUnit))])
+      save({ run: crypto.randomUUID(), phase: p, queue: ids.map((id) => ({ id, attempt: 0 })),
+        idx: 0, score: blankScore(), ci: 0, checking: false, practice: isPractice })
+      resume()
+    } catch {
+      setError(p)
+    } finally {
+      setLoading(false)
+    }
+  }
+
   function advanceLesson() {
-    if (ci + 1 < m.concepts.length) {
-      setChecking(false)
-      setCi(ci + 1)
-      window.scrollTo(0, 0)
+    if (reading !== undefined) {
+      if (ci + 1 < m.concepts.length) setReading(ci + 1)
+      else setReading(undefined)
+    } else if (ci + 1 < m.concepts.length) {
+      save({ checking: false, ci: ci + 1 })
     } else {
       updateModule(m.id, { lessonDone: true })
-      start('drill')
+      save({ phase: 'done', last: 'lesson', checking: false })
     }
+    window.scrollTo(0, 0)
   }
 
   function answered(r: Result) {
     const it = queue[idx]
-    const first = it.attempt === 0
-    const s: Score = { ...score, missed: [...score.missed], log: [...score.log] }
-    if (first) {
-      s.total++
-      s.log.push({ id: it.id, right: r.right })
-      if (r.right) s.right++
-      else s.missed.push(it.id)
+    const updated: Score = { ...score, missed: [...score.missed], log: [...score.log] }
+    if (it.attempt === 0) {
+      updated.total++
+      updated.log.push({ id: it.id, right: r.right })
+      if (r.right) updated.right++
+      else updated.missed.push(it.id)
     }
-    setScore(s)
-    let q = queue
+    let nextQueue = queue
     if (!r.right && phase === 'drill' && it.attempt < 2) {
-      q = [...queue]
-      q.splice(Math.min(idx + 4, q.length), 0, { id: it.id, attempt: it.attempt + 1 })
-      setQueue(q)
+      nextQueue = [...queue]
+      nextQueue.splice(Math.min(idx + 4, nextQueue.length), 0, { id: it.id, attempt: it.attempt + 1 })
     }
-    if (idx + 1 < q.length) {
-      setIdx(idx + 1)
-      window.scrollTo(0, 0)
-      return
+    if (idx + 1 < nextQueue.length) save({ idx: idx + 1, queue: nextQueue, score: updated })
+    else {
+      const pct = updated.total ? updated.right / updated.total : 0
+      if (phase === 'drill') updateModule(m.id, { drillDone: true })
+      if (phase === 'gauntlet') {
+        updateModule(m.id, practice ? { practiceBest: pct } : { gauntletBest: pct, ...(pct >= PASS ? { passed: true } : {}) })
+      }
+      save({ last: phase, phase: 'done', queue: [], score: updated })
     }
-    finish(phase, s)
-  }
-
-  function finish(p: Phase, s: Score) {
-    const pct = s.total ? s.right / s.total : 0
-    if (p === 'drill') updateModule(m.id, { drillDone: true })
-    if (p === 'gauntlet') updateModule(m.id, { gauntletBest: pct, ...(pct >= PASS ? { passed: true } : {}) })
-    setLast(p)
-    setPhase('done')
-    setQueue([])
     window.scrollTo(0, 0)
   }
 
-  const next = two ? TRACK2[TRACK2.indexOf(m) + 1] : MODULES.find((x) => x.num === m.num + 1 && BUILT.includes(x))
+  const next = items[items.findIndex((item) => item.id === m.id) + 1]
+  const practicePassed = (prog.practiceBest ?? 0) >= PASS
+  const scorePassed = score.right / Math.max(score.total, 1) >= PASS
   const item = queue[idx]
   const q = item ? QUESTIONS[item.id] : undefined
   const frac = idx / Math.max(queue.length, 1)
@@ -139,14 +167,14 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
   const did: Record<Step, boolean> = {
     lesson: !!prog.lessonDone,
     drill: !!prog.drillDone,
-    gauntlet: !!prog.passed,
+    gauntlet: !!prog.passed || practicePassed,
   }
   // What to do next on the intro page: where you left off, or the lesson if you are new here.
   const upNext: Step = did.gauntlet || did.drill ? 'gauntlet' : did.lesson ? 'drill' : 'lesson'
   const detail: Record<Step, string> = {
     lesson: count(m.concepts.length, 'idea'),
     drill: count(m.drill.length, 'question'),
-    gauntlet: prog.gauntletBest !== undefined ? `Best ${Math.round(prog.gauntletBest * 100)}%, pass is 80%` : '80% to pass',
+    gauntlet: prog.gauntletBest !== undefined ? `Cold best ${Math.round(prog.gauntletBest * 100)}%, pass is 80%` : '80% to pass',
   }
   const ACTION: Record<Step, string> = {
     lesson: 'Start the lesson',
@@ -185,7 +213,8 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
               key={s.id}
               className={phase === s.id ? 'on' : ''}
               aria-current={phase === s.id ? 'step' : undefined}
-              onClick={() => start(s.id)}
+              disabled={loading}
+              onClick={() => void start(s.id)}
             >
               {did[s.id] && (
                 <svg width="13" height="13" viewBox="0 0 20 20" role="img" aria-label="Done:">
@@ -198,9 +227,10 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
         </nav>
         <ThemeToggle />
       </header>
-      {(phase === 'drill' || phase === 'gauntlet') && (
-        <Cells at={idx} total={queue.length} label={`${phase} progress`} />
-      )}
+      {loading && <p className="route-status" role="status">Loading questions…</p>}
+      {error && <p className="route-status" role="alert">
+        Questions couldn’t load. <button type="button" className="btn plain" onClick={() => void start(error, true, true)}>Retry</button>
+      </p>}
 
       {phase === 'intro' && (
         <>
@@ -213,6 +243,7 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
                 </p>
                 <h1>{m.title}</h1>
                 <p className="lede">{m.blurb}</p>
+                <a href={sectionLink(index[m.id].slug)}>Section permalink</a>
               </div>
               <section>
                 <h2>After this section you can</h2>
@@ -227,9 +258,7 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
                     <ul className="reads">
                       {m.reads.map((r) => (
                         <li key={r.url}>
-                          <a href={r.url} target="_blank" rel="noreferrer">
-                            {r.t}
-                          </a>
+                          <SourceLink url={r.url}>{r.t}</SourceLink>
                           <span>{r.by}</span>
                         </li>
                       ))}
@@ -245,46 +274,65 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
               <p className="bar-note">
                 {prog.passed
                     ? `Passed, best ${Math.round((prog.gauntletBest ?? 0) * 100)}%. Any step is open above.`
+                    : practicePassed
+                    ? `Passed in practice, best ${Math.round((prog.practiceBest ?? 0) * 100)}%. Any step is open above.`
                     : 'Any step is open above.'}
               </p>
             }
           >
-            {upNext !== 'lesson' && (
-              <button type="button" className="btn dark big" onClick={() => start('lesson')}>
+            {!active && upNext !== 'lesson' && (
+              <button type="button" className="btn dark big" onClick={() => void start('lesson')}>
                 {did.lesson ? 'Reread the lesson' : 'Go straight to the lesson'}
               </button>
             )}
-            <button type="button" className="btn hot big" onClick={() => start(upNext)}>
-              {ACTION[upNext]}
+            {session.phase === 'done' && <button type="button" className="btn dark big" onClick={resume}>View last result</button>}
+            {active && (
+              <button type="button" className="btn dark big" disabled={loading} onClick={() => void start(session.phase as Step, true)}>
+                Restart {session.phase}
+              </button>
+            )}
+            <button type="button" className="btn hot big" disabled={loading} onClick={() => active ? resume() : void start(upNext)}>
+              {active ? resumeLabel(session, m.concepts.length) : ACTION[upNext]}
             </button>
           </Bar>
         </>
       )}
 
       {(phase === 'drill' || phase === 'gauntlet') && q && (
-        <QuestionCard
-          key={`${item.id}-${item.attempt}-${idx}`}
-          q={q}
-          annot={phase === 'drill' ? drillAnnot : 'none'}
-          label={`${phase === 'drill' ? 'Drill' : 'Gauntlet'} · ${idx + 1} of ${queue.length}${item.attempt ? ' · second look' : ''}`}
-          onDone={answered}
-        />
+        <main className="assessment">
+          <Cells at={idx} total={queue.length} label={`${phase} progress`} />
+          <QuestionCard
+            key={`${session.run}-${idx}`}
+            q={q}
+            passage={q.p ? PASSAGES[q.p] : undefined}
+            annot={phase === 'drill' ? drillAnnot : 'none'}
+            hideHints={phase === 'gauntlet'}
+            repeatMiss={phase === 'drill' && item.attempt < 2}
+            persist={{ owner: m.id, key: `${session.run}-${idx}-${q.id}` }}
+            label={`${phase === 'drill' ? 'Drill' : practice ? 'Practice gauntlet' : 'Gauntlet'} · ${idx + 1} of ${queue.length}${item.attempt ? ' · second look' : ''}`}
+            onDone={answered}
+          />
+        </main>
       )}
 
       {phase === 'lesson' &&
         (checking ? (
-          <QuestionCard
-            key={m.concepts[ci].check}
-            q={QUESTIONS[m.concepts[ci].check]}
-            annot="full"
-            label={`Check · idea ${ci + 1} of ${m.concepts.length}`}
-            onDone={advanceLesson}
-            onSkip={advanceLesson}
-          />
+          <main className="assessment">
+            <QuestionCard
+              key={m.concepts[ci].check}
+              q={QUESTIONS[m.concepts[ci].check]}
+              passage={PASSAGES[QUESTIONS[m.concepts[ci].check].p ?? '']}
+              persist={{ owner: m.id, key: `${session.run}-${m.concepts[ci].check}` }}
+              annot="full"
+              label={`Check · idea ${ci + 1} of ${m.concepts.length}`}
+              onDone={advanceLesson}
+              onSkip={advanceLesson}
+            />
+          </main>
         ) : (
           <>
             <main className="fill lesson-wrap">
-              <Lesson key={m.concepts[ci].id} c={m.concepts[ci]} />
+              <Lesson key={m.concepts[ci].id} c={m.concepts[ci]} passage={PASSAGES[m.concepts[ci].p ?? '']} />
             </main>
             <Bar
               left={
@@ -301,30 +349,39 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
                   type="button"
                   className="btn dark big"
                   onClick={() => {
-                    setCi(ci - 1)
+                    if (reading !== undefined) setReading(ci - 1)
+                    else save({ ci: ci - 1 })
                     window.scrollTo(0, 0)
                   }}
                 >
                   Back
                 </button>
               )}
+              {reading !== undefined && <button type="button" className="btn dark big" onClick={() => { setReading(undefined); setOpened(session.phase === 'done') }}>{session.phase === 'done' ? 'Back to results' : 'Back to section'}</button>}
               <button type="button" className="btn dark big" onClick={advanceLesson}>
-                Skip check
+                {reading !== undefined ? 'Next idea' : 'Skip check'}
               </button>
-              <button
+              {reading === undefined && <button
                 type="button"
                 className="btn hot big"
                 onClick={() => {
-                  setChecking(true)
+                  save({ checking: true })
                   window.scrollTo(0, 0)
                 }}
               >
                 Check yourself
-              </button>
+              </button>}
             </Bar>
           </>
         ))}
 
+      {phase === 'done' && last === 'lesson' && (
+        <main className="fill drilled">
+          <h1>Lesson complete</h1>
+          <p>Apply the ideas you just covered. The annotations gradually fade in the drill.</p>
+          <button type="button" className="btn hot big" disabled={loading} onClick={() => void start('drill')}>Start the drill</button>
+        </main>
+      )}
       {phase === 'done' && last === 'drill' && (
         <>
           <main className="fill drilled">
@@ -343,7 +400,7 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
                   </li>
                 ))}
               </ol>
-              <Missed ids={score.missed} />
+              <Missed questions={score.missed.map((id) => QUESTIONS[id])} />
             </div>
             <section>
               <h2>You finished without the marks</h2>
@@ -366,14 +423,14 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
             <button type="button" className="btn dark big" onClick={() => go(home)}>
               {two ? 'Back to Congress' : 'Back to course'}
             </button>
-            <button type="button" className="btn hot big" onClick={() => start('gauntlet')}>
+            <button type="button" className="btn hot big" disabled={loading} onClick={() => void start('gauntlet')}>
               Take the gauntlet
             </button>
           </Bar>
         </>
       )}
 
-      {phase === 'done' && last === 'gauntlet' && score.right / Math.max(score.total, 1) >= PASS && (
+      {phase === 'done' && last === 'gauntlet' && !practice && scorePassed && (
         <main className="fill passed">
           <div className="act">
             <p>
@@ -397,7 +454,7 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
           </div>
           <aside>
             {score.missed.length > 0 ? (
-              <Missed ids={score.missed} />
+              <Missed questions={score.missed.map((id) => QUESTIONS[id])} />
             ) : (
               <>
                 <h2>Nothing to fix</h2>
@@ -424,21 +481,21 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
         </main>
       )}
 
-      {phase === 'done' && last === 'gauntlet' && score.right / Math.max(score.total, 1) < PASS && (
+      {phase === 'done' && last === 'gauntlet' && (practice || !scorePassed) && (
         <main className="fill slipped">
           <div className="slip-top">
             <div>
               <p className="giant">{Math.round((score.right / Math.max(score.total, 1)) * 100)}%</p>
-              <h1>Not passed yet. Here is where it slipped.</h1>
+              <h1>{practice ? 'Practice complete' : 'Not passed yet. Here is where it slipped.'}</h1>
               <p className="lede">
-                You got {score.right} of {score.total}. Passing takes {Math.ceil(PASS * score.total - 1e-9)}.
+                You got {score.right} of {score.total}. {practice ? `${scorePassed ? 'Practice pass. ' : ''}Your cold assessment score is unchanged.` : `Passing takes ${Math.ceil(PASS * score.total - 1e-9)}.`}
               </p>
             </div>
             <div className="stack row">
-              <button type="button" className="btn plain big" onClick={() => start('lesson')}>
+              <button type="button" className="btn plain big" onClick={() => void start('lesson')}>
                 Reread the lesson
               </button>
-              <button type="button" className="btn hot big" onClick={() => start('gauntlet')}>
+              <button type="button" className="btn hot big" disabled={loading} onClick={() => void start('gauntlet')}>
                 Retry the gauntlet
               </button>
             </div>
@@ -450,12 +507,19 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
                   <b>{r.title}</b>
                   <span>
                     {r.marks.filter(Boolean).length} of {r.marks.length} right.
-                    {r.missed.length > 0 && (r.m.id === m.id ? ` Reread idea ${r.i + 1}.` : ` From Section ${r.m.num}.`)}
+                    {r.missed.length > 0 && r.i >= 0 && (
+                      <a href={`#${r.m.id}/idea-${r.i + 1}`}> Reread idea {r.i + 1}{r.m.id !== m.id ? ` in ${r.m.title}` : ''}.</a>
+                    )}
                   </span>
                   {r.missed.length > 0 && (
                     <ul>
                       {r.missed.map((id) => (
-                        <li key={id}>{inline(QUESTIONS[id].ask)}</li>
+                        <li key={id}>
+                          {inline(QUESTIONS[id].ask)}
+                          {QUESTIONS[id].opts.find((option) => option.ok) && (
+                            <p>{inline(QUESTIONS[id].opts.find((option) => option.ok)!.why)}</p>
+                          )}
+                        </li>
                       ))}
                     </ul>
                   )}
@@ -476,16 +540,17 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
   )
 }
 
-function Missed({ ids }: { ids: string[] }) {
-  if (!ids.length) return null
+function Missed({ questions }: { questions: import('../types').Question[] }) {
+  if (!questions.length) return null
   return (
     <section className="missed">
-      <h2>Wrong on the first try, now in your review queue</h2>
-      <ul>
-        {ids.map((id) => (
-          <li key={id}>{inline(QUESTIONS[id].ask)}</li>
-        ))}
-      </ul>
+      <h2>Questions missed on the first try</h2>
+      <ul>{questions.map((q) => <li key={q.id}>{inline(q.ask)}</li>)}</ul>
     </section>
   )
+}
+
+function resumeLabel(session: Session, lessonSize: number) {
+  if (session.phase === 'lesson') return `Resume lesson · ${session.ci + 1} of ${lessonSize}`
+  return `Resume ${session.phase} · ${session.idx + 1} of ${session.queue.length}`
 }

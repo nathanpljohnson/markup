@@ -1,0 +1,285 @@
+137 STAT. 856 PUBLIC LAW 118–31—DEC. 22, 2023
+SEC. 4201. RESEARCH, DEVELOPMENT, TEST, AND EVALUATION
+(In Thousands of Dollars)
+Line
+Program
+Element
+Item
+FY 2024
+Request
+Conference
+Authorized
+AI-Enhanced Quantum Computing ............................. [5,000]
+002 0601103A UNIVERSITY RESEARCH INITIATIVES ................. 75,672 75,672
+003 0601104A UNIVERSITY AND INDUSTRY RESEARCH CEN-
+TERS.
+108,946 110,946
+Hypervelocity research and testing ............................. [2,000]
+004 0601121A CYBER COLLABORATIVE RESEARCH ALLIANCE 5,459 5,459
+005 0601601A ARTIFICIAL INTELLIGENCE AND MACHINE
+LEARNING BASIC RESEARCH.
+10,708 10,708
+SUBTOTAL BASIC RESEARCH ............................. 497,455 504,455
+APPLIED RESEARCH
+006 0602002A ARMY AGILE INNOVATION AND DEVELOP-
+MENT-APPLIED RESEARCH.
+5,613 5,613
+008 0602134A COUNTER IMPROVISED-THREAT ADVANCED
+STUDIES.
+6,242 6,242
+009 0602141A LETHALITY TECHNOLOGY ...................................... 85,578 95,578
+Armaments technology for unmanned systems .......... [2,500]
+Convergent Advanced Manufacturing for Extreme
+Environments.
+[2,500]
+Crtitical energetic materials chemistries .................... [2,500]
+Universal Nanocrystalline Alloys Lethality ................ [2,500]
+010 0602142A ARMY APPLIED RESEARCH ..................................... 34,572 34,572
+011 0602143A SOLDIER LETHALITY TECHNOLOGY .................... 104,470 124,970
+Airborne Pathfinder ...................................................... [8,000]
+Body armor research ..................................................... [2,500]
+Digital night vision technology .................................... [5,000]
+Pathfinder program ....................................................... [2,500]
+Wafer-Level Vacuum Packaging (WLVP) of
+Microbolometers.
+[2,500]
+012 0602144A GROUND TECHNOLOGY ........................................... 60,005 85,505
+Cold weather research .................................................. [2,500]
+Critical hybrid advanced materials processing ........... [5,000]
+Engineered repair materials for roadways ................. [3,000]
+Polar proving ground and training program .............. [5,000]
+Titanium metal powder production technology .......... [10,000]
+013 0602145A NEXT GENERATION COMBAT VEHICLE TECH-
+NOLOGY.
+166,500 180,500
+Fuel cells for next generation combat vehicles ........... [3,500]
+High Mobility Multipurpose Wheeled Vehicle
+(HMMWD – Humvee) Gunner Restraint System
+(GRS).
+[500]
+Hydrogen fuel source research and development ....... [10,000]
+014 0602146A NETWORK C3I TECHNOLOGY ................................. 81,618 86,618
+Intelligent Resilience of Communications Signals ..... [2,500]
+Secure Microelectronic Interposer Technology ........... [2,500]
+015 0602147A LONG RANGE PRECISION FIRES TECHNOLOGY 34,683 37,183
+Additive manufacturing for low-cost missile applica-
+tions.
+[2,500]
+016 0602148A FUTURE VERTICLE LIFT TECHNOLOGY .............. 73,844 76,344
+eVTOL power source development .............................. [2,500]
+017 0602150A AIR AND MISSILE DEFENSE TECHNOLOGY ....... 33,301 60,801
+Counter-Unmanned Aircraft Systems technology ...... [5,000]
+High energy laser enabling and support technology .. [2,500]
+High energy Laser in a Box ......................................... [20,000]
+018 0602180A ARTIFICIAL INTELLIGENCE AND MACHINE
+LEARNING TECHNOLOGIES.
+24,142 24,142
+019 0602181A ALL DOMAIN CONVERGENCE APPLIED RE-
+SEARCH.
+14,297 14,297
+020 0602182A C3I APPLIED RESEARCH .......................................... 30,659 30,659
+021 0602183A AIR PLATFORM APPLIED RESEARCH ................... 48,163 49,663
+Unmanned aerial and ground sensor network ........... [1,500]
+022 0602184A SOLDIER APPLIED RESEARCH ............................... 18,986 18,986
+023 0602213A C3I APPLIED CYBER .................................................. 22,714 22,714
+024 0602386A BIOTECHNOLOGY FOR MATERIALS—APPLIED
+RESEARCH.
+16,736 16,736
+025 0602785A MANPOWER/PERSONNEL/TRAINING TECH-
+NOLOGY.
+19,969 19,969
+VerDate Sep 11 2014 03:02 Feb 07, 2024 Jkt 049139 PO 00031 Frm 00722 Fmt 6580 Sfmt 6581 E:\PUBLAW\PUBL031.118 PUBL031
+jmbennett on LAPBW6H6L3PROD with MULTI-PART PUBLAW
+137 STAT. 857 PUBLIC LAW 118–31—DEC. 22, 2023
+SEC. 4201. RESEARCH, DEVELOPMENT, TEST, AND EVALUATION
+(In Thousands of Dollars)
+Line
+Program
+Element
+Item
+FY 2024
+Request
+Conference
+Authorized
+026 0602787A MEDICAL TECHNOLOGY .......................................... 66,266 76,166
+Precision Medicine for Bone Injuries ........................... [4,900]
+Preventing trauma-related stress disorder ................. [5,000]
+SUBTOTAL APPLIED RESEARCH ....................... 948,358 1,067,258
+ADVANCED TECHNOLOGY DEVELOPMENT
+027 0603002A MEDICAL ADVANCED TECHNOLOGY ................... 4,147 12,147
+Hearing Protections Communications ......................... [8,000]
+028 0603007A MANPOWER, PERSONNEL AND TRAINING AD-
+VANCED TECHNOLOGY.
+16,316 16,316
+029 0603025A ARMY AGILE INNOVATION AND DEMONSTRA-
+TION.
+23,156 23,156
+030 0603040A ARTIFICIAL INTELLIGENCE AND MACHINE
+LEARNING ADVANCED TECHNOLOGIES.
+13,187 18,187
+Tactical artificial intelligence and machine learning [5,000]
+031 0603041A ALL DOMAIN CONVERGENCE ADVANCED
+TECHNOLOGY.
+33,332 33,332
+032 0603042A C3I ADVANCED TECHNOLOGY ............................... 19,225 19,225
+033 0603043A AIR PLATFORM ADVANCED TECHNOLOGY ........ 14,165 14,165
+034 0603044A SOLDIER ADVANCED TECHNOLOGY .................... 1,214 1,214
+036 0603116A LETHALITY ADVANCED TECHNOLOGY ............... 20,582 17,755
+Program decrease .......................................................... [–2,827]
+037 0603117A ARMY ADVANCED TECHNOLOGY DEVELOP-
+MENT.
+136,280 136,280
+038 0603118A SOLDIER LETHALITY ADVANCED TECH-
+NOLOGY.
+102,778 105,278
+Autonomous Long Range Resupply ............................. [2,500]
+039 0603119A GROUND ADVANCED TECHNOLOGY .................... 40,597 48,097
+Advanced composites and multi-material protective
+systems.
+[5,000]
+Research supporting rapid entry in Arctic conditions [2,500]
+040 0603134A COUNTER IMPROVISED-THREAT SIMULATION 21,672 21,672
+041 0603386A BIOTECHNOLOGY FOR MATERIALS—AD-
+VANCED RESEARCH.
+59,871 59,871
+042 0603457A C3I CYBER ADVANCED DEVELOPMENT .............. 28,847 28,847
+043 0603461A HIGH PERFORMANCE COMPUTING MOD-
+ERNIZATION PROGRAM.
+255,772 255,772
+044 0603462A NEXT GENERATION COMBAT VEHICLE AD-
+VANCED TECHNOLOGY.
+217,394 234,894
+Advanced Manufacturing Center of Excellence .......... [12,500]
+Next Generation Combat Vehicle Advanced Tech-
+nology (Silent Watch Hydrogen Fuel Cell).
+[5,000]
+045 0603463A NETWORK C3I ADVANCED TECHNOLOGY .......... 105,549 105,549
+046 0603464A LONG RANGE PRECISION FIRES ADVANCED
+TECHNOLOGY.
+153,024 188,024
+Aluminum-Lithium Alloy Solid Rocket Motor ............ [5,000]
+Maneuvering Submunitions for Precision Strike Mis-
+sile.
+[5,000]
+Missile Virtual Interactive Testbeds And Labs .......... [5,000]
+XM1155 Glide Flight Projectile .................................... [20,000]
+047 0603465A FUTURE VERTICAL LIFT ADVANCED TECH-
+NOLOGY.
+158,795 173,795
+Additive manufacturing ................................................ [10,000]
+Next Generation Vertical Takeoff and Landing Con-
+cepts for Unmanned Aircraft.
+[5,000]
+048 0603466A AIR AND MISSILE DEFENSE ADVANCED TECH-
+NOLOGY.
+21,015 23,515
+SHORAD S&T Engineering and Integration (SSEI)
+Lab.
+[2,500]
+049 0603920A HUMANITARIAN DEMINING ................................... 9,068 23,000
+Program increase .......................................................... [13,932]
+SUBTOTAL ADVANCED TECHNOLOGY DE-
+VELOPMENT.
+1,455,986 1,560,091
+ADVANCED COMPONENT DEVELOPMENT &
+PROTOTYPES
+VerDate Sep 11 2014 03:02 Feb 07, 2024 Jkt 049139 PO 00031 Frm 00723 Fmt 6580 Sfmt 6581 E:\PUBLAW\PUBL031.118 PUBL031
+jmbennett on LAPBW6H6L3PROD with MULTI-PART PUBLAW
+137 STAT. 881 PUBLIC LAW 118–31—DEC. 22, 2023
+SEC. 4201. RESEARCH, DEVELOPMENT, TEST, AND EVALUATION
+(In Thousands of Dollars)
+Line
+Program
+Element
+Item
+FY 2024
+Request
+Conference
+Authorized
+105 0604551BR CATAPULT INFORMATION SYSTEM ...................... 8,328 8,328
+106 0604555D8Z OPERATIONAL ENERGY CAPABILITY IMPROVE-
+MENT—NON S&T.
+53,726 60,726
+High Energy Laser Power Beaming ............................ [7,000]
+108 0604682D8Z WARGAMING AND SUPPORT FOR STRATEGIC
+ANALYSIS (SSA).
+3,206 3,206
+109 0604790D8Z RAPID DEFENSE EXPERIMENTATION RESERVE
+(RDER).
+79,773 79,773
+110 0604826J JOINT C5 CAPABILITY DEVELOPMENT, INTE-
+GRATION AND INTEROPERABILITY ASSESS-
+MENTS.
+28,517 28,517
+111 0604873C LONG RANGE DISCRIMINATION RADAR (LRDR) 103,517 103,517
+112 0604874C IMPROVED HOMELAND DEFENSE INTERCEP-
+TORS.
+2,130,838 2,130,838
+113 0604876C BALLISTIC MISSILE DEFENSE TERMINAL DE-
+FENSE SEGMENT TEST.
+47,577 47,577
+114 0604878C AEGIS BMD TEST ....................................................... 193,484 188,435
+Excess growth ................................................................ [–5,049]
+115 0604879C BALLISTIC MISSILE DEFENSE SENSOR TEST .... 111,049 111,049
+116 0604880C LAND-BASED SM–3 (LBSM3) .................................... 22,163 22,163
+117 0604887C BALLISTIC MISSILE DEFENSE MIDCOURSE
+SEGMENT TEST.
+41,824 41,824
+118 0202057C SAFETY PROGRAM MANAGEMENT ....................... 2,484 2,484
+119 0208059JCY CYBERCOM ACTIVITIES ........................................... 65,484 65,484
+120 0208085JCY ROBUST INFRASTRUCTURE AND ACCESS .......... 170,182 135,535
+Unjustified growth ........................................................ [–34,647]
+121 0208086JCY CYBER TRAINING ENVIRONMENT (CTE) ............. 114,980 114,980
+122 0300206R ENTERPRISE INFORMATION TECHNOLOGY
+SYSTEMS.
+2,156 2,156
+123 0305103C CYBER SECURITY INITIATIVE ................................ 2,760 2,760
+124 0305245D8Z INTELLIGENCE CAPABILITIES AND INNOVA-
+TION INVESTMENTS.
+3,000 3,000
+125 0305251JCY CYBERSPACE OPERATIONS FORCES AND
+FORCE SUPPORT.
+2,669 2,669
+126 0901579D8Z OFFICE OF STRATEGIC CAPITAL (OSC) ............... 99,000 99,000
+129 1206895C BALLISTIC MISSILE DEFENSE SYSTEM SPACE
+PROGRAMS.
+109,483 109,483
+SUBTOTAL ADVANCED COMPONENT DEVEL-
+OPMENT & PROTOTYPES.
+12,187,050 12,607,593
+SYSTEM DEVELOPMENT & DEMONSTRA-
+TION
+130 0604123D8Z CHIEF DIGITAL AND ARTIFICIAL INTEL-
+LIGENCE OFFICER (CDAO)—DEM/VAL AC-
+TIVITIES.
+615,246 582,346
+Insufficient justification ................................................ [–32,900]
+130A 999999 JADC2 ............................................................................ 174,000
+Program increase—Joint Fires Network (JFN) .......... [174,000]
+131 0604161D8Z NUCLEAR AND CONVENTIONAL PHYSICAL SE-
+CURITY EQUIPMENT RDT&E SDD.
+6,229 6,229
+132 0604384BP CHEMICAL AND BIOLOGICAL DEFENSE PRO-
+GRAM—EMD.
+382,977 362,380
+Execution risk ................................................................ [–20,597]
+133 0604771D8Z JOINT TACTICAL INFORMATION DISTRIBU-
+TION SYSTEM (JTIDS).
+9,775 9,775
+134 0605000BR COUNTER WEAPONS OF MASS DESTRUCTION
+SYSTEMS DEVELOPMENT.
+14,414 14,414
+135 0605013BL INFORMATION TECHNOLOGY DEVELOPMENT 6,953 6,953
+136 0605021SE HOMELAND PERSONNEL SECURITY INITIA-
+TIVE.
+9,292 9,292
+137 0605022D8Z DEFENSE EXPORTABILITY PROGRAM ................. 18,981 18,981
+138 0605027D8Z OUSD(C) IT DEVELOPMENT INITIATIVES ........... 5,456 5,456
+140 0605080S DEFENSE AGENCY INITIATIVES (DAI)—FINAN-
+CIAL SYSTEM.
+32,629 32,629
+141 0605141BR MISSION ASSURANCE RISK MANAGEMENT
+SYSTEM (MARMS).
+9,316 9,316
+VerDate Sep 11 2014 03:02 Feb 07, 2024 Jkt 049139 PO 00031 Frm 00747 Fmt 6580 Sfmt 6581 E:\PUBLAW\PUBL031.118 PUBL031
+jmbennett on LAPBW6H6L3PROD with MULTI-PART PUBLAW

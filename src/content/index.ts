@@ -1,4 +1,4 @@
-import type { Module, Question } from '../types'
+import type { Module } from '../types'
 import { m0 } from './m0'
 import { m1 } from './m1'
 import { m2 } from './m2'
@@ -32,17 +32,8 @@ import { m18 } from './m18'
 export { PASSAGES } from './passages'
 
 export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18]
-export const MODULES = BUILT
 export const TRACK2: Module[] = [pa, pf, pb, pg, pc, ph, pd, pi, pe, pj]
-// Every section that can be opened, across both tracks.
+// Every section across both tracks. Browser routes fetch generated section payloads.
 export const ALL: Module[] = [...BUILT, ...TRACK2]
-
-export const QUESTIONS: Record<string, Question> = Object.fromEntries(
-  ALL.flatMap((m) => m.questions.map((q) => [q.id, q])),
-)
-
-export const MODULE_OF: Record<string, Module> = Object.fromEntries(
-  ALL.flatMap((m) => m.questions.map((q) => [q.id, m])),
-)
 
 export { OUTLINE } from './outline'

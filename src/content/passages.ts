@@ -1099,7 +1099,8 @@ const list: Passage[] = [
     id: 'ndaa-table',
     source: 'enacted',
     label: 'Pub. L. 118–31, div. D, § 4201 (rows excerpted and reflowed)',
-    url: 'https://www.govinfo.gov/content/pkg/PLAW-118publ31/html/PLAW-118publ31.htm',
+    url: 'https://www.govinfo.gov/content/pkg/PLAW-118publ31/pdf/PLAW-118publ31.pdf#page=722',
+    extraSources: [{ label: 'Defense-wide rows', url: 'https://www.govinfo.gov/content/pkg/PLAW-118publ31/pdf/PLAW-118publ31.pdf#page=747' }],
     head: ['SEC. 4201. RESEARCH, DEVELOPMENT, TEST, AND EVALUATION (In Thousands of Dollars)'],
     blocks: [
       'Line · Program Element · Item · FY 2024 Request · Conference Authorized',
@@ -1134,6 +1135,7 @@ const list: Passage[] = [
     source: 'enacted',
     label: 'Pub. L. 118–31, § 1541; 10 U.S.C. 101(a)(16)',
     url: 'https://www.govinfo.gov/content/pkg/PLAW-118publ31/html/PLAW-118publ31.htm',
+    extraSources: [{ label: '10 U.S.C. § 101(a)(16)', url: 'https://www.govinfo.gov/link/uscode/10/101?link-type=html' }],
     blocks: [
       'SEC. 1541. MODIFICATION TO ACQUISITION AUTHORITY OF SENIOR OFFICIAL WITH PRINCIPAL RESPONSIBILITY FOR ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING.',
       '[n:Section 808 of the William M. (Mac) Thornberry National Defense Authorization Act for Fiscal Year 2021] ([r:Public Law 116–283; 10 U.S.C. 4001 note]) [n:is amended]—',
@@ -1446,6 +1448,7 @@ const list: Passage[] = [
   {
     id: 'ada', source: 'code', label: '31 U.S.C. 1341(a)(1), 1342 (Antideficiency Act)',
     url: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title31/html/USCODE-2023-title31-subtitleII-chap13-subchapIII-sec1341.htm',
+    extraSources: [{ label: '31 U.S.C. § 1342', url: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title31/html/USCODE-2023-title31-subtitleII-chap13-subchapIII-sec1342.htm' }],
     blocks: [
       '§1341. Limitations on expending and obligating amounts',
       '[e:(a)(1)] [c:Except as specified in this subchapter or any other provision of law], an [a:officer or employee of the United States Government or of the District of Columbia government] [v:may not]—',
@@ -1532,7 +1535,7 @@ const list: Passage[] = [
     foot: 'Lines 6 and 7 are the report’s footnote 2. CRS reports are works of the U.S. government.',
   },
   {
-    id: 'crs-staff', source: 'document', label: 'CRS Report R46262, Congressional Staff: Duties and Qualifications (2025), excerpts',
+    id: 'crs-staff', source: 'document', adapted: true, label: 'CRS Report R46262, Congressional Staff: Duties and Qualifications (2025), summarized',
     url: 'https://www.congress.gov/crs-product/R46262',
     head: ['Sample position expectations: widely expected duties'],
     blocks: [
@@ -1863,6 +1866,7 @@ const list: Passage[] = [
   {
     id: 'contempt-usc', source: 'code', label: '2 U.S.C. 192 and 194 (contempt of Congress)',
     url: 'https://www.govinfo.gov/link/uscode/2/192?link-type=html',
+    extraSources: [{ label: '2 U.S.C. § 194', url: 'https://www.govinfo.gov/link/uscode/2/194?link-type=html' }],
     blocks: [
       '§192. Refusal of witness to testify or produce papers',
       'Every person who having been summoned as a witness by the authority of either House of Congress to give testimony or to produce papers upon any matter under inquiry before either House, … or any committee of either House of Congress, [c:willfully makes default], or who, having appeared, [c:refuses to answer any question pertinent to the question under inquiry], [v:shall be deemed guilty of a misdemeanor], punishable by a fine of [m:not more than $1,000 nor less than $100] and imprisonment in a common jail for [t:not less than one month nor more than twelve months].',

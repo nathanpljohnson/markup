@@ -1,24 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { inline } from '../marks'
-import { recordAnswer } from '../store'
-import type { Annot, Option, Question } from '../types'
-import { PASSAGES } from '../content'
+import { getState, recordAnswer, savePrompt } from '../store'
+import { shuffled } from '../content/load'
+import type { PromptState, Result } from '../session'
+import type { Annot, Option, Passage, Question } from '../types'
 import { BillPage, type Draw } from './BillPage'
 import { Bar } from './ui'
 import { lineY, useMeasure } from './useLines'
 
 const TIER = ['', 'Recognize', 'Near miss', 'Trace', 'Execute', 'Trap']
-
-function shuffle<T>(xs: T[]) {
-  const a = [...xs]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
-export type Result = { right: boolean; sure: boolean }
 
 function lineList(ls: number[]) {
   const s = [...ls].sort((a, b) => a - b)
@@ -49,7 +39,8 @@ function Tier({ n }: { n: number }) {
 
 // Only for confident misses. It covers the screen once, then gets out of the way.
 function Takeover({
-  q,
+  passage,
+  optionCount,
   right,
   picked,
   draw,
@@ -57,7 +48,8 @@ function Takeover({
   onContinue,
   onClose,
 }: {
-  q: Question
+  passage?: Passage
+  optionCount: number
   right: Option
   picked: Option
   draw?: Draw
@@ -65,51 +57,38 @@ function Takeover({
   onContinue: () => void
   onClose: () => void
 }) {
-  const box = useRef<HTMLDivElement>(null)
-  const p = q.p ? PASSAGES[q.p] : undefined
+  const box = useRef<HTMLDialogElement>(null)
+  const p = passage
   const members = draw ? [...new Set([...draw.right, ...(draw.wrong ?? [])])].sort((a, b) => a - b) : []
   const span = members.length ? members[members.length - 1] - members[0] + 1 : 0
   const only = span > 7 ? members : Array.from({ length: span }, (_, i) => members[0] + i)
 
   useEffect(() => {
-    // Focus without scrolling, so a phone opens on the headline and not on the button.
-    box.current?.querySelector<HTMLElement>('.take-actions button')?.focus({ preventScroll: true })
+    const dialog = box.current
+    dialog?.showModal()
+    dialog?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
+      dialog?.close()
       document.body.style.overflow = prev
     }
   }, [])
 
-  function trap(e: React.KeyboardEvent) {
-    if (e.key === 'Escape') onClose()
-    if (e.key !== 'Tab') return
-    const f = box.current?.querySelectorAll<HTMLElement>('button, a[href]')
-    if (!f?.length) return
-    const [first, final] = [f[0], f[f.length - 1]]
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault()
-      final.focus()
-    } else if (!e.shiftKey && document.activeElement === final) {
-      e.preventDefault()
-      first.focus()
-    }
-  }
-
   return (
-    <div className="takeover" role="dialog" aria-modal="true" aria-labelledby="take-h" ref={box} onKeyDown={trap}>
+    <dialog className="takeover" aria-labelledby="take-h" ref={box} onCancel={(event) => { event.preventDefault(); onClose() }}>
       <p className="take-top">
         <span>{label}</span>
         <span>A confident miss</span>
       </p>
       <div className="take-main">
         <div>
-          <h2 id="take-h">
+          <h2 id="take-h" tabIndex={-1}>
             You were{' '}
             <br />
             sure.
           </h2>
-          <p>That makes this the one most worth fixing. It is first in your review queue.</p>
+          <p>This question is due now in Review.</p>
         </div>
         <div className="take-paper">
           {p && only.length > 0 && <BillPage p={p} annot="none" only={only} draw={draw} legend={false} source={false} />}
@@ -131,39 +110,72 @@ function Takeover({
           Continue
         </button>
         <button type="button" className="btn dark big" onClick={onClose}>
-          See all {q.opts.length} explanations
+          See all {optionCount} explanations
         </button>
       </div>
-    </div>
+    </dialog>
   )
 }
 
 export function QuestionCard({
   q,
+  passage: p,
   annot = 'none',
+  hideHints = false,
+  repeatMiss = false,
+  persist,
   onDone,
   onSkip,
   label,
   from,
 }: {
   q: Question
+  passage?: Passage
   annot?: Annot
+  hideHints?: boolean
+  repeatMiss?: boolean
+  persist?: { owner: string; key: string }
   onDone: (r: Result) => void
   onSkip?: () => void
   label?: string
   from?: string
 }) {
-  const [opts] = useState(() => shuffle(q.opts))
-  const [pick, setPick] = useState<number | null>(null)
-  const [res, setRes] = useState<Result | null>(null)
-  const [take, setTake] = useState(false)
+  const [prompt, setPrompt] = useState<PromptState>(() => {
+    const saved = persist && getState().prompts[persist.owner]
+    if (saved && saved.key === persist?.key && saved.value.order.length === q.opts.length &&
+        saved.value.order.every((i) => q.opts[i])) return saved.value
+    return { order: shuffled(q.opts.map((_, i) => i)), pick: null }
+  })
+  const opts = prompt.order.map((i) => q.opts[i])
+  const { pick, result: res, correction: take } = prompt
   const wrap = useRef<HTMLDivElement>(null)
   const cont = useRef<HTMLButtonElement>(null)
-  const p = q.p ? PASSAGES[q.p] : undefined
-  const level = q.annot ?? annot
+  const heading = useRef<HTMLHeadingElement>(null)
+  const passageHeading = useRef<HTMLParagraphElement>(null)
+  const needsEvidence = !!q.evidence && !!p && prompt.evidence === undefined
+  const level = hideHints ? 'none' : q.annot ?? annot
+  const questionMarks = hideHints && !res ? 'none' : 'full'
+  const highlight = hideHints ? undefined : q.hl
+  const update = (value: PromptState) => {
+    setPrompt(value)
+    if (persist) savePrompt(persist.owner, persist.key, value)
+  }
+
+  useEffect(() => {
+    heading.current?.focus()
+  }, [])
+
+  const owner = persist?.owner
+  const promptKey = persist?.key
+  useEffect(() => {
+    if (owner && promptKey && getState().prompts[owner]?.key !== promptKey) {
+      savePrompt(owner, promptKey, prompt)
+    }
+  }, [owner, promptKey, prompt])
+
   const right = opts.find((o) => o.ok) ?? opts[0]
-  const draw = res && pick !== null ? drawing(q, right, opts[pick]) : undefined
-  const anchor = q.hl?.length ? q.hl[q.hl.length - 1] : undefined
+  const draw = res && pick !== null ? drawing(q, right, opts[pick]) ?? (q.evidence ? { right: [q.evidence] } : undefined) : undefined
+  const anchor = highlight?.at(-1)
 
   // The line from the bill to the comment: out from the last highlighted line, up to the card.
   const link = useMeasure(
@@ -182,32 +194,22 @@ export function QuestionCard({
   function check(sure: boolean) {
     if (pick === null || res) return
     const ok = !!opts[pick].ok
-    recordAnswer(q.id, ok, sure)
-    setRes({ right: ok, sure })
-    if (!ok && sure) setTake(true)
+    const value = { ...prompt, result: { right: ok, sure }, correction: !ok && sure }
+    recordAnswer(q.id, ok, sure, persist && { ...persist, value })
+    setPrompt(value)
   }
 
   function close() {
-    setTake(false)
+    update({ ...prompt, correction: false })
     requestAnimationFrame(() => cont.current?.focus())
   }
 
-  useEffect(() => {
-    function key(e: KeyboardEvent) {
-      if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return
-      // Let Enter activate focused links and buttons.
-      const on = e.target instanceof Element ? e.target.closest('a[href], button') : null
-      if (e.key === 'Enter' && on) return
-      const n = Number(e.key)
-      if (e.key === 'Enter') e.preventDefault()
-      if (!res && n >= 1 && n <= opts.length) setPick(n - 1)
-      else if (!res && pick !== null && e.key === 'Enter') check(true)
-      else if (!res && pick !== null && (e.key === 'g' || e.key === 'G')) check(false)
-      else if (res && e.key === 'Enter') onDone(res)
-    }
-    window.addEventListener('keydown', key)
-    return () => window.removeEventListener('keydown', key)
-  })
+  function key(e: React.KeyboardEvent) {
+    if (res || needsEvidence || e.target instanceof HTMLSelectElement || e.metaKey || e.ctrlKey || e.altKey) return
+    const n = Number(e.key)
+    if (n >= 1 && n <= opts.length) update({ ...prompt, pick: n - 1 })
+    else if (e.key.toLowerCase() === 'g' && pick !== null) check(false)
+  }
 
   return (
     <>
@@ -215,10 +217,11 @@ export function QuestionCard({
         {p && (
           <div className="qbill" data-watch>
             {/* On a phone the card sits below the bill, so the question is previewed above it. */}
-            <p className="qlead" aria-hidden="true">
-              {inline(q.ask)}
+            <p className="qlead" ref={passageHeading} tabIndex={-1}>
+              {inline(q.ask, questionMarks)}
             </p>
-            <BillPage p={p} annot={level} focus={q.focus} hl={q.hl} draw={draw} />
+            <BillPage p={p} annot={level} focus={q.focus} hl={highlight} draw={draw} />
+            <button type="button" className="passage-jump btn plain" onClick={() => heading.current?.focus()}>Back to question</button>
           </div>
         )}
         {link && (
@@ -227,43 +230,64 @@ export function QuestionCard({
             <circle cx={link.x1} cy={link.y1} r="5" />
           </svg>
         )}
-        <section className="qcard" data-watch aria-live="polite">
+        <section className="qcard" data-watch onKeyDown={key}>
           <p className="qmeta">
-            <span>{q.hl?.length ? `Comment on ${lineList(q.hl)}` : p ? 'Comment on this page' : 'Question'}</span>
+            <span>{highlight?.length ? `Comment on ${lineList(highlight)}` : p ? 'Comment on this page' : 'Question'}</span>
             <Tier n={q.tier} />
           </p>
           <div className="qask">
             {from && <p className="qfrom">{from}</p>}
-            <h2>{inline(q.ask)}</h2>
+            <p className="vh">{label}</p>
+            <h1 ref={heading} tabIndex={-1}>{inline(q.ask, questionMarks)}</h1>
+            {p && <button type="button" className="passage-jump btn plain" onClick={() => passageHeading.current?.focus()}>Jump to passage</button>}
+            {draw && <p className="evidence-note">Answer evidence on {lineList(draw.right)}.</p>}
           </div>
-          <ul className="opts">
+          {res && q.evidence && <p className="evidence-note">
+            {prompt.evidence === q.evidence ? `You identified the controlling line (${q.evidence}).` : `You chose line ${prompt.evidence}. The controlling line is ${q.evidence}.`}
+          </p>}
+          {needsEvidence ? (
+            <form className="evidence-form" onSubmit={(event) => {
+              event.preventDefault()
+              const line = Number(new FormData(event.currentTarget).get('line'))
+              if (!Number.isInteger(line) || line < 1 || line > p.blocks.length) return
+              update({ ...prompt, evidence: line })
+              requestAnimationFrame(() => wrap.current?.querySelector<HTMLButtonElement>('.opts button')?.focus())
+            }}>
+              <label htmlFor="evidence-line">Which line controls the answer?</label>
+              <select id="evidence-line" name="line" defaultValue="" required>
+                <option value="" disabled>Choose a line</option>
+                {p.blocks.map((block, i) => block.includes('∗ ∗ ∗') ? null : <option key={i} value={i + 1}>Line {i + 1}</option>)}
+              </select>
+              <button type="submit" className="btn plain">Show answer choices</button>
+            </form>
+          ) : <ul className="opts">
             {opts.map((o, i) => {
               const state = res ? (o.ok ? 'right' : i === pick ? 'wrong' : 'other') : i === pick ? 'picked' : ''
               return (
                 <li key={i} className={`opt ${state}`}>
-                  <button type="button" disabled={!!res} onClick={() => setPick(i)} aria-pressed={i === pick}>
+                  <button type="button" disabled={!!res} onClick={() => update({ ...prompt, pick: i })} aria-pressed={i === pick}>
                     <span className="key" aria-hidden="true">
                       {state === 'right' ? '+' : state === 'wrong' ? '−' : i + 1}
                     </span>
                     <span className="otext">
                       {state === 'right' && <span className="vh">Correct answer: </span>}
                       {state === 'wrong' && <span className="vh">Your answer, not correct: </span>}
-                      <span className="ot">{inline(o.t)}</span>
+                      <span className="ot">{inline(o.t, questionMarks)}</span>
                     </span>
                   </button>
                   {res && <p className="why">{inline(o.why)}</p>}
                 </li>
               )
             })}
-          </ul>
+          </ul>}
         </section>
       </div>
-      {!res ? (
+      {!needsEvidence && (!res ? (
         <Bar
           left={
             <>
               <b>{label}</b>
-              <span className="hint">Keys: 1–{opts.length} to pick</span>
+              <span className="hint">With an answer focused: 1–{opts.length} to pick, G to check a guess</span>
             </>
           }
         >
@@ -273,10 +297,10 @@ export function QuestionCard({
             </button>
           )}
           <button type="button" className="btn dark big" disabled={pick === null} onClick={() => check(false)}>
-            Check, I'm guessing <kbd>G</kbd>
+            Check, I'm guessing
           </button>
           <button type="button" className="btn hot big" disabled={pick === null} onClick={() => check(true)}>
-            Check, I'm sure <kbd>Enter</kbd>
+            Check, I'm sure
           </button>
         </Bar>
       ) : (
@@ -287,9 +311,10 @@ export function QuestionCard({
                 {res.right ? (res.sure ? 'Correct.' : 'Correct, on a guess.') : res.sure ? 'Learn this one: a confident miss.' : 'Not quite.'}
               </strong>
               <span>
-                {res.right && !res.sure && 'You guessed right, so it will come back for review.'}
-                {!res.right && res.sure && 'These are the most worth fixing, so it is first in your review queue.'}
-                {!res.right && !res.sure && 'It will come back later in this session and in review.'}
+                {res.right && !res.sure && 'Due for review in one day.'}
+                {!res.right && res.sure && 'Due now in Review.'}
+                {!res.right && !res.sure && 'Due for review in 12 hours.'}
+                {!res.right && repeatMiss && ' You’ll get another look in this drill.'}
                 {res.right && res.sure && 'Read the other explanations if any option tempted you.'}
               </span>
             </p>
@@ -299,9 +324,9 @@ export function QuestionCard({
             Continue
           </button>
         </Bar>
-      )}
+      ))}
       {res && take && pick !== null && (
-        <Takeover q={q} right={right} picked={opts[pick]} draw={draw} label={label} onContinue={() => onDone(res)} onClose={close} />
+        <Takeover passage={p} optionCount={q.opts.length} right={right} picked={opts[pick]} draw={draw} label={label} onContinue={() => onDone(res)} onClose={close} />
       )}
     </>
   )

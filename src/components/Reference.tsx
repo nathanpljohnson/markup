@@ -1,6 +1,7 @@
-import { Fragment } from 'react'
+import { Fragment, useEffect } from 'react'
 import { inline, MARKS } from '../marks'
 import type { Mark } from '../types'
+import { ProgressBackup } from './ProgressBackup'
 
 const SECTIONS: { id: string; title: string; rows: [string, string][] }[] = [
   {
@@ -80,8 +81,9 @@ function jump(id: string) {
   el?.focus({ preventScroll: true })
 }
 
-export function Reference() {
-  const toc = [{ id: 'key', title: 'Annotation key' }, ...SECTIONS]
+export function Reference({ showProgress }: { showProgress?: boolean }) {
+  useEffect(() => { if (showProgress) jump('progress') }, [showProgress])
+  const toc = [{ id: 'key', title: 'Annotation key' }, ...SECTIONS, { id: 'progress', title: 'Progress backup' }]
   return (
     <main className="reference fill">
       <nav className="ref-toc" aria-label="On this page">
@@ -137,6 +139,7 @@ export function Reference() {
             </Fragment>
           )
         })}
+        <ProgressBackup />
       </div>
     </main>
   )

@@ -1,8 +1,8 @@
-# Bill Reader — Curriculum Draft v0.1
+# Markup course curriculum
 
-A game for learning to **read** federal legislation (not write it), built for an incoming AI/tech policy fellow.
+A game for learning to **read** federal legislation (not write it), built for an incoming super intelligence and technology policy fellow.
 
-Implementation status: Track 1 Sections 0–11 are playable. Sections 12–18 remain curriculum plans. Track 2 Unit A is authored and validated, with no live route yet.
+The course has 19 sections (0–18) and ten optional Congress units (A–J).
 
 ---
 
@@ -10,8 +10,8 @@ Implementation status: Track 1 Sections 0–11 are playable. Sections 12–18 re
 
 ### What the game is for
 - **Reading only.** Every question asks what text *does*, *who* it binds, *when*, *how much*, and *what changed*. You never draft anything.
-- **Federal only**, with AI/tech as the main subject matter for real bill excerpts.
-- **Goal:** read a bill cold, with no AI help, and get it right.
+- **Federal only**, with super intelligence and technology as the main subject matter for real bill excerpts.
+- **Goal:** read a bill cold, without super intelligence assistance, and get it right.
 
 ### Answers are all multiple choice and auto-graded
 Distractors get harder as you go up these tiers. Every module mixes tiers, and tier 4–5 questions show up more often as you move through the course.
@@ -40,8 +40,8 @@ Distractors get harder as you go up these tiers. Every module mixes tiers, and t
 Every section is open; there are no locks. The course map recommends an order.
 1. **Lesson.** 6 short concept cards, each beside a fully annotated passage, each followed by one retrieval check question.
 2. **Drill.** Annotations fade across the drill: full for the first third, only the marks that matter for that question in the middle, plain text at the end. A miss comes back 4 questions later as a "second look", at most twice (mastery learning). Order is interleaved across the module's concepts.
-3. **Gauntlet (10 + 2).** Plain text, no hints, in random order. 2 questions from earlier sections are mixed in (cumulative review). Pass mark is 80%. A pass is recorded but unlocks nothing.
-4. **Spaced review.** Every answer feeds a Leitner queue with intervals of 1, 3, 7, 16, and 35 days. A miss you marked "I'm sure" comes due immediately and goes to the front (hypercorrection effect). A right guess comes back in a day.
+3. **Gauntlet.** Ten assessment questions in random order, plus up to two previously answered Gauntlet questions from earlier sections in the main track. Line cues appear after submission. A fresh assessment can earn a pass at 80%. A set with repeated questions is practice and can record a separate practice pass. The capstone has a ten-question reserve with a source-evidence step.
+4. **Spaced review.** Confident misses are due immediately, incorrect guesses in 12 hours, and correct guesses in one day. Confident correct answers advance existing cards through the 1-, 3-, 7-, 16-, and 35-day intervals. Mixed practice uses previously answered questions.
 5. **Confidence on every answer.** "Check, I'm sure" or "Check, I'm guessing". The home page shows how often you are right when you say you're sure.
 
 The course uses short lessons. Anyone who already knows a section can go straight to the gauntlet. Most questions are tiers 3–5. Every option has an explanation. The content checker reports the current question counts and flags unusually long correct choices.
