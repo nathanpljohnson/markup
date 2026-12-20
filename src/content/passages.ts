@@ -1399,6 +1399,29 @@ const list: Passage[] = [
     ],
     foot: 'The ellipsis in the Aeronautics paragraph omits purposes identical to those in the Science paragraph.',
   },
+  {
+    id: 'ref-record', source: 'practice', label: 'Invented Congressional Record bill-referral entries, using the Record’s standard wording.',
+    blocks: [
+      'c|House of Representatives',
+      'H.R. 2100. A bill to require reporting of artificial intelligence safety incidents; to the Committee on Energy and Commerce, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.',
+      'H.R. 2102. A bill to establish an artificial intelligence research program at the Department of Defense; to the Committee on Armed Services.',
+      'c|Senate',
+      'S. 880. A bill to establish standards for the use of artificial intelligence by Federal agencies; to the Committee on Homeland Security and Governmental Affairs.',
+      'S. 881. A bill to amend the Internal Revenue Code of 1986 to provide a credit for artificial intelligence safety research, and for other purposes; to the Committee on Finance.',
+    ],
+  },
+  {
+    id: 'markup-summary', source: 'practice', label: 'Invented committee markup summary.',
+    blocks: [
+      'c|COMMITTEE ON ENERGY AND COMMERCE — FULL COMMITTEE MARKUP',
+      'H.R. 2100, to require reporting of artificial intelligence safety incidents.',
+      '1|The Committee agreed to an amendment in the nature of a substitute offered by the Chair, by a voice vote.',
+      '1|An amendment offered by the Ranking Member to restore the 72-hour reporting deadline was not agreed to by a recorded vote of 22 yeas and 30 nays.',
+      '1|H.R. 2100 was ordered favorably reported to the House, as amended, by a recorded vote of 30 yeas and 22 nays.',
+      'H.R. 2099, to establish a voluntary AI incident database.',
+      '1|Forwarded to the full committee by the Subcommittee on Innovation, without amendment, by a voice vote. Held for a later markup.',
+    ],
+  },
 ]
 
 export const PASSAGES: Record<string, Passage> = Object.fromEntries(list.map((p) => [p.id, p]))
