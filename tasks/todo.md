@@ -14,7 +14,7 @@
 
 ## Next
 - [ ] Grow Modules 0–2 toward 40–60 questions each
-- [ ] Modules 3–18 (titles in src/content/index.ts match docs/curriculum.md)
-- [ ] Track 2 units from docs/research/crs-notes.md (resolve the flagged discrepancies first)
+- [x] Modules 3–18 (titles in src/content/index.ts match docs/curriculum.md)
+- [x] Track 2 units from docs/research/crs-notes.md (resolve the flagged discrepancies first)
 - [ ] Flashcard-style glossary review (minor)
-- [ ] GitHub Pages deploy workflow (vite base is already './')
+- [x] GitHub Pages deploy workflow (vite base is already './')

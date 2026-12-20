@@ -1,6 +1,6 @@
 import { nextOf, statusOf, type Status } from '../progress'
 import { useStore } from '../store'
-import { OUTLINE } from '../content'
+import { OUTLINE } from '../content/outline'
 import { Hill, type Light } from './Hill'
 import { pinAt, type PINS } from './iso'
 

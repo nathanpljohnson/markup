@@ -1,11 +1,9 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Congress } from './components/Congress'
 import { Home } from './components/Home'
 import { Reference } from './components/Reference'
-import { Review } from './components/Review'
-import { Runner } from './components/Runner'
 import { Logo, ThemeToggle } from './components/ui'
-import { ALL } from './content'
+import { OUTLINE } from './content/outline'
 import { dueCards, useStore } from './store'
 
 function useHash() {
@@ -17,6 +15,17 @@ function useHash() {
   }, [])
   return hash
 }
+
+// Course content is most of the bundle, so it loads only when a section or Review opens.
+const Review = lazy(() => import('./components/Review').then((r) => ({ default: r.Review })))
+const Runner = lazy(() =>
+  Promise.all([import('./components/Runner'), import('./content')]).then(([r, c]) => ({
+    default: ({ id, go }: { id: string; go: (h: string) => void }) => (
+      <r.Runner m={c.ALL.find((x) => x.id === id)!} go={go} />
+    ),
+  })),
+)
+const SECTIONS = new Set(OUTLINE.flatMap((d) => d.titles.flatMap((t) => t.items.filter((i) => i.built).map((i) => i.id))))
 
 const NAV = [
   { id: 'course', label: 'Course' },
@@ -32,9 +41,14 @@ export default function App() {
     window.location.hash = h
     window.scrollTo(0, 0)
   }
-  const m = ALL.find((x) => `#${x.id}` === hash)
+  const id = hash.slice(1)
   // A section has its own header, with the four steps in it.
-  if (m) return <Runner key={m.id} m={m} go={go} />
+  if (SECTIONS.has(id))
+    return (
+      <Suspense fallback={null}>
+        <Runner key={id} id={id} go={go} />
+      </Suspense>
+    )
 
   const page = NAV.find((n) => `#${n.id}` === hash)?.id ?? 'course'
   return (
@@ -54,7 +68,9 @@ export default function App() {
         <ThemeToggle />
       </header>
       {page === 'review' ? (
-        <Review go={go} />
+        <Suspense fallback={null}>
+          <Review go={go} />
+        </Suspense>
       ) : page === 'reference' ? (
         <Reference />
       ) : page === 'congress' ? (
