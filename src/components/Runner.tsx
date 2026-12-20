@@ -7,7 +7,7 @@ import { BUILT, MODULE_OF, MODULES, OUTLINE, PASSAGES, QUESTIONS, TRACK2 } from 
 import { BillPage } from './BillPage'
 import { Lesson } from './Lesson'
 import { QuestionCard, type Result } from './QuestionCard'
-import { Bar, Cells, Icon, Logo, Stat } from './ui'
+import { Bar, Cells, Icon, Logo, Stat, ThemeToggle } from './ui'
 
 type Phase = 'intro' | 'pretest' | 'lesson' | 'drill' | 'gauntlet' | 'done'
 type Item = { id: string; attempt: number }
@@ -205,6 +205,7 @@ export function Runner({ m, go }: { m: Module; go: (hash: string) => void }) {
             </button>
           ))}
         </nav>
+        <ThemeToggle />
       </header>
       {(phase === 'pretest' || phase === 'drill' || phase === 'gauntlet') && (
         <Cells at={idx} total={queue.length} label={`${phase} progress`} />

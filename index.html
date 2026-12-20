@@ -5,6 +5,12 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Markup</title>
+    <script>
+      try {
+        var t = localStorage.getItem('markup.theme')
+        if (t) document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
     <meta name="claude:search" content="An interactive course for learning to read federal bill text. Each section moves from a pretest to an annotated lesson, a drill where highlighter marks fade, and a plain-text gauntlet of hard multiple-choice questions, with spaced review. The home page is a Capitol dome that fills in stone by stone as sections are passed, and an optional procedure track is a night-time map of Capitol Hill. Questions sit like track-changes comments beside a line-numbered bill; similar to a coding-practice game for legislation." />
     <meta name="description" content="Learn to read federal bills. Annotated lessons, hard multiple-choice drills, and real AI and tech legislation." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

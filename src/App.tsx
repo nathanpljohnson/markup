@@ -4,7 +4,7 @@ import { Home } from './components/Home'
 import { Reference } from './components/Reference'
 import { Review } from './components/Review'
 import { Runner } from './components/Runner'
-import { Logo } from './components/ui'
+import { Logo, ThemeToggle } from './components/ui'
 import { ALL } from './content'
 import { dueCards, useStore } from './store'
 
@@ -51,6 +51,7 @@ export default function App() {
             </a>
           ))}
         </nav>
+        <ThemeToggle />
       </header>
       {page === 'review' ? (
         <Review go={go} />

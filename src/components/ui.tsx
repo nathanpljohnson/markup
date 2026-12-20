@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { Kind } from '../progress'
 
 export function Caret({ size = 14 }: { size?: number }) {
@@ -96,5 +96,35 @@ export function Icon({ name, size = 40 }: { name: IconName; size?: number }) {
         </>
       )}
     </svg>
+  )
+}
+
+const isDark = () => {
+  const t = document.documentElement.dataset.theme
+  return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+}
+
+export function ThemeToggle() {
+  const [dark, setDark] = useState(isDark)
+  const flip = () => {
+    const next = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    localStorage.setItem('markup.theme', next)
+    setDark(!dark)
+  }
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode'
+  return (
+    <button type="button" className="theme-toggle" onClick={flip} aria-label={label} title={label}>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        {dark ? (
+          <>
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+          </>
+        ) : (
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+        )}
+      </svg>
+    </button>
   )
 }
