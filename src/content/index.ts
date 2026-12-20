@@ -4,6 +4,10 @@ import { m1 } from './m1'
 import { m2 } from './m2'
 import { m3 } from './m3'
 import { pa } from './pa'
+import { pb } from './pb'
+import { pc } from './pc'
+import { pd } from './pd'
+import { pe } from './pe'
 import { m4 } from './m4'
 import { m5 } from './m5'
 import { m6 } from './m6'
@@ -12,12 +16,19 @@ import { m8 } from './m8'
 import { m9 } from './m9'
 import { m10 } from './m10'
 import { m11 } from './m11'
+import { m12 } from './m12'
+import { m13 } from './m13'
+import { m14 } from './m14'
+import { m15 } from './m15'
+import { m16 } from './m16'
+import { m17 } from './m17'
+import { m18 } from './m18'
 
 export { PASSAGES } from './passages'
 
-export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11]
+export const BUILT: Module[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18]
 export const MODULES = BUILT
-export const TRACK2: Module[] = [pa]
+export const TRACK2: Module[] = [pa, pb, pc, pd, pe]
 // Every section that can be opened, across both tracks.
 export const ALL: Module[] = [...BUILT, ...TRACK2]
 
@@ -64,18 +75,18 @@ export const OUTLINE: OutlineDivision[] = [
       {
         title: 'TITLE IV—MONEY AND THE EXECUTIVE BRANCH',
         items: [
-          { id: 'm12', label: 'Sec. 12', title: 'Money in authorizing bills' },
-          { id: 'm13', label: 'Sec. 13', title: 'Appropriations: its own dialect' },
-          { id: 'm14', label: 'Sec. 14', title: 'Provisions that direct the executive branch' },
-          { id: 'm15', label: 'Sec. 15', title: 'NDAA and defense dialect' },
+          { id: 'm12', label: 'Sec. 12', title: 'Money in authorizing bills', built: true },
+          { id: 'm13', label: 'Sec. 13', title: 'Appropriations: its own dialect', built: true },
+          { id: 'm14', label: 'Sec. 14', title: 'Provisions that direct the executive branch', built: true },
+          { id: 'm15', label: 'Sec. 15', title: 'NDAA and defense dialect', built: true },
         ],
       },
       {
         title: 'TITLE V—BEYOND THE BILL TEXT',
         items: [
-          { id: 'm16', label: 'Sec. 16', title: 'The documents around a bill' },
-          { id: 'm17', label: 'Sec. 17', title: 'Comparing versions' },
-          { id: 'm18', label: 'Sec. 18', title: 'Capstone gauntlets: longer real bills' },
+          { id: 'm16', label: 'Sec. 16', title: 'The documents around a bill', built: true },
+          { id: 'm17', label: 'Sec. 17', title: 'Comparing versions', built: true },
+          { id: 'm18', label: 'Sec. 18', title: 'Capstone gauntlets: longer real bills', built: true },
         ],
       },
     ],
@@ -88,10 +99,10 @@ export const OUTLINE: OutlineDivision[] = [
         title: 'TITLE I—PROCEDURE',
         items: [
           { id: 'pa', label: 'Unit A', title: 'Fundamentals', built: true },
-          { id: 'pb', label: 'Unit B', title: 'Committees and jurisdiction' },
-          { id: 'pc', label: 'Unit C', title: 'The floor and strategy' },
-          { id: 'pd', label: 'Unit D', title: 'Budget, appropriations, funding fights' },
-          { id: 'pe', label: 'Unit E', title: 'Oversight and the executive branch' },
+          { id: 'pb', label: 'Unit B', title: 'Committees and jurisdiction', built: true },
+          { id: 'pc', label: 'Unit C', title: 'The floor and strategy', built: true },
+          { id: 'pd', label: 'Unit D', title: 'Budget, appropriations, funding fights', built: true },
+          { id: 'pe', label: 'Unit E', title: 'Oversight and the executive branch', built: true },
         ],
       },
     ],
