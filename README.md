@@ -9,7 +9,8 @@ npm run dev
 
 - Content lives in `src/content/` (one file per module plus `passages.ts`). Inline marks are documented at the top of `src/types.ts`.
 - Curriculum and design rules: `docs/curriculum.md`. Verbatim source texts: `docs/sources/`.
-- Design handoff: `docs/design-brief.md` and `AGENTS.md`. The live course includes Sections 0–11. Track 2 has its own page at `#congress`, and Unit A is live at `#pa`.
+- Design handoff: `docs/design-brief.md` and `AGENTS.md`. The live course has Sections 0–18, and the optional procedure track (Units A–J) has its own page at `#congress`.
+- Before a pull request, run `npm run check`, `npm run lint`, and `npm run build`.
 - `npm run build` writes a static site to `dist/` with relative paths, ready for GitHub Pages.
 
 ## Deploy

@@ -15,7 +15,7 @@ The design pass is done. The look lives in the files below. Unless your task say
   - A drill of about 16+ questions, interleaving the concepts and ordered roughly easy to hard.
   - A gauntlet of 10 questions, none of which appear in the drill.
   - Question ids are `mN.cK` (concept checks), `mN.dK` (drill), and `mN.gK` (gauntlet).
-- **Registering:** add the module to `BUILT` (or `TRACK2` for a procedure unit) in `src/content/index.ts` and set `built: true` on its row in `OUTLINE`. Module titles must match `docs/curriculum.md`.
+- **Registering:** add the module to `BUILT` (or `TRACK2` for a procedure unit) in `src/content/index.ts` and set `built: true` on its row in `OUTLINE` (`src/content/outline.ts`). Module titles must match `docs/curriculum.md`.
 - **Questions:**
   - Exactly 4 options and exactly 1 correct.
   - Every option gets a one- or two-sentence `why` that says why it is right or wrong, not just "Incorrect."

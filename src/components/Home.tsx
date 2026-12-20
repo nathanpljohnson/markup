@@ -1,6 +1,6 @@
 import { calibration, ICONS, nextOf, statusOf, titleName } from '../progress'
 import { dueCards, useStore } from '../store'
-import { OUTLINE } from '../content'
+import { OUTLINE } from '../content/outline'
 import { Dome, type Stone } from './Dome'
 import { Icon, Stat } from './ui'
 
