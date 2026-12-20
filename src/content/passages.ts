@@ -1422,6 +1422,27 @@ const list: Passage[] = [
       '1|Forwarded to the full committee by the Subcommittee on Innovation, without amendment, by a voice vote. Held for a later markup.',
     ],
   },
+  {
+    id: 'special-rule', source: 'practice', label: 'Invented special rule, written in the Rules Committee’s standard form.',
+    blocks: [
+      'c|H. RES. 410',
+      'Resolved, That at any time after adoption of this resolution the Speaker may, pursuant to clause 2(b) of rule XVIII, declare the House resolved into the Committee of the Whole House on the state of the Union for consideration of the bill (H.R. 2100) to require reporting of artificial intelligence safety incidents.',
+      'All points of order against consideration of the bill are waived. General debate shall not exceed one hour equally divided and controlled by the chair and ranking minority member of the Committee on Energy and Commerce.',
+      'An amendment in the nature of a substitute consisting of the text of Rules Committee Print 119–8 shall be considered as adopted in the House and in the Committee of the Whole. The bill, as amended, shall be considered as read.',
+      'No further amendment to the bill, as amended, shall be in order except those printed in the report of the Committee on Rules accompanying this resolution. Each such amendment may be offered only in the order printed in the report, may be offered only by a Member designated in the report, shall be considered as read, shall be debatable for the time specified in the report equally divided and controlled by the proponent and an opponent, and shall not be subject to amendment.',
+      'At the conclusion of consideration of the bill for amendment the Committee shall rise and report the bill, as amended, to the House. The previous question shall be considered as ordered on the bill and on any amendment thereto to final passage without intervening motion except one motion to recommit.',
+    ],
+  },
+  {
+    id: 'senate-floor', source: 'practice', label: 'Invented Senate cloture motion and unanimous consent agreement, in the standard forms.',
+    blocks: [
+      'c|CLOTURE MOTION',
+      'We, the undersigned Senators, in accordance with the provisions of Rule XXII of the Standing Rules of the Senate, do hereby move to bring to a close debate on the motion to proceed to Calendar No. 212, S. 880, a bill to establish standards for the use of artificial intelligence by Federal agencies.',
+      'c|∗ ∗ ∗ ∗ ∗ ∗ ∗',
+      'c|UNANIMOUS CONSENT AGREEMENT',
+      'Ordered, That at 11:00 a.m. on Wednesday, the Senate proceed to the consideration of S. 880; that the only amendments in order be the following: Peters amendment No. 1540 and Lee amendment No. 1541; that each amendment be subject to a 60-affirmative-vote threshold for adoption; that there be 2 hours of debate equally divided on the bill; and that upon the use or yielding back of that time, the Senate vote on passage of the bill, as amended, if amended.',
+    ],
+  },
 ]
 
 export const PASSAGES: Record<string, Passage> = Object.fromEntries(list.map((p) => [p.id, p]))
