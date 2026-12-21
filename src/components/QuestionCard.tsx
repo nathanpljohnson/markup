@@ -83,11 +83,7 @@ function Takeover({
       </p>
       <div className="take-main">
         <div>
-          <h2 id="take-h" tabIndex={-1}>
-            You were{' '}
-            <br />
-            sure.
-          </h2>
+          <h2 id="take-h" tabIndex={-1}>{'You were\nsure.'}</h2>
           <p>This question is due now in Review.</p>
         </div>
         <div className="take-paper">

@@ -61,6 +61,9 @@ export function Congress({ go }: { go: (h: string) => void }) {
   return (
     <main className="congress fill">
       <div className="scene">
+        <div className="scene-head">
+          <h1>{'Follow\nthe bill'}</h1>
+        </div>
         <Hill
           capitol={brightest('pa', 'pc', 'ph')}
           committees={brightest('pf', 'pb', 'pg')}
@@ -85,13 +88,6 @@ export function Congress({ go }: { go: (h: string) => void }) {
             </li>
           ))}
         </ul>
-        <div className="scene-head">
-          <h1>
-            Follow{' '}
-            <br />
-            the bill
-          </h1>
-        </div>
         <div className="scene-foot">
           <p>It leaves a House committee, crosses the Capitol, and ends at the White House. A model, not to scale.</p>
           {up && (
