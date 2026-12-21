@@ -16,83 +16,143 @@ export const pg: Module = {
   ],
   concepts: [
     {
-      id: "notice", title: "Read the House notice rules", p: "hrule-xi-hear", hl: [2, 3, 4, 5],
-      body: [
-        "House Rule XI sets minimum notice. A hearing needs one week’s notice. A business meeting, such as a markup, needs notice by the third calendar day before it, not counting weekends and holidays unless the House sits.",
-        "The text to be marked up must be public at least 24 hours ahead. The chair and ranking member together, or a committee majority, can shorten notice for good cause.",
-      ],
-      notes: [
-        { at: 2, t: "The chair announces" },
-        { at: 3, t: "Hearing: one week" },
-        { at: 4, t: "Meeting: third day" },
-        { at: 5, t: "Markup text: 24 hours" },
+      id: 'notice',
+      title: 'Read the House notice rules',
+      p: 'hrule-xi-hear',
+      look: 'How much warning does the House have to give? It depends on the event.',
+      stops: [
+        {
+          at: [2, 2], t: 'The chair announces it',
+          says: 'Date, place, and subject.',
+        },
+        {
+          at: [3, 3], t: 'A hearing: one week',
+          says: 'Nobody can hold one sooner than that.',
+        },
+        {
+          at: [4, 4], t: 'A meeting: the third day',
+          says: 'Weekends and holidays don’t count unless the House is in session. A markup is a meeting.',
+        },
+        {
+          at: [5, 5], t: 'Markup text: 24 hours',
+          says: 'The text has to be public before the committee works on it.',
+          more: 'The chair and ranking member together, or a majority of the committee, can shorten the notice for good cause.',
+        },
       ],
       check: 'pg.c1',
     },
     {
-      id: "witnesses", title: "Know the House witness rules", p: "hrule-xi-hear", hl: [6, 7, 12, 13],
-      body: [
-        "Hearings gather information; they don’t change a bill. Witnesses submit written testimony in advance and summarize it. A non-government witness must also disclose a CV, Federal grants and contracts, and foreign-government payments from the past 36 months.",
-        "The minority can demand at least one day of hearing with its own witnesses. Members question witnesses under the five-minute rule.",
-      ],
-      notes: [
-        { at: 6, t: "Written testimony first" },
-        { at: 7, t: "Truth in testimony", b: "For non-government witnesses: CV, grants and contracts, foreign payments." },
-        { at: 12, t: "A minority day" },
-        { at: 13, t: "Five minutes each" },
+      id: 'witnesses',
+      title: 'Know the House witness rules',
+      p: 'hrule-xi-hear',
+      look: 'What does a witness owe the committee, and what does the minority get?',
+      stops: [
+        {
+          at: [6, 6], t: 'Written testimony first',
+          says: 'At the table, a witness only summarizes it. A hearing gathers information. It doesn’t change a bill.',
+        },
+        {
+          at: [7, 7], t: 'Show who pays you',
+          says: 'This is for witnesses from outside the government: a résumé, Federal grants and contracts, and foreign government payments from the past 36 months.',
+        },
+        {
+          at: [12, 12], t: 'A day for the minority',
+          says: 'If a majority of them ask before the hearing ends, they can call their own witnesses.',
+        },
+        {
+          at: [13, 13], t: 'Five minutes each',
+          says: 'Until every member who wants a turn has had one.',
+        },
       ],
       check: 'pg.c2',
     },
     {
-      id: "senate", title: "Compare the Senate’s committee rules", p: "srule-xxvi", hl: [2, 3, 4, 8],
-      body: [
-        "The Senate also requires a week’s notice of hearings and asks witnesses to file testimony a day ahead. While the Senate is in session, committees may not meet more than two hours after it convenes, or after 2 p.m., without both leaders’ consent.",
-        "Senate markups run mostly by unanimous consent. Many committees require amendments to be filed in advance.",
-      ],
-      notes: [
-        { at: 2, t: "Hearing: one week" },
-        { at: 3, t: "Testimony: one day ahead" },
-        { at: 4, t: "The two-hour rule" },
-        { at: 8, t: "Views: three days" },
+      id: 'senate',
+      title: 'Compare the Senate’s committee rules',
+      p: 'srule-xxvi',
+      look: 'Compare these with the House rules you just read.',
+      stops: [
+        {
+          at: [2, 2], t: 'One week’s notice',
+          says: 'The same as the House. Good cause can shorten it.',
+        },
+        {
+          at: [3, 3], t: 'Testimony a day ahead',
+          says: 'Filed with the committee’s clerk.',
+        },
+        {
+          at: [4, 4], t: 'The two-hour rule',
+          says: 'While the Senate is in session, committees have to stop two hours after it opens, and by 2 p.m. at the latest, unless both leaders agree.',
+          more: 'Most of a Senate markup runs on unanimous consent, and many committees want amendments filed in advance.',
+        },
+        {
+          at: [8, 8], t: 'Three days for other views',
+          says: 'A member who wants to add minority views gets three calendar days.',
+        },
       ],
       check: 'pg.c3',
     },
     {
-      id: "markup", title: "Read a markup summary", p: "markup-summary", hl: [3, 4, 5, 7],
-      body: [
-        "At markup, a committee often adopts a substitute as its base text, votes on amendments to it, and then votes to order the bill reported. The bill is formally reported only when the report is filed.",
-        "Subcommittees cannot report to the House. They forward bills to the full committee, which must act again.",
-      ],
-      notes: [
-        { at: 3, t: "Substitute adopted" },
-        { at: 4, t: "Amendment rejected" },
-        { at: 5, t: "Ordered reported, not yet reported" },
-        { at: 7, t: "Forwarded, not reported" },
+      id: 'markup',
+      title: 'Read a markup summary',
+      p: 'markup-summary',
+      look: 'Follow one bill through a markup. Ask what is final and what isn’t.',
+      stops: [
+        {
+          at: [3, 3], t: 'A new base text',
+          says: 'The committee swaps in the chair’s substitute first. Amendments then go to that version.',
+        },
+        {
+          at: [4, 4], t: 'An amendment fails',
+          says: 'The 72-hour deadline stays out, 22 to 30.',
+        },
+        {
+          at: [5, 5], t: 'Ordered reported',
+          says: 'This is the vote to send it to the House. The bill is **reported** only when the committee files its report.',
+        },
+        {
+          at: [7, 7], t: 'A subcommittee can only forward',
+          says: 'It can’t report to the House. The full committee has to act again.',
+        },
       ],
       check: 'pg.c4',
     },
     {
-      id: "quorum", title: "Know the quorum to report", p: "hrule-xi-hear", hl: [9, 10],
-      body: [
-        "Both chambers require a majority of the committee physically present to report a bill. Smaller quorums can be set for other business: no fewer than two members to take testimony in the House, and one-third for other business in the Senate.",
-        "The House has banned proxy voting in committee since 1995. Senate committees may allow proxies, but proxies cannot make up the quorum to report.",
-      ],
-      notes: [
-        { at: 9, t: "Majority actually present" },
-        { at: 10, t: "Testimony: at least two" },
+      id: 'quorum',
+      title: 'Know the quorum to report',
+      p: 'hrule-xi-hear',
+      look: 'How many members have to be in the room? Find the two numbers.',
+      stops: [
+        {
+          at: [9, 9], t: 'Most of them, to report a bill',
+          says: '{actually present} means in person. Both chambers require it.',
+          more: 'The House has banned proxy votes in committee since 1995. Senate committees may allow them, but proxies can’t make up the quorum to report.',
+        },
+        {
+          at: [10, 10], t: 'Two, to hear testimony',
+          says: 'Committees can set a higher number. In the Senate, other business needs at least a third of the committee.',
+        },
       ],
       check: 'pg.c5',
     },
     {
-      id: "report", title: "Know when the report gets filed", p: "hrule-report", hl: [2, 3, 6],
-      body: [
-        "The chair must report a bill the committee approved promptly. If the chair stalls, a majority can sign a written request, and the report must then be filed within seven calendar days that the House is in session.",
-        "Any member who gives notice at approval gets at least two more days in the House, three in the Senate, to file minority or additional views in the report.",
-      ],
-      notes: [
-        { at: 2, t: "Report promptly" },
-        { at: 3, t: "Majority request: seven days" },
-        { at: 6, t: "Views: two more days" },
+      id: 'report',
+      title: 'Know when the report gets filed',
+      p: 'hrule-report',
+      look: 'The committee said yes, but the chair is slow. Find the way around it.',
+      stops: [
+        {
+          at: [2, 2], t: 'The chair has to report it',
+          says: '{promptly}, and take the steps needed to get a vote.',
+        },
+        {
+          at: [3, 3], t: 'A majority can force it',
+          says: 'They sign a request, and the report is due in seven days. Days when the House isn’t in session don’t count.',
+        },
+        {
+          at: [6, 6], t: 'Time to disagree in writing',
+          says: 'A member who speaks up at approval gets at least two more days in the House. In the Senate it’s three.',
+        },
       ],
       check: 'pg.c6',
     },

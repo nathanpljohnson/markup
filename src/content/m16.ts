@@ -8,95 +8,187 @@ export const m16: Module = {
   objectives: ["Check a summary against the text", "Read a committee report for what it is", "Read a CBO cost estimate", "Read a Statement of Administration Policy", "Read a Federal Register rulemaking notice", "Read a U.S. Code section and its notes"],
   concepts: [
     {
-      id: "summaries", title: "Check a summary against the text", p: "doc-compare", hl: [2, 6, 11, 12, 13, 14],
-      body: [
-        "Only the enacted text is law. Sponsor one-pagers, press releases, and section-by-sections are advocacy. Check each claim against the words of the bill.",
-        "The common distortions: a narrow term described as everyone, a summary described as full results, a delayed date described as immediate, and an authorization described as money.",
+      id: 'summaries',
+      title: 'Check a summary against the text',
+      p: 'doc-compare',
+      look: 'Two texts on one page: a bill, then the sponsor’s one-pager about it. Check each bullet against the bill.',
+      stops: [
+        {
+          at: [2, 2], t: 'Who, what, and when',
+          says: '{covered developer} is a defined term. The duty is to publish a summary, within a year.',
+        },
+        {
+          at: [6, 6], t: 'Federal-only models are out',
+          says: 'A model sold only to the Federal Government is exempt.',
+        },
+        {
+          at: [9, 9], t: 'An authorization, not money',
+          says: 'It sets a yearly ceiling for three years. An appropriations Act still has to provide the money.',
+        },
+        {
+          at: [11, 11], t: 'Overstated twice',
+          says: '{every AI company} should be covered developers. {full safety test results} should be a summary.',
+          more: 'Only the enacted text is law. One-pagers, press releases, and section-by-sections are advocacy.',
+        },
+        {
+          at: [12, 12], t: 'Wrong on timing',
+          says: 'The bill gives developers a year.',
+        },
+        {
+          at: [13, 13], t: 'Not given yet',
+          says: 'The bill authorizes $8 million a year for three years. That adds up to $24 million, but nobody has been given it.',
+        },
+        {
+          at: [14, 14], t: 'Backwards',
+          says: 'Line 6 exempts models made available only to the government.',
+        },
+        {
+          at: [15, 15], t: 'This one is fair',
+          says: 'Line 7 says nothing here requires disclosing a trade secret.',
+        },
       ],
-      notes: [
-        { at: 2, t: "Covered developers; summaries; one year" },
-        { at: 6, t: "Federal-only models excluded" },
-        { at: 9, t: "An authorization, not money" },
-        { at: 11, t: "Overstates who and what" },
-        { at: 12, t: "Wrong: one year after enactment" },
-        { at: 13, t: "Authorized, not given" },
-        { at: 14, t: "Backwards on the exception" },
-      ],
-      check: "m16.c1",
+      check: 'm16.c1',
     },
     {
-      id: "report", title: "Read a committee report for what it is", p: "doc-report", hl: [4, 6, 10],
-      body: [
-        "A committee report explains a reported bill: purpose, the markup vote, a section-by-section, the CBO estimate, and the changes it makes in existing law. Courts and agencies may consult it, but it is not law.",
-        "{The Committee expects} signals what the committee wants. It binds no one unless the enacted text adopts it.",
+      id: 'report',
+      title: 'Read a committee report for what it is',
+      p: 'doc-report',
+      look: 'A committee report explains a bill. Sort what it reports as fact from what it hopes.',
+      stops: [
+        {
+          at: [1, 2], t: 'The committee’s own summary',
+          says: 'Useful, but it’s the committee talking, not the bill.',
+        },
+        {
+          at: [4, 4], t: 'The markup vote',
+          says: 'Reported {as amended}, 30 to 22. So the introduced text isn’t the text this report explains.',
+        },
+        {
+          at: [6, 6], t: '“Expects” is a wish',
+          says: 'It tells you what the committee wants. It binds no one unless the enacted text says so too.',
+          change: 'If section 3(d) itself defined “trade secret” to include model weights, it would be law. Courts and agencies may consult the report, but it isn’t law.',
+        },
+        {
+          at: [8, 8], t: 'CBO’s numbers',
+          says: 'The committee adopts CBO’s estimate as its own.',
+        },
+        {
+          at: [10, 10], t: 'No existing law changes',
+          says: 'If the bill did amend a statute, this part would show the edits.',
+        },
       ],
-      notes: [
-        { at: 2, t: "The committee’s own summary" },
-        { at: 4, t: "Reported as amended, 30–22" },
-        { at: 6, t: "Expects: a wish, not a rule" },
-        { at: 8, t: "Adopts CBO’s estimate" },
-        { at: 10, t: "No existing law changed" },
-      ],
-      check: "m16.c2",
+      check: 'm16.c2',
     },
     {
-      id: "cbo", title: "Read a CBO cost estimate", p: "doc-cbo", hl: [3, 4, 5],
-      body: [
-        "CBO separates discretionary costs, which depend on future appropriations, from direct spending and revenues, which the bill itself changes. Pay-as-you-go rules care about the second kind.",
-        "Estimates count outlays, the money actually spent, so a five-year window can show less than the amount authorized. CBO also reports mandates on states and the private sector under UMRA.",
+      id: 'cbo',
+      title: 'Read a CBO cost estimate',
+      p: 'doc-cbo',
+      look: 'Find which costs depend on future appropriations and which come from the bill itself.',
+      stops: [
+        {
+          at: [3, 3], t: 'Spending that still needs a yes',
+          says: '{subject to the availability of appropriated funds} makes it **discretionary**. The bill authorizes $24 million, but only $21 million goes out the door by 2031.',
+          why: 'CBO counts **outlays**, the money actually spent. Some of it lands after the five-year window.',
+        },
+        {
+          at: [4, 4], t: 'No direct spending, no PAYGO',
+          says: '**Direct spending** and revenues change because of the bill itself. Pay-as-you-go rules care about those, and here there are none.',
+        },
+        {
+          at: [5, 5], t: 'A mandate on companies',
+          says: 'The Unfunded Mandates Reform Act has CBO flag requirements placed on the private sector. This one costs less than the threshold.',
+        },
+        {
+          at: [6, 6], t: 'None on states',
+          says: '{intergovernmental mandates} are the ones that fall on state, local, or tribal governments.',
+        },
       ],
-      notes: [
-        { at: 3, t: "Discretionary: depends on appropriations", b: "Part of the spending lands after the window." },
-        { at: 4, t: "No direct spending; no PAYGO" },
-        { at: 5, t: "Private-sector mandate, below threshold" },
-        { at: 6, t: "None on states" },
-      ],
-      check: "m16.c3",
+      check: 'm16.c3',
     },
     {
-      id: "sap", title: "Read a Statement of Administration Policy", p: "doc-sap", hl: [3, 4, 5, 6],
-      body: [
-        "A SAP states the White House position on a bill before a floor vote. Read past the opening praise to what the Administration opposes and what it threatens.",
-        "{Senior advisors would recommend that the President veto it} is the standard veto threat. {The President would veto} is stronger.",
+      id: 'sap',
+      title: 'Read a Statement of Administration Policy',
+      p: 'doc-sap',
+      look: 'Read past the praise. Find what the White House opposes and how strong the threat is.',
+      stops: [
+        {
+          at: [3, 3], t: 'The polite opening',
+          says: 'Support for a goal isn’t support for the bill.',
+        },
+        {
+          at: [4, 4], t: 'The real complaint',
+          says: 'The Administration names a section and says what’s wrong with it. That’s where to look for a deal.',
+        },
+        {
+          at: [5, 5], t: 'A warning about the floor',
+          says: 'It opposes an amendment nobody has adopted yet.',
+        },
+        {
+          at: [6, 6], t: 'The veto threat',
+          says: '{senior advisors would recommend} is the standard form.',
+          change: '“The President would veto it” is stronger.',
+        },
       ],
-      notes: [
-        { at: 3, t: "Supports the goal" },
-        { at: 4, t: "Opposes the deadline" },
-        { at: 5, t: "Strongly opposes a possible amendment" },
-        { at: 6, t: "The veto threat" },
-      ],
-      check: "m16.c4",
+      check: 'm16.c4',
     },
     {
-      id: "fr", title: "Read a Federal Register rulemaking notice", p: "doc-fr", hl: [4, 5, 6, 9],
-      body: [
-        "A notice of proposed rulemaking proposes; it binds no one yet. The preamble explains the agency’s reasoning. The regulatory text, once final, is what binds.",
-        "Read the action line, the dates, and where the agency stretches or narrows the statute. Here the agency reads {categories of risk} to include cybersecurity.",
+      id: 'fr',
+      title: 'Read a Federal Register rulemaking notice',
+      p: 'doc-fr',
+      look: 'Check whether this rule binds anyone yet. Then find where the agency reads the law its own way.',
+      stops: [
+        {
+          at: [1, 2], t: 'Which agency, which part',
+          says: 'If it becomes final, the rule will sit in title 16 of the C.F.R., part 990.',
+        },
+        {
+          at: [4, 4], t: 'Proposed',
+          says: 'Nobody has to follow it yet.',
+        },
+        {
+          at: [5, 5], t: 'The comment deadline',
+          says: 'After June 1, 2027, the public’s chance to comment closes.',
+        },
+        {
+          at: [6, 6], t: 'The preamble explains',
+          says: 'The agency reads {categories of risk} to include cybersecurity, and asks what you think. This part gives reasons. It isn’t the rule.',
+        },
+        {
+          at: [9, 9], t: 'The regulatory text',
+          says: 'Once final, this is the part that binds. It carries the agency’s reading into the rule.',
+        },
       ],
-      notes: [
-        { at: 2, t: "Where the rule will sit in the CFR" },
-        { at: 4, t: "Proposed, not final" },
-        { at: 5, t: "Comment deadline" },
-        { at: 6, t: "Preamble: the agency’s reading" },
-        { at: 9, t: "Proposed regulatory text" },
-      ],
-      check: "m16.c5",
+      check: 'm16.c5',
     },
     {
-      id: "code", title: "Read a U.S. Code section and its notes", p: "doc-usc", hl: [2, 6, 7, 9, 10],
-      body: [
-        "The Code restates enacted law. Editors swap {the date of enactment of this Act} for the actual date and flag errors with {So in original}. The source credit lists every law that enacted or amended the section.",
-        "In a title not enacted as positive law, the Code is only evidence of the law. If it differs from the Statutes at Large, the Statutes control.",
+      id: 'code',
+      title: 'Read a U.S. Code section and its notes',
+      p: 'doc-usc',
+      look: 'This page mixes the law with editors’ notes. Find where one stops and the other starts.',
+      stops: [
+        {
+          at: [2, 2], t: 'A real date, filled in',
+          says: 'The law said “the date of enactment of this Act”. The Code’s editors swap in the actual date.',
+        },
+        {
+          at: [5, 6], t: 'A mistake, kept',
+          says: 'Congress numbered two paragraphs (1). Editors can’t fix the law, so they print it and add {So in original}.',
+        },
+        {
+          at: [7, 7], t: 'The source credit',
+          says: 'Every law that touched this section, in order. The first enacted it, and the second amended it.',
+        },
+        {
+          at: [9, 9], t: 'It isn’t part of the FTC Act',
+          says: 'It’s printed in the same chapter, but it came from a different law.',
+          more: 'In a title that isn’t positive law, the Code is only evidence of the law. If it differs from the Statutes at Large, the Statutes control.',
+        },
+        {
+          at: [10, 10], t: 'What changed',
+          says: 'The deadline used to be 1 year. Now you can work out the older text.',
+        },
       ],
-      notes: [
-        { at: 2, t: "The actual date substituted in" },
-        { at: 5, t: "Two paragraph (1)s" },
-        { at: 6, t: "The editors flag the error" },
-        { at: 7, t: "Source credit: enacted, then amended" },
-        { at: 9, t: "Not part of the FTC Act" },
-        { at: 10, t: "What the amendment changed" },
-      ],
-      check: "m16.c6",
+      check: 'm16.c6',
     },
   ],
   drill: ["m16.d1", "m16.d2", "m16.d3", "m16.d4", "m16.d5", "m16.d6", "m16.d7", "m16.d8", "m16.d9", "m16.d10", "m16.d11", "m16.d12", "m16.d13", "m16.d14", "m16.d15", "m16.d16", "m16.d17", "m16.d18"],

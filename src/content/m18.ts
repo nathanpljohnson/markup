@@ -9,95 +9,183 @@ export const m18: Module = {
   objectives: ["Brief who, what, and when in a super intelligence law", "Read an office created by amendment", "Navigate an omnibus’s frame", "Read appropriations accounts side by side", "Brief a platform’s duties", "Brief the enforcement scheme"],
   concepts: [
     {
-      id: "initiative", title: "Brief who, what, and when in a super intelligence law", p: "naiia-5101", hl: [2, 7, 11, 14],
-      body: [
-        "Start with the actor and verb: the President shall establish the Initiative. Then find who does the work ({acting through}), what it must include, what it may not touch, and when it ends.",
-        "{Include the following} introduces required activities without limiting the Initiative to them. A sunset tied to {the date of enactment of this Act} needs the enactment date to compute.",
+      id: 'initiative',
+      title: 'Brief who, what, and when in a super intelligence law',
+      p: 'naiia-5101',
+      look: 'Brief this in four parts: who must act, through whom, on what, and until when.',
+      stops: [
+        {
+          at: [2, 2], t: 'The President must set it up',
+          says: '{shall establish and implement} is a duty, and it names one person.',
+        },
+        {
+          at: [6, 6], t: 'Civilian, defense, and intelligence',
+          says: 'This purpose ties all three together.',
+        },
+        {
+          at: [7, 7], t: 'Who does the work',
+          says: '{acting through} names the Initiative Office, the Interagency Committee, and agency heads. {include the following} requires what comes next without limiting the Initiative to it.',
+        },
+        {
+          at: [11, 11], t: 'One thing it can’t touch',
+          says: 'Intelligence {sources and methods}. The Director of National Intelligence decides what counts.',
+        },
+        {
+          at: [12, 13], t: 'How not to read it',
+          says: '{Nothing in this division} reaches past this section. Nobody can use the Initiative to change how intelligence is classified.',
+        },
+        {
+          at: [14, 14], t: 'It ends after 10 years',
+          says: 'You need the enactment date to work it out. That was January 1, 2021, so it ends January 1, 2031.',
+        },
       ],
-      notes: [
-        { at: 2, t: "The President must establish it" },
-        { at: 6, t: "Civilian, defense, and intelligence" },
-        { at: 7, t: "Acting through three sets of actors" },
-        { at: 11, t: "Hands off sources and methods" },
-        { at: 12, t: "Nothing in this division …" },
-        { at: 14, t: "Ends 10 years after enactment", b: "Enacted January 1, 2021, so it ends January 1, 2031." },
-      ],
-      check: "m18.c1",
+      check: 'm18.c1',
     },
     {
-      id: "office", title: "Read an office created by amendment", p: "state-caio", hl: [4, 5, 8, 11, 12],
-      body: [
-        "This office was created inside the State Department authorization that rode in the FY2024 NDAA. The new subsection mixes {shall}, {should}, {may}, and {will}. Each has a different force.",
-        "The definition of AI is borrowed from a 2019 defense law, not the one in title 15. Borrowed definitions follow their source.",
+      id: 'office',
+      title: 'Read an office created by amendment',
+      p: 'state-caio',
+      look: '“Shall”, “may”, “should”, and “will” all appear here. Weigh each one.',
+      stops: [
+        {
+          at: [2, 2], t: 'It goes into a 1956 law',
+          says: 'New subsection (n) joins the State Department’s basic authorities.',
+        },
+        {
+          at: [4, 4], t: 'The office must exist',
+          says: '{There shall be} creates it. {may be dual-hatted} lets one person also be the Chief Data Officer.',
+        },
+        {
+          at: [5, 7], t: 'The job',
+          says: '{shall be} fixes two principal duties: overseeing how the Department uses AI, and advising the Secretary on ethical use.',
+        },
+        {
+          at: [8, 8], t: 'The résumé is advice',
+          says: '{should} describes a good candidate. Nobody is disqualified by it.',
+          change: '“Shall be an individual with” would make it a requirement.',
+        },
+        {
+          at: [11, 11], t: 'What does “will” do here?',
+          says: 'It says the CIO will consult the new officer. Drafters normally use “shall” for a duty, so this word is weaker and worth flagging.',
+        },
+        {
+          at: [12, 12], t: 'A borrowed definition',
+          says: '“Artificial intelligence” comes from a 2019 defense law, not from title 15. Use the one the bill cites.',
+        },
       ],
-      notes: [
-        { at: 2, t: "Adds subsection (n)" },
-        { at: 4, t: "Shall exist; may be dual-hatted" },
-        { at: 5, t: "Duties: shall" },
-        { at: 8, t: "Qualifications: should" },
-        { at: 11, t: "The CIO will consult" },
-        { at: 12, t: "AI defined by the 2019 NDAA" },
-      ],
-      check: "m18.c2",
+      check: 'm18.c2',
     },
     {
-      id: "omnibus", title: "Navigate an omnibus’s frame", p: "omnibus-frame", hl: [2, 4, 8, 10, 12],
-      body: [
-        "An omnibus bundles many Acts as divisions. Section 3 makes {this Act} mean {this division}, so two different sections 501 can each say {this Act} and mean different things.",
-        "Section 4 gives the explanatory statement the effect of a conference report for allocating funds. Section 6 makes emergency amounts depend on a Presidential designation.",
+      id: 'omnibus',
+      title: 'Navigate an omnibus’s frame',
+      p: 'omnibus-frame',
+      look: 'These opening sections control thousands of pages. Read them before you read any division.',
+      stops: [
+        {
+          at: [2, 2], t: '“This Act” shrinks',
+          says: 'Inside a division, {this Act} means only that division.',
+        },
+        {
+          at: [4, 4], t: 'The explanatory statement counts',
+          says: 'For allocating funds, it has the same effect as a conference committee’s joint statement.',
+        },
+        {
+          at: [6, 6], t: 'One line funds the whole law',
+          says: 'It covers the fiscal year ending September 30, 2024.',
+        },
+        {
+          at: [8, 8], t: 'Emergency money needs two yeses',
+          says: 'Congress designates it, and then the President has to as well. Without the second, the money isn’t available.',
+        },
+        {
+          at: [10, 10], t: 'Division C’s section 501',
+          says: '{this Act} here means division C.',
+        },
+        {
+          at: [12, 12], t: 'Division D’s section 501',
+          says: 'Same number, different rule, and it covers only division D’s money. Always cite the division.',
+        },
       ],
-      notes: [
-        { at: 2, t: "This Act means this division" },
-        { at: 4, t: "Explanatory statement gets weight" },
-        { at: 6, t: "Fiscal year 2024 money" },
-        { at: 8, t: "Emergency money needs the President" },
-        { at: 10, t: "Division C’s section 501" },
-        { at: 12, t: "Division D’s section 501" },
-      ],
-      check: "m18.c3",
+      check: 'm18.c3',
     },
     {
-      id: "account", title: "Read appropriations accounts side by side", p: "nasa-accounts", hl: [2, 3, 4, 5],
-      body: [
-        "Neighboring accounts can share almost every word. The heading and the dollar figure tell them apart. {Not otherwise provided for} keeps an account from paying for what another account funds.",
-        "Both NASA accounts here are two-year money, available through September 30, 2025.",
+      id: 'account',
+      title: 'Read appropriations accounts side by side',
+      p: 'nasa-accounts',
+      look: 'Two accounts, almost the same words. Find what sets them apart.',
+      stops: [
+        {
+          at: [2, 2], t: 'The heading is the account’s name',
+          says: 'This money is for Science.',
+        },
+        {
+          at: [3, 3], t: '$7.33 billion for two years',
+          says: '{not otherwise provided for} keeps this account from paying for what another account funds.',
+        },
+        {
+          at: [4, 4], t: 'A new heading, a new account',
+          says: 'Nothing above carries over.',
+        },
+        {
+          at: [5, 5], t: '$935 million, also for two years',
+          says: 'Both accounts last through September 30, 2025.',
+        },
       ],
-      notes: [
-        { at: 2, t: "The Science account" },
-        { at: 3, t: "$7.33 billion, two-year money" },
-        { at: 4, t: "The Aeronautics account" },
-        { at: 5, t: "$935 million, two-year money" },
-      ],
-      check: "m18.c4",
+      check: 'm18.c4',
     },
     {
-      id: "takedown", title: "Brief a platform’s duties", p: "tid-notice", hl: [4, 9, 10, 11],
-      body: [
-        "Brief a duty in four parts: who (a covered platform), what (a notice process, then removal), when (one year to set up; 48 hours to remove), and for whom (an identifiable individual or an authorized person).",
-        "Watch the layers. Removal is owed only on a valid request made through the process the platform must build.",
+      id: 'takedown',
+      title: 'Brief a platform’s duties',
+      p: 'tid-notice',
+      look: 'Find who owes what, to whom, and by when.',
+      stops: [
+        {
+          at: [4, 4], t: 'First duty: build a way to report',
+          says: 'A {covered platform} has one year from enactment.',
+        },
+        {
+          at: [5, 7], t: 'What a report covers',
+          says: 'An image that shows the person, posted without consent.',
+        },
+        {
+          at: [8, 8], t: 'And a request to remove it',
+          says: 'Reporting and asking for removal are joined by {and}.',
+        },
+        {
+          at: [9, 10], t: 'Second duty: take it down in 48 hours',
+          says: 'The clock starts only when a {valid removal request} comes through the process above.',
+        },
+        {
+          at: [11, 11], t: 'And look for copies',
+          says: '{reasonable efforts} is an effort duty, and it covers only {known identical copies}.',
+        },
       ],
-      notes: [
-        { at: 4, t: "Build a process within a year" },
-        { at: 5, t: "Notice: what it covers" },
-        { at: 8, t: "And a removal request" },
-        { at: 9, t: "Remove within 48 hours", b: "Only after a valid request made through the process." },
-        { at: 11, t: "Plus known identical copies" },
-      ],
-      check: "m18.c5",
+      check: 'm18.c5',
     },
     {
-      id: "enforcement", title: "Brief the enforcement scheme", p: "tid-enforce", hl: [2, 4, 5, 6],
-      body: [
-        "The FTC enforces the platform duties as if they were an FTC rule. Read the standard closely: {a failure to reasonably comply}.",
-        "Subparagraph (D) reaches nonprofits that the FTC Act normally leaves out, and (C) keeps the Commission’s other powers intact.",
+      id: 'enforcement',
+      title: 'Brief the enforcement scheme',
+      p: 'tid-enforce',
+      look: 'The agency, the standard, and the reach. Find all three.',
+      stops: [
+        {
+          at: [2, 2], t: 'The standard',
+          says: '{a failure to reasonably comply}. A platform that makes a reasonable effort and still misses something hasn’t automatically broken the law. It’s treated as breaking an FTC rule.',
+        },
+        {
+          at: [4, 4], t: 'The FTC’s full powers',
+          says: 'It uses the same powers and procedures it has under its own Act.',
+        },
+        {
+          at: [5, 5], t: 'Nothing taken away',
+          says: 'The FTC keeps its other authority.',
+        },
+        {
+          at: [6, 6], t: 'Nonprofits are in',
+          says: 'The FTC Act normally leaves them out. This line reaches them, for this section.',
+        },
       ],
-      notes: [
-        { at: 2, t: "Failure to reasonably comply" },
-        { at: 4, t: "Full FTC Act powers" },
-        { at: 5, t: "Other authority preserved" },
-        { at: 6, t: "Reaches nonprofits too" },
-      ],
-      check: "m18.c6",
+      check: 'm18.c6',
     },
   ],
   drill: ["m18.d1", "m18.d2", "m18.d3", "m18.d4", "m18.d5", "m18.d6", "m18.d7", "m18.d8", "m18.d9", "m18.d10", "m18.d11", "m18.d12", "m18.d13", "m18.d14", "m18.d15", "m18.d16", "m18.d17", "m18.d18"],

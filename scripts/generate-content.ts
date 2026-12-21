@@ -13,7 +13,7 @@ await Promise.all(ALL.map((module) => {
   const ids = new Set([
     'pr-outline',
     ...(module.reader ? [module.reader.p, module.reader.whole] : []),
-    ...module.concepts.flatMap((item) => [...(item.p ? [item.p] : []), ...(item.stops ?? []).flatMap((stop) => stop.inset ? [stop.inset.p] : [])]),
+    ...module.concepts.flatMap((item) => [item.p, ...item.stops.flatMap((stop) => stop.inset ? [stop.inset.p] : [])]),
     ...module.questions.flatMap((item) => item.p ? [item.p] : []),
   ])
   const passages = Object.fromEntries([...ids].map((id) => [id, PASSAGES[id]]))

@@ -1,0 +1,246 @@
+Excerpts: sections 238 and 890 only.
+
+SEC. 238. <<NOTE: 10 USC 2358 note.>>  JOINT ARTIFICIAL 
+                        INTELLIGENCE RESEARCH, DEVELOPMENT, AND 
+                        TRANSITION ACTIVITIES.
+
+    (a) Establishment.--
+            (1) In general.--The Secretary of Defense shall establish a 
+        set of activities within the Department of Defense to coordinate 
+        the efforts of the Department to develop, mature, and transition 
+        artificial intelligence technologies into operational use.
+            (2) Emphasis.--The set of activities established under 
+        paragraph (1) shall apply artificial intelligence and machine 
+        learning solutions to operational problems and coordinate 
+        activities involving artificial intelligence and artificial 
+        intelligence enabled capabilities within the Department.
+
+    (b) Designation.--Not later than one year after the date of the 
+enactment of this Act, the Secretary shall designate a senior official 
+of the Department with principal responsibility for the coordination of 
+activities relating to the development and demonstration of artificial 
+intelligence and machine learning for the Department.
+    (c) Duties.--The duties of the official designated under subsection 
+(b) shall include the following:
+            (1) Strategic plan.--Developing a detailed strategic plan to 
+        develop, mature, adopt, and transition artificial intelligence 
+        technologies into operational use. Such plan shall include the 
+        following:
+                    (A) A strategic roadmap for the identification and 
+                coordination of the development and fielding of 
+                artificial intelligence technologies and key enabling 
+                capabilities.
+                    (B) The continuous evaluation and adaptation of 
+                relevant artificial intelligence capabilities developed 
+                both inside the Department and in other organizations 
+                for military missions and business operations.
+            (2) Acceleration of development and fielding of artificial 
+        intelligence.--To the degree practicable, the designated 
+        official shall--
+                    (A) use the flexibility of regulations, personnel, 
+                acquisition, partnerships with industry and academia, or 
+                other relevant policies of the Department to accelerate 
+                the development and fielding of artificial intelligence 
+                capabilities;
+                    (B) ensure engagement with defense and private 
+                industries, research universities, and unaffiliated, 
+                nonprofit research institutions;
+                    (C) provide technical advice and support to entities 
+                in the Department and the military departments to 
+                optimize the use of artificial intelligence and machine 
+                learning technologies to meet Department missions;
+
+[[Page 132 STAT. 1696]]
+
+                    (D) support the development of requirements for 
+                artificial intelligence capabilities that address the 
+                highest priority capability gaps of the Department and 
+                technical feasibility;
+                    (E) develop and support capabilities for technical 
+                analysis and assessment of threat capabilities based on 
+                artificial intelligence;
+                    (F) ensure that the Department has appropriate 
+                workforce and capabilities at laboratories, test ranges, 
+                and within the organic defense industrial base to 
+                support the artificial intelligence capabilities and 
+                requirements of the Department;
+                    (G) develop classification guidance for all 
+                artificial intelligence related activities of the 
+                Department;
+                    (H) work with appropriate officials to develop 
+                appropriate ethical, legal, and other policies for the 
+                Department governing the development and use of 
+                artificial intelligence enabled systems and technologies 
+                in operational situations; and
+                    (I) ensure--
+                          (i) that artificial intelligence programs of 
+                      each military department and of the Defense 
+                      Agencies are consistent with the priorities 
+                      identified under this section; and
+                          (ii) appropriate coordination of artificial 
+                      intelligence activities of the Department with 
+                      interagency, industry, and international efforts 
+                      relating to artificial intelligence, including 
+                      relevant participation in standards setting 
+                      bodies.
+            (3) Governance and oversight of artificial intelligence and 
+        machine learning policy.--Regularly convening appropriate 
+        officials across the Department--
+                    (A) to integrate the functional activities of the 
+                organizations and elements of the Department with 
+                respect to artificial intelligence and machine learning;
+                    (B) to ensure there are efficient and effective 
+                artificial intelligence and machine learning 
+                capabilities throughout the Department; and
+                    (C) to develop and continuously improve research, 
+                innovation, policy, joint processes, and procedures to 
+                facilitate the development, acquisition, integration, 
+                advancement, oversight, and sustainment of artificial 
+                intelligence and machine learning throughout the 
+                Department.
+
+    (d) Access to Information.--The Secretary shall ensure that the 
+official designated under subsection (b) has access to such information 
+on programs and activities of the military departments and other Defense 
+Agencies as the Secretary considers appropriate to carry out the 
+coordination described in subsection (b) and the duties set forth in 
+subsection (c).
+    (e) Study on Artificial Intelligence Topics.--
+            (1) In general.--Not later than one year after the date of 
+        the enactment of this Act, the official designated under 
+        subsection (b) shall--
+                    (A) complete a study on past and current advances in 
+                artificial intelligence and the future of the 
+                discipline, including the methods and means necessary to 
+                advance the development of the discipline, to 
+                comprehensively
+
+[[Page 132 STAT. 1697]]
+
+                address the national security needs and requirements of 
+                the Department; and
+                    (B) submit to the congressional defense committees a 
+                report on the findings of the designated official with 
+                respect to the study completed under subparagraph (A).
+            (2) Consultation with experts.--In conducting the study 
+        required by paragraph (1)(A), the designated official shall 
+        consult with experts within the Department, other Federal 
+        agencies, academia, any advisory committee established by the 
+        Secretary that the Secretary determines appropriate based on the 
+        duties of the advisory committee and the expertise of its 
+        members, and the commercial sector, as the Secretary considers 
+        appropriate.
+            (3) Elements.--The study required by paragraph (1)(A) shall 
+        include the following:
+                    (A) A comprehensive and national-level review of--
+                          (i) advances in artificial intelligence, 
+                      machine learning, and associated technologies 
+                      relevant to the needs of the Department and the 
+                      Armed Forces; and
+                          (ii) the competitiveness of the Department in 
+                      artificial intelligence, machine learning, and 
+                      such technologies.
+                    (B) Near-term actionable recommendations to the 
+                Secretary for the Department to secure and maintain 
+                technical advantage in artificial intelligence, 
+                including ways--
+                          (i) to more effectively organize the 
+                      Department for artificial intelligence;
+                          (ii) to educate, recruit, and retain leading 
+                      talent; and
+                          (iii) to most effectively leverage investments 
+                      in basic and advanced research and commercial 
+                      progress in these technologies.
+                    (C) Recommendations on the establishment of 
+                Departmentwide data standards and the provision of 
+                incentives for the sharing of open training data, 
+                including those relevant for research into systems that 
+                integrate artificial intelligence and machine learning 
+                with human teams.
+                    (D) Recommendations for engagement by the Department 
+                with relevant agencies that will be involved with 
+                artificial intelligence in the future.
+                    (E) Recommendations for legislative action relating 
+                to artificial intelligence, machine learning, and 
+                associated technologies, including recommendations to 
+                more effectively fund and organize the Department.
+
+    (f) Delineation of Definition of Artificial Intelligence.--Not later 
+than one year after the date of the enactment of this Act, the Secretary 
+shall delineate a definition of the term ``artificial intelligence'' for 
+use within the Department.
+    (g) Artificial Intelligence Defined.--In this section, the term 
+``artificial intelligence'' includes the following:
+            (1) Any artificial system that performs tasks under varying 
+        and unpredictable circumstances without significant human 
+        oversight, or that can learn from experience and improve 
+        performance when exposed to data sets.
+            (2) An artificial system developed in computer software, 
+        physical hardware, or other context that solves tasks requiring
+
+[[Page 132 STAT. 1698]]
+
+        human-like perception, cognition, planning, learning, 
+        communication, or physical action.
+            (3) An artificial system designed to think or act like a 
+        human, including cognitive architectures and neural networks.
+            (4) A set of techniques, including machine learning, that is 
+        designed to approximate a cognitive task.
+            (5) An artificial system designed to act rationally, 
+        including an intelligent software agent or embodied robot that 
+        achieves goals using perception, planning, reasoning, learning, 
+        communicating, decision making, and acting.
+
+                  
+
+* * *
+
+SEC. 890. <<NOTE: 10 USC 2306a note.>>  PILOT PROGRAM TO 
+                        ACCELERATE CONTRACTING AND PRICING 
+                        PROCESSES.
+
+    (a) In General.--The Secretary of Defense shall establish a pilot 
+program to reform and accelerate the contracting and pricing processes 
+associated with contracts in excess of $50,000,000 by--
+            (1) basing price reasonableness determinations on actual 
+        cost and pricing data for purchases of the same or similar 
+        products for the Department of Defense; and
+            (2) reducing the cost and pricing data to be submitted in 
+        accordance with section 2306a of title 10, United States Code.
+
+    (b) Limitation.--The pilot program authorized under subsection (a) 
+may include no more than ten contracts, and none of the selected 
+contracts may be part of a major defense acquisition program (as that 
+term is defined under section 2430 of title 10, United States Code).
+    (c) Report.--Not later than January 30, 2021, the Secretary of 
+Defense shall submit to the congressional defense committees a report on 
+the results of the pilot program authorized under subsection (a) and an 
+assessment of whether the program should be continued or expanded.
+    (d) Sunset.--The authority to carry out the pilot program under this 
+section shall expire on January 2, 2021.
+
+       TITLE IX--DEPARTMENT OF DEFENSE ORGANIZATION AND MANAGEMENT
+
+   Subtitle A--Office of the Secretary of Defense and Related Matters
+
+Sec. 901. Report on allocation of former responsibilities of the Under 
+           Secretary of Defense for Acquisition, Technology, and 
+           Logistics.
+Sec. 902. Modification of responsibilities of the Under Secretary of 
+           Defense for Policy.
+Sec. 903. Clarification of responsibilities and duties of the Chief 
+           Information Officer of the Department of Defense.
+Sec. 904. Technical corrections to Department of Defense Test Resource 
+           Management Center authority.
+Sec. 905. Specification of certain duties of the Defense Technical 
+           Information Center.
+
+ Subtitle B--Organization and Management of Other Department of Defense 
+                          Offices and Elements
+
+Sec. 911. Comprehensive review of operational and administrative chains-
+           of-command and functions of the Department of the Navy.
+Sec. 912. Modification of certain responsibilities of the Chairman of 
+           the Joint Chiefs of Staff relating to joint force concept 
+           development.
+Sec. 913. Clarification of certain risk assessment requirements of the

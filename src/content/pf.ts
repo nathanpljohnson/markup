@@ -14,84 +14,148 @@ export const pf: Module = {
   ],
   concepts: [
     {
-      id: "roles", title: "Name a Member’s roles", p: "crs-roles", hl: [2, 3, 5],
-      body: [
-        "The Constitution sets age, citizenship, and residence requirements but says nothing about a Member’s duties. Chamber rules require Members to be present and vote.",
-        "CRS lists eight roles: representation, legislation, constituency service, oversight and investigation, advice and consent (Senators only), leadership, office management, and electoral activity. Each Member weighs them differently.",
-      ],
-      notes: [
-        { at: 2, t: "Duties are not in the Constitution" },
-        { at: 3, t: "Eight roles", b: "Advice and consent belongs to Senators only." },
-        { at: 5, t: "Three goals that shape choices" },
-        { at: 6, t: "House: 25, seven years a citizen" },
-        { at: 7, t: "Senate: 30, nine years a citizen" },
+      id: 'roles',
+      title: 'Name a Member’s roles',
+      p: 'crs-roles',
+      look: 'The Constitution says who can serve, but not what the job is.',
+      stops: [
+        {
+          at: [2, 2], t: 'The job isn’t written down',
+          says: 'Chamber rules ask Members to show up and vote. That’s about it.',
+        },
+        {
+          at: [3, 3], t: 'Eight roles',
+          says: 'Only Senators have {advice and consent}. Each Member decides how much weight to give the rest.',
+        },
+        {
+          at: [5, 5], t: 'Three goals',
+          says: 'Reelection, influence, and good policy. They help explain the choices Members make.',
+        },
+        {
+          at: [6, 6], t: 'To serve in the House',
+          says: '25 years old, and a citizen for seven years.',
+        },
+        {
+          at: [7, 7], t: 'To serve in the Senate',
+          says: '30 years old, and a citizen for nine years.',
+        },
       ],
       check: 'pf.c1',
     },
     {
-      id: "staff", title: "Match staff titles to duties", p: "crs-staff", hl: [2, 3, 4, 5, 6],
-      body: [
-        "Members hire and organize their own offices, so titles vary. A typical legislative team has a legislative director over legislative assistants, each with an issue portfolio, and correspondents who answer constituent mail.",
-        "Caseworkers help constituents with Federal agencies. The chief of staff runs the office and advises the Member.",
-      ],
-      notes: [
-        { at: 2, t: "Runs the office" },
-        { at: 3, t: "Leads the legislative team" },
-        { at: 4, t: "Drafts bills; owns issues" },
-        { at: 5, t: "Answers constituent mail" },
-        { at: 6, t: "Works with agencies" },
+      id: 'staff',
+      title: 'Match staff titles to duties',
+      p: 'crs-staff',
+      look: 'You need to reach the right person in an office. Match the title to the work.',
+      stops: [
+        {
+          at: [2, 2], t: 'Chief of staff',
+          says: 'Runs the office and advises the Member.',
+        },
+        {
+          at: [3, 3], t: 'Legislative director',
+          says: 'Leads the legislative team.',
+        },
+        {
+          at: [4, 4], t: 'Legislative assistant',
+          says: 'Owns a set of issues and drafts bills. On policy, start here.',
+        },
+        {
+          at: [5, 5], t: 'Legislative correspondent',
+          says: 'Answers constituent mail.',
+        },
+        {
+          at: [6, 6], t: 'Caseworker',
+          says: 'Helps constituents with Federal agencies.',
+          more: 'Every Member hires and organizes their own office, so titles vary from one to the next.',
+        },
       ],
       check: 'pf.c2',
     },
     {
-      id: "limits", title: "Read the House staff limit", p: "usc-5321", hl: [2, 9],
-      body: [
-        "House Members pay staff from the Members’ Representational Allowance. Federal law caps each office at 18 permanent employees plus 4 more in listed categories, such as interns and part-time staff.",
-        "An intern under the statute serves no more than 120 days in a 12-month period, mainly for the educational experience.",
-      ],
-      notes: [
-        { at: 2, t: "18 permanent, plus 4" },
-        { at: 3, t: "The extra four: listed kinds only" },
-        { at: 9, t: "Intern: 120 days a year" },
+      id: 'limits',
+      title: 'Read the House staff limit',
+      p: 'usc-5321',
+      look: 'Count how many people a House Member can hire.',
+      stops: [
+        {
+          at: [2, 2], t: '18, plus 4',
+          says: 'Permanent staff are capped at 18. All of it comes out of the {Members’ Representational Allowance}.',
+        },
+        {
+          at: [3, 7], t: 'The extra four',
+          says: 'They have to fit one of these five kinds, such as interns or part-time staff.',
+          change: 'Without {in the following categories}, the cap would just be 22 of anyone.',
+        },
+        {
+          at: [9, 9], t: 'What counts as an intern',
+          says: 'No more than 120 days in a 12-month period, and mostly for the intern’s own education.',
+        },
       ],
       check: 'pf.c3',
     },
     {
-      id: "casework", title: "Know why casework needs consent", p: "privacy-552a", hl: [2, 5],
-      body: [
-        "The Privacy Act bars agencies from disclosing a person’s records without that person’s written request or consent, unless an exception applies.",
-        "One exception covers either House of Congress or a committee acting within its jurisdiction. A single Member helping a constituent is neither, so caseworkers get a signed privacy release.",
-      ],
-      notes: [
-        { at: 2, t: "No disclosure without consent" },
-        { at: 5, t: "A House or a committee, not one Member" },
+      id: 'casework',
+      title: 'Know why casework needs consent',
+      p: 'privacy-552a',
+      look: 'A constituent asks for help with an agency. Find out why you need their signature.',
+      stops: [
+        {
+          at: [2, 2], t: 'Agencies can’t share records',
+          says: 'Not without the person’s {written request} or {prior written consent}, unless an exception fits.',
+        },
+        {
+          at: [5, 5], t: 'Congress is an exception. One Member isn’t.',
+          says: 'It covers a chamber, or a committee working within its jurisdiction. An office helping one constituent is neither, so caseworkers get a signed privacy release.',
+          change: '“To any Member of Congress” would make the form unnecessary.',
+        },
       ],
       check: 'pf.c4',
     },
     {
-      id: "frank", title: "Read the limits on official mail", p: "hrule-xxiv", hl: [2, 4, 6, 7, 8],
-      body: [
-        "Members send official mail under the frank. House Rule XXIV bars unofficial office accounts and sets rules for mass mailings: more than 500 substantially identical pieces in a session.",
-        "A mass mailing needs an advisory opinion first, cannot go outside the district, and cannot be franked in the 60 days before an election in which the Member is a candidate. Replies to constituents who wrote in are not mass mailings.",
-      ],
-      notes: [
-        { at: 2, t: "No unofficial office accounts" },
-        { at: 4, t: "Get an advisory opinion first" },
-        { at: 6, t: "Stay inside the district" },
-        { at: 7, t: "Pre-election blackout" },
-        { at: 8, t: "Over 500 identical pieces" },
-        { at: 9, t: "Replies don’t count" },
+      id: 'frank',
+      title: 'Read the limits on official mail',
+      p: 'hrule-xxiv',
+      look: 'Members can mail for free. These are the limits.',
+      stops: [
+        {
+          at: [2, 2], t: 'No side accounts',
+          says: 'Official work can’t be paid for from an unofficial fund.',
+        },
+        {
+          at: [4, 4], t: 'Ask before a mass mailing',
+          says: 'The Commission gives an opinion before it goes out.',
+        },
+        {
+          at: [6, 6], t: 'Only your own district',
+          says: 'A mass mailing can’t go outside it.',
+        },
+        {
+          at: [7, 7], t: 'Not right before an election',
+          says: 'The law it cites blocks free mass mail for the 60 days before an election the Member is running in.',
+        },
+        {
+          at: [8, 8], t: 'What a mass mailing is',
+          says: 'More than 500 nearly identical pieces in a session.',
+        },
+        {
+          at: [9, 9], t: 'Answering mail doesn’t count',
+          says: 'A reply to someone who wrote in isn’t a mass mailing.',
+        },
       ],
       check: 'pf.c5',
     },
     {
-      id: "offices", title: "Tell personal, committee, and leadership staff apart", p: "crs-roles", hl: [4],
-      body: [
-        "Staff work in a Member’s personal office, for a committee, or for a leadership office. Committee staff serve the committee, usually split between majority and minority, not one Member’s district.",
-        "Senate offices have no statutory headcount cap like the House’s. Senators pay staff from an office account whose size depends partly on state population.",
-      ],
-      notes: [
-        { at: 4, t: "Three places staff work" },
+      id: 'offices',
+      title: 'Tell personal, committee, and leadership staff apart',
+      p: 'crs-roles',
+      look: 'The same person could work in three very different places. Find them.',
+      stops: [
+        {
+          at: [4, 4], t: 'Personal, committee, leadership',
+          says: 'Committee staff work for the committee, usually split between majority and minority. They don’t serve one Member’s district.',
+          more: 'Senate offices have no legal limit on headcount like the House’s. Senators pay staff from an account whose size depends partly on their state’s population.',
+        },
       ],
       check: 'pf.c6',
     },

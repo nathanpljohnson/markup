@@ -20,7 +20,7 @@ export const m2: Module = {
       id: 'levels',
       title: 'The six levels below a section',
       p: 'tid-secs-3-4',
-      body: ['Look at the label that starts each line. It tells you how deep you are.'],
+      look: 'Look at the label that starts each line. It tells you how deep you are.',
       stops: [
         {
           at: [1, 2], t: 'Lowercase letter: subsection',
@@ -47,7 +47,7 @@ export const m2: Module = {
       id: 'connectors',
       title: 'Which list does "and" belong to?',
       p: 'tid-secs-3-4',
-      body: ['Find the “and” or “or” at the end of a line. Then find the list it joins.'],
+      look: 'Find the “and” or “or” at the end of a line. Then find the list it joins.',
       stops: [
         {
           at: [6, 7], t: 'This “and” joins (I) and (II)',
@@ -66,7 +66,7 @@ export const m2: Module = {
       id: 'cite',
       title: 'Pinpoint citations',
       p: 'tid-secs-3-4',
-      body: ['Read a citation left to right and you walk down the page, one label at a time.'],
+      look: 'Read a citation left to right and you walk down the page, one label at a time.',
       stops: [
         {
           at: [9, 10], t: 'Stack the labels',
@@ -83,7 +83,7 @@ export const m2: Module = {
       id: 'xref',
       title: 'Resolving short cross-references',
       p: 'tid-secs-3-4',
-      body: ['When the text points somewhere else, work out where first. Then tap the reference to check.'],
+      look: 'When the text points somewhere else, work out where first. Then tap the reference to check.',
       stops: [
         {
           at: [14, 14], t: '“Paragraph (1)(A)”',
@@ -107,7 +107,7 @@ export const m2: Module = {
       id: 'above',
       title: 'Above the section, and odd enumerators',
       p: 'tid-secs-3-4',
-      body: ['Some text sits outside the (a), (1), (A) ladder. Check how far it reaches.'],
+      look: 'Some text sits outside the (a), (1), (A) ladder. Check how far it reaches.',
       stops: [
         {
           at: [28, 29], t: 'Divisions and titles sit above sections',
@@ -131,7 +131,7 @@ export const m2: Module = {
       id: 'flush',
       title: 'Flush language after a list',
       p: 'tid-secs-3-4',
-      body: ['Look past the last item of a list. Does any text go back to the outer margin?'],
+      look: 'Look past the last item of a list. Does any text go back to the outer margin?',
       stops: [
         {
           at: [37, 42], t: 'This list just ends',

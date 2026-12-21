@@ -28,8 +28,10 @@ async (page) => {
   assert(modules.length === 1 && /\/m0-/.test(modules[0]), 'Opening Section 0 should load only its content')
 
   await page.getByRole('button', { name: 'Start the lesson' }).click()
-  await page.getByRole('button', { name: 'Check yourself' }).click()
-  const heading = page.locator('.qask h1')
+  const check = page.getByRole('button', { name: 'Check yourself' })
+  for (let i = 0; i < 20 && !(await check.count()); i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
+  await check.click()
+  const heading = page.locator('.qask').locator('h1, h2').first()
   await heading.waitFor()
   assert(await heading.evaluate((node) => document.activeElement === node), 'Question must receive focus')
   await page.locator('.opts button').first().focus()
@@ -38,7 +40,7 @@ async (page) => {
   await page.getByRole('button', { name: 'Check, I’m guessing'.replace('’', "'") }).focus()
   await page.keyboard.press('Enter')
   await page.getByRole('button', { name: 'Continue', exact: true }).click()
-  await page.getByText('Idea 2 of 6').waitFor()
+  await page.getByRole('heading', { name: 'Bill, Act, Public Law, Statutes at Large' }).waitFor()
 
   await page.evaluate(() => { window.confirm = () => true })
   await page.getByRole('button', { name: 'Drill', exact: true }).click()

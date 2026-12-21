@@ -16,82 +16,152 @@ export const pb: Module = {
   ],
   concepts: [
     {
-      id: "houseref", title: "Read the House referral rule", p: "hrule-xii-ref", hl: [2, 3, 5, 6, 9],
-      body: [
-        "House Rule XII has the Speaker refer each bill so that every committee with jurisdiction over a provision can consider it. One committee is named primary.",
-        "Others can get the bill at the start or in sequence after the primary committee reports, usually with a time limit. The Parliamentarian makes the day-to-day calls for the Speaker.",
-      ],
-      notes: [
-        { at: 2, t: "The Speaker refers" },
-        { at: 3, t: "Every committee with a piece" },
-        { at: 5, t: "One primary committee" },
-        { at: 6, t: "Additional: initial or sequential" },
-        { at: 7, t: "Split referrals: rare today" },
-        { at: 9, t: "Time limits", b: "Always set on a sequential referral." },
+      id: 'houseref',
+      title: 'Read the House referral rule',
+      p: 'hrule-xii-ref',
+      look: 'Find who sends out the bill and how many committees can get it.',
+      stops: [
+        {
+          at: [2, 2], t: 'The Speaker refers',
+          says: 'In practice the Parliamentarian makes the day-to-day calls for the Speaker.',
+        },
+        {
+          at: [3, 3], t: 'Everyone with a piece gets a look',
+          says: 'Each committee considers the parts within its own subject.',
+        },
+        {
+          at: [5, 5], t: 'One committee is primary',
+          says: 'The exception, {extraordinary circumstances}, allows more than one.',
+        },
+        {
+          at: [6, 6], t: 'Others join, now or later',
+          says: '{in sequence} can mean at introduction or after the primary committee reports.',
+        },
+        {
+          at: [7, 7], t: 'Splitting a bill',
+          says: 'The rule allows it. It’s rare today.',
+        },
+        {
+          at: [9, 9], t: 'A time limit',
+          says: '{may} makes it optional in the rule. In practice, a sequential referral always gets one.',
+        },
       ],
       check: 'pb.c1',
     },
     {
-      id: "housejuris", title: "Map a topic to a House committee", p: "hrule-x-juris", hl: [5, 6, 9, 12, 13, 14],
-      body: [
-        "House Rule X, clause 1 lists each committee’s subjects in broad terms. AI bills often touch several: consumer protection and commerce go to Energy and Commerce, NIST and NSF to Science, copyright to Judiciary.",
-        "Because the categories are broad, one bill can reach several committees, each for its own provisions.",
-      ],
-      notes: [
-        { at: 2, t: "Subjects decide referral" },
-        { at: 5, t: "Consumer protection: E&C" },
-        { at: 9, t: "Copyright: Judiciary" },
-        { at: 12, t: "NIST: Science" },
-        { at: 14, t: "Research: Science" },
+      id: 'housejuris',
+      title: 'Map a topic to a House committee',
+      p: 'hrule-x-juris',
+      look: 'An AI bill lands on the Speaker’s desk. Which of these committees gets it?',
+      stops: [
+        {
+          at: [2, 2], t: 'Subjects decide',
+          says: 'A bill goes to the committees whose listed subjects it touches.',
+        },
+        {
+          at: [5, 6], t: 'Energy and Commerce',
+          says: 'Consumer protection and commerce in general.',
+        },
+        {
+          at: [9, 9], t: 'Judiciary',
+          says: 'Copyright and patents.',
+        },
+        {
+          at: [12, 14], t: 'Science, Space, and Technology',
+          says: 'NIST, NSF, and research.',
+          more: 'The subjects are broad, so one bill can reach several committees, each for its own provisions.',
+        },
       ],
       check: 'pb.c2',
     },
     {
-      id: "senateref", title: "Read the Senate referral rule", p: "srule-xvii", hl: [2, 4, 8, 9],
-      body: [
-        "The Senate sends a bill to the one committee whose subject predominates, usually the subject the bill covers at greatest length. A bill with revenue provisions goes to Finance.",
-        "Joint or sequential referral is rare and normally done by unanimous consent. Rule XVII also allows a joint motion of both leaders, though CRS found none has ever been made.",
-      ],
-      notes: [
-        { at: 2, t: "The predominant subject wins" },
-        { at: 4, t: "Both leaders must move" },
-        { at: 8, t: "Consumer products: Commerce" },
-        { at: 9, t: "Technology R&D: Commerce" },
+      id: 'senateref',
+      title: 'Read the Senate referral rule',
+      p: 'srule-xvii',
+      look: 'The Senate usually picks one committee. Find the word that decides which.',
+      stops: [
+        {
+          at: [2, 2], t: 'The subject that {predominates}',
+          says: 'Usually the one the bill covers at greatest length. A bill with revenue provisions goes to Finance.',
+          change: '“Each committee with jurisdiction” would work like the House, with several committees on one bill.',
+        },
+        {
+          at: [4, 4], t: 'Two committees: the rare way',
+          says: 'Both leaders have to move it together. CRS found no such motion has ever been made. When it happens, it’s normally by unanimous consent.',
+        },
+        {
+          at: [7, 10], t: 'What Commerce covers',
+          says: 'Consumer products, technology research, and standards. Many AI bills land here.',
+        },
       ],
       check: 'pb.c3',
     },
     {
-      id: "record", title: "Read a referral entry", p: "ref-record", hl: [2, 3, 5, 6],
-      body: [
-        "The Congressional Record prints each referral. In the House, the first committee named is primary and later ones are “in addition,” each for its own provisions.",
-        "A Senate entry names one committee. A tax provision sends a bill to Finance even when its main topic is something else.",
-      ],
-      notes: [
-        { at: 2, t: "Primary, then additional" },
-        { at: 3, t: "A single referral" },
-        { at: 5, t: "Agency operations: HSGAC" },
-        { at: 6, t: "A tax credit: Finance" },
+      id: 'record',
+      title: 'Read a referral entry',
+      p: 'ref-record',
+      look: 'Read each entry for the committee, and for the words that connect a second one.',
+      stops: [
+        {
+          at: [2, 2], t: 'Two House committees',
+          says: 'Energy and Commerce comes first, so it’s primary. {in addition to} brings in Science for its own provisions.',
+        },
+        {
+          at: [3, 3], t: 'One is enough',
+          says: 'A Defense program goes to Armed Services alone.',
+        },
+        {
+          at: [5, 5], t: 'How agencies use AI',
+          says: 'In the Senate, that’s Homeland Security and Governmental Affairs.',
+        },
+        {
+          at: [6, 6], t: 'A tax credit goes to Finance',
+          says: 'The bill is about AI safety, but it amends the tax code, and that decides it.',
+        },
       ],
       check: 'pb.c4',
     },
     {
-      id: "sponsors", title: "Know the rules for sponsors and cosponsors", p: "hrule-xii-spons", hl: [1, 2, 4],
-      body: [
-        "A bill has one sponsor and any number of cosponsors. House cosponsors can be added until the last committee reports or is discharged. A House bill also needs a constitutional authority statement.",
-        "In the Senate, cosponsors are added by unanimous consent, and a bill handed to the clerk cannot be withdrawn. Cosponsoring signals support. It is not a vote.",
-      ],
-      notes: [
-        { at: 1, t: "Add cosponsors until committees finish" },
-        { at: 2, t: "Removal: floor demand or consent", b: "The sponsor’s own name cannot be removed." },
-        { at: 4, t: "Constitutional authority statement" },
+      id: 'sponsors',
+      title: 'Know the rules for sponsors and cosponsors',
+      p: 'hrule-xii-spons',
+      look: 'One sponsor, any number of cosponsors. Find how names get on and off.',
+      stops: [
+        {
+          at: [1, 1], t: 'Adding a name',
+          says: 'It can happen until the last committee reports the bill or is discharged.',
+        },
+        {
+          at: [2, 2], t: 'Taking a name off',
+          says: 'The cosponsor asks on the floor, or the sponsor gets unanimous consent. The sponsor’s own name can’t come off.',
+        },
+        {
+          at: [4, 4], t: 'The House wants a reason',
+          says: 'Every House bill needs a statement of which constitutional power it uses.',
+          more: 'Cosponsoring signals support. It isn’t a vote. The Senate does it differently: cosponsors are added by unanimous consent, and a bill can’t be withdrawn once it’s handed to the clerk.',
+        },
       ],
       check: 'pb.c5',
     },
     {
-      id: "beyond", title: "Know what else shapes referral",
-      body: [
-        "Past referrals set precedents, and some committees sign memoranda of understanding about shared subjects. Neither can override Rule X.",
-        "In the Senate, an objection to a bill’s second reading places it on the calendar without going to committee (Rule XIV). Select committees without legislative jurisdiction, like the House China committee, cannot report bills.",
+      id: 'beyond',
+      title: 'Know what else shapes referral',
+      p: 'srule-xiv',
+      look: 'A Senate bill can skip committee entirely. Find the line that lets it.',
+      stops: [
+        {
+          at: [2, 2], t: 'Three readings',
+          says: 'Every bill needs them before it can pass.',
+        },
+        {
+          at: [3, 3], t: 'Two readings, then a committee',
+          says: 'Referral comes after the second.',
+        },
+        {
+          at: [4, 4], t: 'Object, and it goes on the calendar',
+          says: 'A Senator objects {to further proceeding}, and the bill waits for the floor instead of going to a committee.',
+          more: 'Referral isn’t only a matter of rules. Past referrals set precedents, and some committees sign memoranda of understanding about shared subjects, though neither can override House Rule X. And select committees with no legislative jurisdiction, like the House China committee, can’t report bills.',
+        },
       ],
       check: 'pb.c6',
     },

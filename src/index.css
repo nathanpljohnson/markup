@@ -1203,8 +1203,12 @@ h2 {
   background: var(--p2);
   border-top: 1px solid var(--line);
 }
-.crumbs ol {
+.crumbs ol:not([hidden]) {
   display: flex;
+}
+.crumbs .to-act {
+  flex: none;
+  margin-left: auto;
 }
 .crumbs li + li::before {
   content: '›';
@@ -1288,12 +1292,18 @@ h2 {
   border: 1px solid var(--line);
   border-top: 0;
 }
+.reader .page-head p,
 .reader .lines li {
   scroll-margin-top: calc(var(--rhead) + 11vh);
   transition: background 0.2s;
 }
 .rbill .can-go {
   cursor: pointer;
+}
+.rbill .page-head .lit {
+  margin-inline: -12px;
+  padding-inline: 12px;
+  box-shadow: inset 4px 0 var(--mag);
 }
 .rbill .lit {
   background: var(--mags);
@@ -2850,6 +2860,7 @@ a.unit.is-next:hover {
     overflow: auto;
     border: 0;
   }
+  .reader .rbill .page-head p,
   .reader .rbill .lines li {
     scroll-margin-top: 14px;
   }
@@ -2905,7 +2916,7 @@ a.unit.is-next:hover {
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .crumbs > p {
+  .crumbs ol:not([hidden]) + p {
     display: none;
   }
   .rside .note {

@@ -8,92 +8,173 @@ export const m13: Module = {
   objectives: ["Read an account paragraph and its provisos", "Tell one-year, multi-year, and no-year money apart", "Read earmarks, caps, floors, and designations", "Apply transfer and reprogramming limits", "Read limitation riders and rescissions", "Read a continuing resolution"],
   concepts: [
     {
-      id: "accounts", title: "Read an account paragraph and its provisos", p: "nist-strs", hl: [2, 4, 5, 6],
-      body: [
-        "Appropriations Acts fund accounts, not sections. Each account has a heading and one unnumbered paragraph that opens {For necessary expenses of …} and states a lump sum. Provisos ({Provided, That} … {Provided further, That}) then attach conditions to that sum.",
-        "A heading flag such as {(including transfer of funds)} warns that the paragraph moves money. A table in the explanatory statement becomes binding when the text points to it, as line 5 does.",
+      id: 'accounts',
+      title: 'Read an account paragraph and its provisos',
+      p: 'nist-strs',
+      look: 'Appropriations Acts fund accounts, not sections. Find where this account starts and stops.',
+      stops: [
+        {
+          at: [2, 2], t: 'The account’s name',
+          says: 'Scientific and Technical Research and Services. Each account is one heading and one unnumbered paragraph.',
+        },
+        {
+          at: [3, 3], t: 'A warning flag',
+          says: '{(including transfer of funds)} tells you some of the money can move.',
+        },
+        {
+          at: [4, 4], t: 'The lump sum',
+          says: '{For necessary expenses of} opens nearly every account. Here it’s $1.08 billion, available until spent.',
+        },
+        {
+          at: [5, 5], t: 'Provisos attach strings',
+          says: '{Provided, That} starts a condition on the money above. This one points to a table in the explanatory statement.',
+          why: 'Pointing to the table makes its projects and amounts binding, even though the table isn’t printed here.',
+        },
+        {
+          at: [6, 6], t: 'And more strings',
+          says: '{Provided further, That}: the project money can’t be moved to anything else.',
+        },
+        {
+          at: [9, 9], t: 'A new account',
+          says: 'A new heading means new money and new rules. The conditions above don’t carry over.',
+        },
       ],
-      notes: [
-        { at: 2, t: "The account heading" },
-        { at: 3, t: "Heading flag: a transfer below" },
-        { at: 4, t: "The lump sum for the account" },
-        { at: 5, t: "Incorporates the earmark table", b: "The amounts in the table bind because the text adopts them." },
-        { at: 6, t: "Earmarked money may not move" },
-        { at: 9, t: "A new account starts here" },
-      ],
-      check: "m13.c1",
+      check: 'm13.c1',
     },
     {
-      id: "availability", title: "Tell one-year, multi-year, and no-year money apart", p: "nsf-availability", hl: [3, 4, 8],
-      body: [
-        "Silence means one-year money: section 502 says nothing in the Act outlasts the fiscal year unless expressly so provided. {To remain available until September 30, 2025} makes money multi-year. {Until expended} makes it no-year.",
-        "Availability limits new obligations. After it ends, the account expires but can still pay and adjust existing obligations for five more years before it closes.",
+      id: 'availability',
+      title: 'Tell one-year, multi-year, and no-year money apart',
+      p: 'nsf-availability',
+      look: 'Find how long each amount lasts. If a line doesn’t say, look at section 502.',
+      stops: [
+        {
+          at: [3, 3], t: 'Two years',
+          says: '{to remain available until September 30, 2025} makes it multi-year money.',
+        },
+        {
+          at: [4, 4], t: 'No end date for this part',
+          says: 'Up to $680 million for polar work lasts {until expended}. That’s no-year money.',
+        },
+        {
+          at: [5, 5], t: 'A floor inside that part',
+          says: 'At least $109 million of it goes to Antarctic logistics.',
+        },
+        {
+          at: [6, 6], t: 'Extra money can come in',
+          says: 'Certain receipts may be added to the account.',
+        },
+        {
+          at: [8, 8], t: 'The default is one year',
+          says: 'Anything the Act doesn’t expressly extend ends with the fiscal year. After that the agency can’t make new commitments. It can still pay old ones for five more years, and then the account closes.',
+        },
       ],
-      notes: [
-        { at: 3, t: "Two-year money (FY2024 and FY2025)" },
-        { at: 4, t: "A no-year slice inside the account" },
-        { at: 5, t: "A floor inside the slice" },
-        { at: 6, t: "Receipts may be credited here" },
-        { at: 8, t: "The default: one fiscal year", b: "Anything not expressly extended lapses for new obligations on September 30." },
-      ],
-      check: "m13.c2",
+      check: 'm13.c2',
     },
     {
-      id: "earmarks", title: "Read earmarks, caps, floors, and designations", p: "ita-ops", hl: [3, 4, 5, 6],
-      body: [
-        "{Of which $X} carves a part out of the lump sum. [c:Not to exceed] sets a ceiling; [c:not less than] sets a floor. Each applies only to the amount it names.",
-        "An emergency designation under the Balanced Budget Act keeps an amount from counting against the discretionary spending caps. Fee language can let an agency keep collections that would otherwise go to the Treasury.",
+      id: 'earmarks',
+      title: 'Read earmarks, caps, floors, and designations',
+      p: 'ita-ops',
+      look: 'Pick out the caps, the floors, and one amount that follows different rules.',
+      stops: [
+        {
+          at: [3, 3], t: 'A cap, a total, and a slice',
+          says: '{not to exceed} is a ceiling. {of which} carves a piece out: $85 million lasts until September 30, 2025. The rest is one-year money by default.',
+        },
+        {
+          at: [4, 4], t: 'Emergency money',
+          says: 'The designation keeps this $50 million from counting against the spending caps.',
+        },
+        {
+          at: [5, 5], t: 'Paid for by fees',
+          says: 'The agency keeps $12 million in fees. {notwithstanding section 3302} is needed because collections normally go to the Treasury.',
+        },
+        {
+          at: [6, 6], t: 'A floor',
+          says: '{not less than} $16.4 million for this one job. It limits only the amount it names.',
+        },
       ],
-      notes: [
-        { at: 3, t: "Lump sum; $85M of it is two-year", b: "The rest is one-year money by default." },
-        { at: 4, t: "Emergency designation", b: "This amount adjusts the spending caps instead of counting against them." },
-        { at: 5, t: "Part of the sum comes from fees" },
-        { at: 6, t: "A floor for China enforcement" },
-      ],
-      check: "m13.c3",
+      check: 'm13.c3',
     },
     {
-      id: "transfers", title: "Apply transfer and reprogramming limits", p: "cjs-transfer", hl: [1, 10, 12],
-      body: [
-        "A transfer moves money between accounts and needs authority in law. Section 103 allows up to 5 percent out of any Commerce account, but no account may grow by more than 10 percent.",
-        "A reprogramming moves money within an account. Section 505 lists the kinds that need 15 days’ advance notice to both Appropriations Committees. Transfers under section 103 must follow the same notice rule.",
+      id: 'transfers',
+      title: 'Apply transfer and reprogramming limits',
+      p: 'cjs-transfer',
+      look: 'Two ways to move money, with two sets of limits.',
+      stops: [
+        {
+          at: [1, 1], t: 'Between accounts: a **transfer**',
+          says: 'It needs authority in law, and this is it. Up to 5 percent can leave an account, but no account can grow by more than 10 percent. Every transfer also has to follow section 505.',
+        },
+        {
+          at: [3, 3], t: 'Within an account: a **reprogramming**',
+          says: 'The rule covers this Act’s money, leftover money from earlier Acts, and fees.',
+        },
+        {
+          at: [4, 9], t: 'Six kinds of moves',
+          says: 'New programs, killed programs, moved offices, and more. Any one of them triggers the rule.',
+        },
+        {
+          at: [10, 10], t: 'The size test',
+          says: 'More than $500,000 or 10 percent, {whichever is less}.',
+          change: '“Whichever is greater” would let large programs move far more without telling anyone.',
+        },
+        {
+          at: [12, 12], t: 'Tell Congress first',
+          says: 'Both Appropriations Committees need notice 15 days ahead. This line applies to the whole list, (1) through (8).',
+        },
       ],
-      notes: [
-        { at: 1, t: "5 percent out; 10 percent in", b: "And every transfer goes through the section 505 notice." },
-        { at: 3, t: "Covers this Act, prior Acts, and fees" },
-        { at: 4, t: "New starts need notice" },
-        { at: 10, t: "The lesser of $500,000 or 10 percent" },
-        { at: 12, t: "Notice, 15 days ahead" },
-      ],
-      check: "m13.c4",
+      check: 'm13.c4',
     },
     {
-      id: "limits", title: "Read limitation riders and rescissions", p: "approps-limits", hl: [1, 3, 5],
-      body: [
-        "A limitation rider ({None of the funds provided by this Act}) blocks spending of that Act’s money. It does not repeal the underlying law, and it lasts only as long as that money does, usually one fiscal year.",
-        "A rescission cancels budget authority already provided. Read where the money comes from ({unobligated balances from prior year appropriations}) and what is protected.",
+      id: 'limits',
+      title: 'Read limitation riders and rescissions',
+      p: 'approps-limits',
+      look: 'Two of these stop spending. The third takes money back.',
+      stops: [
+        {
+          at: [1, 1], t: 'A limitation rider',
+          says: '{No part of any appropriation contained in this Act} blocks one use of this Act’s money. The underlying law stays as it was.',
+        },
+        {
+          at: [3, 3], t: 'A rider with an exception',
+          says: '{None of the funds provided by this Act} is the usual opening. A rider lasts only as long as the money does, usually one year.',
+        },
+        {
+          at: [5, 5], t: 'A rescission',
+          says: '{are hereby rescinded} cancels $7 million provided in earlier years and never committed. Money designated as emergency is protected.',
+        },
       ],
-      notes: [
-        { at: 1, t: "Bars one use of this Act’s money" },
-        { at: 3, t: "A rider with an exception" },
-        { at: 5, t: "Cancels $7M of old, unused money", b: "Emergency-designated money is protected." },
-      ],
-      check: "m13.c5",
+      check: 'm13.c5',
     },
     {
-      id: "cr", title: "Read a continuing resolution", p: "cr-practice", hl: [1, 2, 3, 7],
-      body: [
-        "A continuing resolution funds agencies [c:at a rate for operations as provided in] last year’s Act. It bars new starts, runs {until whichever of the following first occurs}, and makes exceptions called anomalies that begin {Notwithstanding section 101}.",
-        "A CR provides money at last year’s rate for the CR’s period, not a full year’s amount at once.",
+      id: 'cr',
+      title: 'Read a continuing resolution',
+      p: 'cr-practice',
+      look: 'This is a **continuing resolution**, or CR. Find the rate, the end date, and the exception.',
+      stops: [
+        {
+          at: [1, 1], t: 'Last year’s rate',
+          says: 'Agencies keep going {at a rate for operations as provided in} last year’s Act. That’s a rate for the time the CR runs, not a full year’s money at once.',
+        },
+        {
+          at: [2, 2], t: 'No new starts',
+          says: 'If it wasn’t funded in 2026, it can’t begin now.',
+        },
+        {
+          at: [3, 5], t: 'Three ways it ends',
+          says: '{whichever of the following first occurs}: a full-year bill that funds the project, one that leaves it out, or the date below.',
+        },
+        {
+          at: [6, 6], t: 'The fallback date',
+          says: 'December 18, 2026, if nothing else happens first.',
+        },
+        {
+          at: [7, 7], t: 'An anomaly',
+          says: '{Notwithstanding section 101} gives one NIST account its own rate.',
+          change: 'Without this section, that account would run at last year’s rate like everything else.',
+        },
       ],
-      notes: [
-        { at: 1, t: "Funding at last year’s rate" },
-        { at: 2, t: "No new starts" },
-        { at: 3, t: "Ends at the first trigger" },
-        { at: 6, t: "The fallback end date" },
-        { at: 7, t: "An anomaly overrides the rate" },
-      ],
-      check: "m13.c6",
+      check: 'm13.c6',
     },
   ],
   drill: ["m13.d1", "m13.d2", "m13.d3", "m13.d4", "m13.d5", "m13.d6", "m13.d7", "m13.d8", "m13.d9", "m13.d10", "m13.d11", "m13.d12", "m13.d13", "m13.d14", "m13.d15", "m13.d16", "m13.d17", "m13.d18"],

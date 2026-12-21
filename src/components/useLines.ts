@@ -39,9 +39,9 @@ export function useMeasure<T>(box: RefObject<HTMLElement | null>, read: (el: HTM
 }
 
 // Where a line's first row sits, measured from the top of `el`.
-export function lineY(el: HTMLElement, n: number) {
-  const ln = el.querySelector(`[data-line="${n}"] .ln`)
-  if (!ln) return null
-  const r = ln.getBoundingClientRect()
-  return Math.round(r.top + r.height / 2 - el.getBoundingClientRect().top)
+export function lineY(el: HTMLElement, n: number | string) {
+  const line = el.querySelector(`[data-line="${n}"]`)
+  if (!line) return null
+  const r = (line.querySelector('.ln') ?? line).getBoundingClientRect()
+  return Math.round(r.top + Math.min(r.height, 34) / 2 - el.getBoundingClientRect().top)
 }

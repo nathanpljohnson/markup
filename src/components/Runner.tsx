@@ -7,7 +7,6 @@ import { loadUnit, sectionLink, shuffled, unitOf, type UnitContent } from '../co
 import { OUTLINE } from '../content/outline'
 import contentIndex from '../../generated/index.json'
 import { BillPage } from './BillPage'
-import { Lesson } from './Lesson'
 import { ActRead, Walk, type Spot } from './Walk'
 import { SourceLink } from './SourceLink'
 import { QuestionCard } from './QuestionCard'
@@ -123,19 +122,6 @@ export function Runner({ units, go, idea, act, resumeOnOpen }: { units: UnitCont
     } finally {
       setLoading(false)
     }
-  }
-
-  function advanceLesson() {
-    if (reading !== undefined) {
-      if (ci + 1 < m.concepts.length) setReading(ci + 1)
-      else setReading(undefined)
-    } else if (ci + 1 < m.concepts.length) {
-      save({ checking: false, ci: ci + 1 })
-    } else {
-      updateModule(m.id, { lessonDone: true })
-      save({ phase: 'done', last: 'lesson', checking: false })
-    }
-    window.scrollTo(0, 0)
   }
 
   function answered(r: Result) {
@@ -337,7 +323,7 @@ export function Runner({ units, go, idea, act, resumeOnOpen }: { units: UnitCont
 
       {phase === 'act' && <ActRead m={m} passages={PASSAGES} line={act ?? 1} go={go} />}
 
-      {phase === 'lesson' && m.reader && (
+      {phase === 'lesson' && (
         <Walk
           m={m}
           passages={PASSAGES}
@@ -358,66 +344,6 @@ export function Runner({ units, go, idea, act, resumeOnOpen }: { units: UnitCont
           onLeave={() => { setReading(undefined); setOpened(session.phase === 'done') }}
         />
       )}
-
-      {phase === 'lesson' && !m.reader &&
-        (checking ? (
-          <main className="assessment">
-            <QuestionCard
-              key={m.concepts[ci].check}
-              q={QUESTIONS[m.concepts[ci].check]}
-              passage={PASSAGES[QUESTIONS[m.concepts[ci].check].p ?? '']}
-              persist={{ owner: m.id, key: `${session.run}-${m.concepts[ci].check}` }}
-              annot="full"
-              label={`Check · idea ${ci + 1} of ${m.concepts.length}`}
-              onDone={advanceLesson}
-              onSkip={advanceLesson}
-            />
-          </main>
-        ) : (
-          <>
-            <main className="fill lesson-wrap">
-              <Lesson key={m.concepts[ci].id} c={m.concepts[ci]} passage={PASSAGES[m.concepts[ci].p ?? '']} />
-            </main>
-            <Bar
-              left={
-                <div className="ideas">
-                  <Cells at={ci} total={m.concepts.length} label="Lesson progress" />
-                  <span>
-                    Idea {ci + 1} of {m.concepts.length}
-                  </span>
-                </div>
-              }
-            >
-              {ci > 0 && (
-                <button
-                  type="button"
-                  className="btn dark big"
-                  onClick={() => {
-                    if (reading !== undefined) setReading(ci - 1)
-                    else save({ ci: ci - 1 })
-                    window.scrollTo(0, 0)
-                  }}
-                >
-                  Back
-                </button>
-              )}
-              {reading !== undefined && <button type="button" className="btn dark big" onClick={() => { setReading(undefined); setOpened(session.phase === 'done') }}>{session.phase === 'done' ? 'Back to results' : 'Back to section'}</button>}
-              <button type="button" className="btn dark big" onClick={advanceLesson}>
-                {reading !== undefined ? 'Next idea' : 'Skip check'}
-              </button>
-              {reading === undefined && <button
-                type="button"
-                className="btn hot big"
-                onClick={() => {
-                  save({ checking: true })
-                  window.scrollTo(0, 0)
-                }}
-              >
-                Check yourself
-              </button>}
-            </Bar>
-          </>
-        ))}
 
       {phase === 'done' && last === 'lesson' && (
         <main className="fill drilled">

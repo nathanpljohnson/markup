@@ -33,7 +33,7 @@ function NoteCard({ s, passages }: { s: Stop; passages: Passages }) {
   const unit = units.find((item) => item.id === id)
   return (
     <article className="note">
-      <p className="note-line">{s.at[0] === s.at[1] ? `Line ${s.at[0]}` : `Lines ${s.at[0]}–${s.at[1]}`}</p>
+      <p className="note-line">{s.head ? 'Header' : s.at[0] === s.at[1] ? `Line ${s.at[0]}` : `Lines ${s.at[0]}–${s.at[1]}`}</p>
       <h2>{inline(s.t)}</h2>
       <p>{inline(s.says)}</p>
       {s.inset && (
@@ -51,6 +51,12 @@ function NoteCard({ s, passages }: { s: Stop; passages: Passages }) {
         <details>
           <summary>If the wording changed</summary>
           <p>{inline(s.change)}</p>
+        </details>
+      )}
+      {s.more && (
+        <details>
+          <summary>Good to know</summary>
+          <p>{inline(s.more)}</p>
         </details>
       )}
       {unit && <p className="teach"><a href={`#${s.teach?.replace('/', '/idea-')}`}>Learn this in {unit.label.replace('Sec.', 'Section')} ({unit.title}), idea {idea}</a></p>}
@@ -84,15 +90,15 @@ export function Walk({
 }) {
   const [bar, setBar] = useState<HTMLElement | null>(null)
   const prompts = useStore().prompts
-  const reader = m.reader!
-  const p = passages[reader.p]
   const c = m.concepts[spot.ci]
-  const stops = c.stops!
+  const p = passages[c.p]
+  const whole = m.reader?.p === c.p ? passages[m.reader.whole] : undefined
+  const stops = c.stops
   const si = Math.min(spot.si, stops.length - 1)
   const s = stops[si]
   const steps = m.concepts.flatMap((concept, ci) => [
-    ...concept.stops!.map((_, i) => ({ ci, si: i, checking: false })),
-    ...(reading ? [] : [{ ci, si: concept.stops!.length - 1, checking: true }]),
+    ...concept.stops.map((_, i) => ({ ci, si: i, checking: false })),
+    ...(reading ? [] : [{ ci, si: concept.stops.length - 1, checking: true }]),
   ])
   const i = steps.findIndex((x) => x.ci === spot.ci && x.si === si && x.checking === spot.checking)
   const next = () => { if (steps[i + 1]) onMove(steps[i + 1]); else onFinish() }
@@ -101,8 +107,10 @@ export function Walk({
   useArrows(back, spot.checking || toCheck || i === steps.length - 1 ? undefined : next)
 
   const q = questions[c.check]
+  // The question's text may already be on the page, in full or as part of a longer excerpt.
   const from = q.p ? p.blocks.indexOf(passages[q.p].blocks[0]) : -1
-  const shift = from < 0 ? undefined : from
+  const samePage = from >= 0 && passages[q.p!].blocks.every((block, n) => p.blocks[from + n] === block)
+  const shift = samePage ? from : undefined
   const move = (lines?: number[]) => lines?.map((n) => n + (shift ?? 0))
   const key = `${run}-${c.check}`
   const saved = prompts[m.id]?.key === key ? prompts[m.id].value : undefined
@@ -116,19 +124,21 @@ export function Walk({
   return (
     <>
       <Reader
+        key={p.id}
         p={p}
-        whole={passages[reader.whole]}
+        whole={whole ?? p}
         title={c.title}
-        look={c.body[0]}
+        look={c.look}
         at={proof ? [proof, proof] : asked ? [asked[0], asked.at(-1)!] : s.at}
+        head={!proof && !asked && s.head}
         step={`${c.id}-${si}-${spot.checking}-${proof ?? ''}`}
         lit={!spot.checking}
         hl={asked}
         draw={drawn && { right: move(drawn.right)!, wrong: move(drawn.wrong) }}
-        wholeHref={(line) => `#${m.id}/act-${line}`}
+        wholeHref={whole && ((line) => `#${m.id}/act-${line}`)}
         onLine={spot.checking ? undefined : (line) => {
-          const n = stops.findIndex((x) => line >= x.at[0] && line <= x.at[1])
-          if (n >= 0 && !(line >= s.at[0] && line <= s.at[1])) onMove({ ...spot, si: n })
+          const n = stops.findIndex((x) => !x.head && line >= x.at[0] && line <= x.at[1])
+          if (n >= 0 && !(!s.head && line >= s.at[0] && line <= s.at[1])) onMove({ ...spot, si: n })
         }}
       >
         {spot.checking && bar ? (

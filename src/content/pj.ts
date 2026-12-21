@@ -14,86 +14,154 @@ export const pj: Module = {
   ],
   concepts: [
     {
-      id: "apa", title: "Read the APA’s rulemaking steps", p: "apa-553", hl: [2, 6, 9, 10],
-      body: [
-        "Section 553 is the default: publish a notice of proposed rulemaking in the Federal Register, let interested persons comment, then publish the final rule with a concise statement of its basis and purpose. A substantive rule takes effect no sooner than 30 days after publication.",
-        "Interpretive rules, policy statements, and rules where the agency finds good cause can skip notice and comment. Agencies typically allow at least 30 days for comment, mostly on Regulations.gov (CRS IF10003).",
-      ],
-      notes: [
-        { at: 2, t: "Notice in the Federal Register" },
-        { at: 6, t: "Exceptions" },
-        { at: 8, t: "Good cause" },
-        { at: 9, t: "Comment, then basis and purpose" },
-        { at: 10, t: "30 days before effect" },
+      id: 'apa',
+      title: 'Read the APA’s rulemaking steps',
+      p: 'apa-553',
+      look: 'Four steps to make a rule. Then find who gets to skip some.',
+      stops: [
+        {
+          at: [2, 2], t: 'Step one: tell the public',
+          says: 'A notice in the Federal Register.',
+        },
+        {
+          at: [6, 7], t: 'Some rules skip this',
+          says: 'Interpretations, policy statements, and rules about the agency’s own business.',
+        },
+        {
+          at: [8, 8], t: 'So does good cause',
+          says: 'The agency has to say why, in the rule itself.',
+        },
+        {
+          at: [9, 9], t: 'Steps two and three: listen, then explain',
+          says: 'People comment, and the final rule comes with its {basis and purpose}. Agencies usually give at least 30 days, mostly on Regulations.gov (CRS IF10003).',
+        },
+        {
+          at: [10, 10], t: 'Step four: wait 30 days',
+          says: 'Then it takes effect.',
+        },
       ],
       check: 'pj.c1',
     },
     {
-      id: "rulemaking", title: "Read a proposed rule", p: "doc-fr", hl: [4, 5, 6, 9],
-      body: [
-        "Agencies usually issue a notice of proposed rulemaking, take public comment, then publish a final rule. The proposed rule shows how the agency reads the statute.",
-        "Under Executive Order 12866, OIRA in the Office of Management and Budget reviews significant rules before they are published.",
-      ],
-      notes: [
-        { at: 4, t: "Proposed, not final" },
-        { at: 5, t: "Comment deadline" },
-        { at: 6, t: "The agency’s reading of the statute" },
-        { at: 9, t: "Proposed rule text" },
+      id: 'rulemaking',
+      title: 'Read a proposed rule',
+      p: 'doc-fr',
+      look: 'An agency is about to fill in the details of a law. Look at how it reads the words.',
+      stops: [
+        {
+          at: [4, 4], t: 'Still a proposal',
+          says: 'A final rule comes after comments.',
+        },
+        {
+          at: [5, 5], t: 'Your chance to comment',
+          says: 'Until June 1, 2027.',
+        },
+        {
+          at: [6, 6], t: 'How the agency reads the law',
+          says: 'The statute says {categories of risk}. The agency says that includes cybersecurity.',
+        },
+        {
+          at: [9, 9], t: 'That reading, as a rule',
+          says: 'This is the text to comment on.',
+          more: 'Before a significant rule is published, OIRA, part of the Office of Management and Budget, reviews it, under Executive Order 12866.',
+        },
       ],
       check: 'pj.c2',
     },
     {
-      id: "major", title: "Know what makes a rule major", p: "cra-804", hl: [2, 3, 7],
-      body: [
-        "The agency’s report says whether a rule is major, but the definition turns on OIRA’s finding: an annual effect on the economy of $100 million or more, a major increase in costs or prices, or significant harm to competition, jobs, or innovation. Major rules wait at least 60 days to take effect.",
-        "The CRA covers final rules, including interim final rules, and may reach guidance documents. It does not reach orders or presidential actions (CRS IF10023).",
-      ],
-      notes: [
-        { at: 2, t: "OIRA makes the finding" },
-        { at: 3, t: "$100 million a year" },
-        { at: 7, t: "What counts as a rule" },
+      id: 'major',
+      title: 'Know what makes a rule major',
+      p: 'cra-804',
+      look: '“Major” is a legal label. Find who decides and what it takes.',
+      stops: [
+        {
+          at: [2, 2], t: 'OIRA decides',
+          says: 'The agency’s report says whether a rule is major, but it turns on what OIRA finds, in the Office of Management and Budget.',
+        },
+        {
+          at: [3, 5], t: 'Any one is enough',
+          says: '{or} joins them: $100 million a year, big price increases, or serious harm to competition or jobs.',
+          why: 'The label matters because a major rule has to wait at least 60 days.',
+        },
+        {
+          at: [7, 7], t: 'What counts as a rule',
+          says: 'It borrows a broad definition, then takes some things out. Final rules count, including interim final ones, and guidance may too. Orders and presidential actions don’t (CRS IF10023).',
+        },
       ],
       check: 'pj.c3',
     },
     {
-      id: "submit", title: "Read the CRA’s submission rule", p: "cra-801", hl: [2, 4, 7, 8],
-      body: [
-        "Before any rule can take effect, the agency must send a report to both Houses and to the Comptroller General.",
-        "A major rule cannot take effect until 60 days after the later of Congress receiving the report or the rule’s publication.",
-      ],
-      notes: [
-        { at: 2, t: "Report before effect" },
-        { at: 4, t: "Says whether it is major" },
-        { at: 7, t: "Major rules: the latest date" },
-        { at: 8, t: "60 days from the later event" },
-        { at: 11, t: "Or the rule’s own date" },
+      id: 'submit',
+      title: 'Read the CRA’s submission rule',
+      p: 'cra-801',
+      look: 'A finished rule still can’t take effect. Find what it’s waiting for.',
+      stops: [
+        {
+          at: [2, 2], t: 'A report to Congress',
+          says: 'Both chambers and GAO’s Comptroller General get one. No report, no effect.',
+        },
+        {
+          at: [4, 4], t: 'It says whether the rule is major',
+          says: 'That sets how long the wait is.',
+        },
+        {
+          at: [7, 10], t: 'Major rules wait 60 days',
+          says: 'Count from whichever is later: Congress getting the report, or the rule being published.',
+        },
+        {
+          at: [11, 11], t: 'Or longer',
+          says: 'If the rule’s own date is later than that, the rule waits for it.',
+          change: '“The earliest of” would let a major rule start sooner. {the latest of} makes it wait for all of them.',
+        },
       ],
       check: 'pj.c4',
     },
     {
-      id: "disapprove", title: "Read the CRA’s disapproval path", p: "cra-802", hl: [2, 4, 6],
-      body: [
-        "A disapproval resolution is a joint resolution, so it needs the President’s signature or a veto override. In the Senate it can be discharged by 30 Senators and debated for no more than 10 hours, so a majority can pass it.",
-        "Once disapproved, the rule cannot be reissued in substantially the same form without a new law. The House has no fast track and uses special rules. Congress has overturned 43 rules this way, 23 of them in the 119th Congress, per CRS IF10023.",
-      ],
-      notes: [
-        { at: 2, t: "60-day window to introduce" },
-        { at: 4, t: "30 Senators can discharge" },
-        { at: 6, t: "10 hours, no amendments" },
+      id: 'disapprove',
+      title: 'Read the CRA’s disapproval path',
+      p: 'cra-802',
+      look: 'Congress wants to cancel a rule. Find the shortcut in the Senate.',
+      stops: [
+        {
+          at: [2, 2], t: 'A window of 60 days',
+          says: 'Long recesses don’t count. The words of the resolution are fixed, so nobody can add to it.',
+          why: 'It’s a joint resolution, so the President has to sign it or Congress has to override a veto.',
+        },
+        {
+          at: [4, 4], t: '30 Senators can pull it out',
+          says: 'Of a committee, after 20 days.',
+        },
+        {
+          at: [6, 6], t: '10 hours, no amendments',
+          says: 'So it can’t be filibustered, and a majority can pass it.',
+          more: 'The House has no shortcut and uses a special rule. After a rule is overturned, the agency can’t issue one that’s substantially the same without a new law. Congress has done this to 43 rules, 23 of them in the 119th Congress (CRS IF10023).',
+        },
       ],
       check: 'pj.c5',
     },
     {
-      id: "lookback", title: "Read the CRA lookback", p: "cra-801d", hl: [3, 4, 8, 9],
-      body: [
-        "A rule submitted within 60 Senate session days or 60 House legislative days before a session adjourns gets a fresh review in the next session. It is treated as if published and submitted on the 15th session or legislative day.",
-        "Lookback matters most when the presidency changes hands: a new Congress can disapprove late rules, and the new President may sign (CRS IF10023). A disapproved rule is treated as though it never took effect.",
-      ],
-      notes: [
-        { at: 3, t: "60 Senate session days" },
-        { at: 4, t: "60 House legislative days" },
-        { at: 8, t: "Restart on the 15th day" },
-        { at: 13, t: "As if it never took effect" },
+      id: 'lookback',
+      title: 'Read the CRA lookback',
+      p: 'cra-801d',
+      look: 'Rules finished late in a session get a second look. Work out how late.',
+      stops: [
+        {
+          at: [2, 4], t: 'The last 60 days',
+          says: 'Counted in session days for the Senate and legislative days for the House, not calendar days.',
+        },
+        {
+          at: [5, 5], t: 'A new session, a new chance',
+          says: 'The next session gets the full review.',
+        },
+        {
+          at: [8, 9], t: 'The clock starts over on day 15',
+          says: 'The rule is treated as if it had just been published.',
+          more: 'This matters most when the presidency changes hands. A new Congress can cancel the last President’s late rules, and the new President may sign (CRS IF10023).',
+        },
+        {
+          at: [13, 13], t: 'As if it never happened',
+          says: 'A canceled rule is treated as though it {had never taken effect}.',
+        },
       ],
       check: 'pj.c6',
     },

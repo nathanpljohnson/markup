@@ -13,74 +13,127 @@ export const ph: Module = {
   ],
   concepts: [
     {
-      id: "debate", title: "Read the Senate’s debate rule", p: "srule-xix", hl: [2, 3],
-      body: [
-        "The presiding officer must recognize the first Senator who seeks the floor, and Rule XIX limits each Senator to two speeches per question per legislative day, with no limit on length. No rule lets a simple majority end debate on most questions.",
-        "By practice the majority leader is recognized first and proposes what the Senate takes up, through a motion to proceed. That motion is usually debatable, so a bill can be filibustered before it is even pending.",
-      ],
-      notes: [
-        { at: 2, t: "First to seek, first recognized", b: "Two speeches per question per day, any length." },
-        { at: 3, t: "Germane for three hours" },
+      id: 'debate',
+      title: 'Read the Senate’s debate rule',
+      p: 'srule-xix',
+      look: 'Look for a limit on how long a Senator can talk.',
+      stops: [
+        {
+          at: [2, 2], t: 'Two speeches, any length',
+          says: 'First to ask is first recognized. There’s a limit on how many times you speak, but not on how long.',
+          more: 'No rule lets a simple majority end debate on most questions. That gap is what makes a filibuster possible.',
+        },
+        {
+          at: [3, 3], t: 'Stick to the subject, for three hours',
+          says: 'After that, debate doesn’t have to be about the bill.',
+          more: 'By practice, the majority leader is recognized first and moves to take up a bill. That motion can usually be debated too, so a bill can be filibustered before the Senate even starts on it.',
+        },
       ],
       check: 'ph.c1',
     },
     {
-      id: "cloture", title: "Read the cloture rule", p: "srule-xxii", hl: [2, 3, 4],
-      body: [
-        "Cloture starts with a motion signed by 16 Senators. The vote comes one hour after the Senate meets on the second day after filing: filed Monday, voted Wednesday.",
-        "Cloture on most questions takes three-fifths of Senators duly chosen and sworn, 60 with no vacancies; changing the rules takes two-thirds of those voting. Under precedents set in 2013 and 2017, cloture on any nomination takes a simple majority.",
-      ],
-      notes: [
-        { at: 2, t: "16 signatures" },
-        { at: 3, t: "Ripens in two days" },
-        { at: 4, t: "Three-fifths, sworn", b: "Rules changes: two-thirds of those voting." },
+      id: 'cloture',
+      title: 'Read the cloture rule',
+      p: 'srule-xxii',
+      look: 'This is how the Senate ends a filibuster. Find the signatures, the wait, and the vote.',
+      stops: [
+        {
+          at: [2, 2], t: '16 signatures',
+          says: 'That starts it.',
+        },
+        {
+          at: [3, 3], t: 'A two-day wait',
+          says: '{the following calendar day but one} skips a day. File on Monday, vote on Wednesday, an hour after the Senate meets.',
+        },
+        {
+          at: [4, 4], t: 'Three-fifths of all Senators',
+          says: '{duly chosen and sworn} counts everyone in office, so it’s 60 with no vacancies. Changing the rules takes two-thirds of those voting.',
+          more: 'The text doesn’t tell you everything. Under precedents from 2013 and 2017, a simple majority can end debate on any nomination.',
+        },
       ],
       check: 'ph.c2',
     },
     {
-      id: "postcloture", title: "Know what cloture changes", p: "srule-xxii", hl: [5, 6, 7, 8],
-      body: [
-        "Once cloture is invoked, each Senator may speak a total of one hour, amendments must be germane and filed by the deadlines, and dilatory motions are out of order.",
-        "Consideration ends after at most 30 more hours, then the Senate votes. A bill can need several cloture votes: on the motion to proceed, a substitute, and the bill itself.",
-      ],
-      notes: [
-        { at: 5, t: "One hour each" },
-        { at: 6, t: "Filing deadlines", b: "First degree: 1 p.m. the day after filing. Second degree: an hour before the vote." },
-        { at: 7, t: "Germane only" },
-        { at: 8, t: "30 hours, then vote" },
+      id: 'postcloture',
+      title: 'Know what cloture changes',
+      p: 'srule-xxii',
+      look: 'Cloture passed. The Senate still isn’t done.',
+      stops: [
+        {
+          at: [5, 5], t: 'One hour each',
+          says: 'For the whole time that’s left.',
+        },
+        {
+          at: [6, 6], t: 'Amendments had to be in already',
+          says: 'First-degree amendments by 1 p.m. the day after cloture was filed. Second-degree ones an hour before the vote.',
+        },
+        {
+          at: [7, 7], t: 'And on the subject',
+          says: 'Only {germane} amendments, and no stalling motions.',
+        },
+        {
+          at: [8, 8], t: '30 hours, then a vote',
+          says: 'At most.',
+          more: 'A single bill can need several cloture votes: one to take it up, one on a substitute, and one on the bill.',
+        },
       ],
       check: 'ph.c3',
     },
     {
-      id: "consent", title: "Read a consent agreement", p: "senate-floor", hl: [2, 5],
-      body: [
-        "Most Senate business moves by unanimous consent agreements that set the amendments in order, vote thresholds, and debate time. One Senator can object, which is why holds, notices of intent to object, matter.",
-        "Senate rules do not generally require germane amendments. To control the process, the majority leader may fill the amendment tree, occupying every open slot so no one else can offer an amendment without consent.",
-      ],
-      notes: [
-        { at: 2, t: "Cloture on the motion to proceed" },
-        { at: 5, t: "Consent sets the whole path", b: "Two amendments, 60-vote thresholds, 2 hours, then passage." },
+      id: 'consent',
+      title: 'Read a consent agreement',
+      p: 'senate-floor',
+      look: 'The Senate runs on deals that everyone accepts. Read the terms of this one.',
+      stops: [
+        {
+          at: [2, 2], t: 'A cloture motion, for starters',
+          says: 'It’s only on the motion to {proceed}. The bill isn’t up yet.',
+        },
+        {
+          at: [5, 5], t: 'One agreement sets the whole path',
+          says: 'Two amendments, 60 votes for each, two hours of debate, then the final vote.',
+          more: 'It takes everyone. One objection kills it, which is why a **hold**, a notice that a Senator plans to object, matters. With no agreement, amendments don’t usually have to be about the bill, and the majority leader can block them by **filling the tree**, taking every open slot.',
+        },
       ],
       check: 'ph.c4',
     },
     {
-      id: "exchange", title: "Know the amendment exchange",
-      body: [
-        "Both chambers must pass identical text. In an amendment exchange (ping-pong), each chamber acts in turn, concurring in the other’s amendment or amending it again, until they agree.",
-        "In the Senate a House amendment is privileged, so it can be laid down without a debatable motion to proceed. In the House it usually comes up under a rule or suspension, with no minority motion to recommit.",
+      id: 'exchange',
+      title: 'Know the amendment exchange',
+      p: 'ver-pingpong',
+      look: 'The bill bounces between the chambers. Track who has to act next.',
+      stops: [
+        {
+          at: [2, 2], t: 'The Senate changes the House’s bill',
+          says: 'Now it’s the House’s turn.',
+        },
+        {
+          at: [7, 7], t: 'The House changes it back, a little',
+          says: 'Now it’s the Senate’s turn. This goes on until both agree on every word.',
+          more: 'Each chamber has a shortcut. In the Senate, a House amendment is privileged, so there’s no debate about whether to take it up. In the House, it usually comes up under a rule or suspension, and the minority gets no motion to recommit.',
+        },
       ],
       check: 'ph.c5',
     },
     {
-      id: "conference", title: "Read the conference rules", p: "srule-xxviii", hl: [2, 3, 5],
-      body: [
-        "To go to conference, the Senate uses one bundled motion to disagree, request a conference, and appoint conferees. Conferees may not add matter neither chamber passed or drop matter both agreed to.",
-        "A conference report can’t be amended; each chamber takes it or leaves it. The motion to proceed to it is not debatable, but the report itself can still be filibustered.",
-      ],
-      notes: [
-        { at: 2, t: "Proceeding: no debate" },
-        { at: 3, t: "One bundled motion" },
-        { at: 5, t: "Scope limits" },
+      id: 'conference',
+      title: 'Read the conference rules',
+      p: 'srule-xxviii',
+      look: 'A committee from both chambers writes one final text. Find what it can’t do.',
+      stops: [
+        {
+          at: [2, 2], t: 'Taking it up is quick',
+          says: 'No debate on whether to proceed. The report itself can still be filibustered.',
+        },
+        {
+          at: [3, 3], t: 'Three steps in one motion',
+          says: 'Disagree, ask for a conference, and name the conferees.',
+        },
+        {
+          at: [5, 5], t: 'They can’t add or drop',
+          says: 'Nothing new that neither chamber passed, and nothing cut that both agreed to.',
+          more: 'Nobody can amend a conference report. Each chamber takes it or leaves it.',
+        },
       ],
       check: 'ph.c6',
     },

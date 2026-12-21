@@ -8,89 +8,165 @@ export const m12: Module = {
   objectives: ["Read an authorization as a ceiling", "Recognize a direct appropriation", "Read the form of each amount", "Spot qualifiers that supply no money", "Read grant terms and cost shares", "Check fees, offsets, and multiyear totals"],
   concepts: [
     {
-      id: "authorize", title: "Read an authorization as a ceiling", p: "chips-nist-authorization", hl: [3, 4, 5],
-      body: [
-        "[v:There are authorized to be appropriated] sets a ceiling and signals a priority. It provides no money. An appropriations Act must still provide the funds, and it may provide less, or nothing.",
-        "Allocations under an authorization ({Of the amount authorized by paragraph (1)}) divide the ceiling. They are not money either.",
+      id: 'authorize',
+      title: 'Read an authorization as a ceiling',
+      p: 'chips-nist-authorization',
+      look: 'Find every dollar sign, then ask whether any money has been provided.',
+      stops: [
+        {
+          at: [1, 2], t: 'The heading tells you',
+          says: 'An **authorization**. Expect limits, not money.',
+        },
+        {
+          at: [3, 3], t: 'A ceiling of $1.55 billion',
+          says: '{authorized to be appropriated} sets a ceiling and signals a priority. An appropriations Act still has to provide the money, and it can provide less, or nothing.',
+          change: '“There is appropriated” would provide the money right here.',
+        },
+        {
+          at: [4, 5], t: 'Splitting the ceiling',
+          says: '{Of the amount authorized by paragraph (1)} divides the $1.55 billion. It adds nothing on top.',
+        },
+        {
+          at: [6, 6], t: 'A slice of a slice',
+          says: '{of which $80,000,000} sits inside the $200 million for buildings.',
+        },
       ],
-      notes: [
-        { at: 1, t: "The heading names an authorization" },
-        { at: 3, t: "A ceiling for FY2023, not funds", b: "An appropriations Act must still provide the money." },
-        { at: 4, t: "Of the amount: splits the ceiling" },
-        { at: 6, t: "Of which: a set-aside inside (B)" },
-      ],
-      check: "m12.c1",
+      check: 'm12.c1',
     },
     {
-      id: "direct", title: "Recognize a direct appropriation", p: "wireless-fund", hl: [2, 3, 4],
-      body: [
-        "[v:There is appropriated] … [c:out of amounts in the Treasury not otherwise appropriated] provides budget authority by itself. No later appropriations Act is needed. This is direct, or mandatory, spending.",
-        "Read the availability period attached to each amount. Here money for fiscal year 2022 stays available until September 30, 2031.",
+      id: 'direct',
+      title: 'Recognize a direct appropriation',
+      p: 'wireless-fund',
+      look: 'Compare this wording with “authorized to be appropriated”.',
+      stops: [
+        {
+          at: [2, 2], t: 'This is real money',
+          says: '{there is appropriated} … {out of amounts in the Treasury not otherwise appropriated} provides it on the spot. No later appropriations Act is needed. It’s called direct, or mandatory, spending.',
+        },
+        {
+          at: [3, 3], t: '$150 million, good until 2031',
+          says: 'It’s for fiscal year 2022, but it stays available until September 30, 2031.',
+        },
+        {
+          at: [4, 4], t: '$1.35 billion, good until 2032',
+          says: 'Each amount has its own end date, so read them separately.',
+        },
+        {
+          at: [6, 6], t: 'A cap on overhead',
+          says: '{not more than 5 percent} for running the programs.',
+        },
+        {
+          at: [7, 7], t: 'A floor for oversight',
+          says: '{not less than $2,000,000} a year goes to the Inspector General.',
+        },
       ],
-      notes: [
-        { at: 2, t: "There is appropriated: money now", b: "Drawn from the Treasury with no appropriations Act needed." },
-        { at: 3, t: "FY2022 money, available to 2031" },
-        { at: 4, t: "FY2023 money, available to 2032" },
-        { at: 6, t: "Not more than: an administrative cap" },
-        { at: 7, t: "Not less than: a floor for the IG" },
-      ],
-      check: "m12.c2",
+      check: 'm12.c2',
     },
     {
-      id: "caps", title: "Read the form of each amount", p: "fincen-auth", hl: [3, 4, 5, 6, 8],
-      body: [
-        "A sum {for fiscal year 2021} applies to that year. {For each of fiscal years 2023 through 2026} repeats the amount every year. [m:Such sums as may be necessary] authorizes without a dollar cap.",
-        "Availability language in an authorization signals how long Congress intends the money to last. The appropriations Act that provides the money controls.",
+      id: 'caps',
+      title: 'Read the form of each amount',
+      p: 'fincen-auth',
+      look: 'Ask how many years each amount covers.',
+      stops: [
+        {
+          at: [3, 3], t: 'A ceiling, meant to last',
+          says: '{to remain available until expended} shows how long Congress wants the money to last. The appropriations Act that provides it has the final say.',
+        },
+        {
+          at: [4, 5], t: 'One amount, one year',
+          says: '$136 million for 2021, and $60 million for 2022.',
+        },
+        {
+          at: [6, 6], t: 'One amount, every year',
+          says: '{for each of fiscal years 2023 through 2026} means $35 million in each of four years, or $140 million in all.',
+          change: '“For the period of fiscal years 2023 through 2026” would be $35 million total.',
+        },
+        {
+          at: [8, 8], t: 'No number at all',
+          says: '{such sums as may be necessary} authorizes without a dollar cap.',
+        },
       ],
-      notes: [
-        { at: 3, t: "A ceiling with intended availability" },
-        { at: 4, t: "One amount, one fiscal year" },
-        { at: 6, t: "Each of: repeats every year" },
-        { at: 8, t: "Such sums: no dollar cap" },
-      ],
-      check: "m12.c3",
+      check: 'm12.c3',
     },
     {
-      id: "qualifiers", title: "Spot qualifiers that supply no money", p: "money-terms", hl: [2, 7],
-      body: [
-        "[c:Subject to the availability of appropriations] makes a duty depend on money actually provided. [c:Using amounts otherwise made available] tells the agency to pay from funds it already has. It authorizes nothing new.",
-        "Neither phrase supplies money. Read them before treating a {shall} as a promise of new spending.",
+      id: 'qualifiers',
+      title: 'Spot qualifiers that supply no money',
+      p: 'money-terms',
+      look: 'Two phrases here sound like funding. Neither one is.',
+      stops: [
+        {
+          at: [2, 2], t: 'No money, no duty',
+          says: '{Subject to the availability of appropriations} makes the {shall} depend on money showing up. Don’t read it as a promise of new grants.',
+        },
+        {
+          at: [7, 7], t: 'Use what you have',
+          says: '{using amounts otherwise made available} tells the Director to pay from existing funds. The next sentence rules out new ones.',
+        },
+        {
+          at: [8, 8], t: 'That money is for section 5',
+          says: 'This authorization doesn’t pay for the grants in this section.',
+        },
       ],
-      notes: [
-        { at: 2, t: "The duty depends on appropriations" },
-        { at: 7, t: "Existing funds only, nothing new" },
-        { at: 8, t: "A separate ceiling for section 5" },
-      ],
-      check: "m12.c4",
+      check: 'm12.c4',
     },
     {
-      id: "grants", title: "Read grant terms and cost shares", p: "tech-hub-grants", hl: [2, 4, 5],
-      body: [
-        "Grant provisions name the selection process, who is eligible, and the cost split. A Federal share cap ({may not exceed 80 percent}) is the mirror of a matching requirement: the recipient covers the rest.",
-        "Read what may count toward the non-Federal share. Here in-kind contributions count. Federal money from other sources does not.",
+      id: 'grants',
+      title: 'Read grant terms and cost shares',
+      p: 'tech-hub-grants',
+      look: 'For any grant, find four things: how winners are picked, who can apply, how many, and who pays.',
+      stops: [
+        {
+          at: [2, 2], t: 'How and who',
+          says: 'A {competitive, merit-review process}, open to {eligible consortia}.',
+        },
+        {
+          at: [3, 3], t: 'At least 60, if possible',
+          says: '{shall seek to} is an effort, and it’s subject to appropriations. So 60 is a goal.',
+        },
+        {
+          at: [4, 4], t: 'Washington pays up to 80 percent',
+          says: '{may not exceed 80 percent} caps the **Federal share**. The consortium covers at least 20 percent. It’s a matching requirement seen from the other side.',
+        },
+        {
+          at: [5, 5], t: 'What counts as your share',
+          says: 'In-kind contributions count. Federal money from other sources doesn’t.',
+        },
+        {
+          at: [6, 7], t: 'Higher caps for some',
+          says: 'Up to 90 percent for small, rural, or underserved communities, and up to 100 percent when a Tribal government leads.',
+        },
       ],
-      notes: [
-        { at: 2, t: "Competitive, merit-review selection" },
-        { at: 3, t: "Shall seek to, subject to funds" },
-        { at: 4, t: "Federal share capped at 80 percent", b: "The consortium covers at least 20 percent." },
-        { at: 5, t: "In-kind counts; other Federal money does not" },
-      ],
-      check: "m12.c5",
+      check: 'm12.c5',
     },
     {
-      id: "offsets", title: "Check fees, offsets, and multiyear totals", p: "money-fees", hl: [2, 3, 6, 8],
-      body: [
-        "Fees credited as [d:offsetting collections] can be spent only as appropriations Acts allow. Lowering an authorization ceiling cuts no direct spending, because the ceiling provided no money.",
-        "Headline totals can cover several years. {For the period of fiscal years 2027 through 2031} is one amount for all five years, not an amount for each.",
+      id: 'offsets',
+      title: 'Check fees, offsets, and multiyear totals',
+      p: 'money-fees',
+      look: 'Follow the fee money, then check whether the “offset” saves anything.',
+      stops: [
+        {
+          at: [2, 2], t: 'The Director may charge a fee',
+          says: '{may} makes it optional.',
+        },
+        {
+          at: [3, 3], t: 'Collected, but not free to spend',
+          says: '**Offsetting collections** go to the program’s account, but they can be spent only as appropriations Acts allow.',
+        },
+        {
+          at: [4, 4], t: 'The extra goes to the Treasury',
+          says: 'Anything above that amount leaves the program.',
+        },
+        {
+          at: [6, 6], t: 'This cuts no spending',
+          says: 'It lowers another authorization, from $400 million to $300 million. A ceiling never provided money, so lowering it saves none directly.',
+        },
+        {
+          at: [8, 8], t: 'One total for five years',
+          says: '{for the period of} makes it $100 million altogether.',
+          change: '“For each of fiscal years 2027 through 2031” would make it $500 million.',
+        },
       ],
-      notes: [
-        { at: 2, t: "May collect a fee" },
-        { at: 3, t: "Spent only as appropriations allow" },
-        { at: 4, t: "The excess goes to the general fund" },
-        { at: 6, t: "Lowers another ceiling, cuts no spending" },
-        { at: 8, t: "One total across five years" },
-      ],
-      check: "m12.c6",
+      check: 'm12.c6',
     },
   ],
   drill: ["m12.d1", "m12.d2", "m12.d3", "m12.d4", "m12.d5", "m12.d6", "m12.d7", "m12.d8", "m12.d9", "m12.d10", "m12.d11", "m12.d12", "m12.d13", "m12.d14", "m12.d15", "m12.d16", "m12.d17", "m12.d18"],

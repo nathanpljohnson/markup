@@ -15,69 +15,153 @@ export const pi: Module = {
   ],
   concepts: [
     {
-      id: "process", title: "Know the appropriations process",
-      body: [
-        "Each year Congress passes 12 regular appropriations bills, one per subcommittee, which should be enacted by October 1. Supplementals add money during the year; continuing resolutions fill gaps.",
-        "When bills stall, several are often combined into an omnibus. Appropriations provide money; the budget resolution and allocations only cap it.",
+      id: 'process',
+      title: 'Know the appropriations process',
+      p: 'alloc-practice',
+      look: 'Twelve subcommittees, twelve bills a year. Find where the money limits sit.',
+      stops: [
+        {
+          at: [2, 2], t: 'One total',
+          says: 'It caps the whole set. It doesn’t provide any money. Only appropriations bills do.',
+        },
+        {
+          at: [3, 5], t: 'One bill per subcommittee',
+          says: 'Each regular bill should be law by October 1.',
+        },
+        {
+          at: [6, 6], t: 'Twelve in all',
+          says: 'When some stall, Congress often combines them into an **omnibus**. A **continuing resolution** fills a gap, and a **supplemental** adds money during the year.',
+        },
       ],
       check: 'pi.c1',
     },
     {
-      id: "authapprop", title: "Tell authorizers from appropriators",
-      body: [
-        "Authorizing committees create programs and agencies and can set ceilings with “authorized to be appropriated.” That language provides no money.",
-        "Appropriations Acts provide budget authority. An appropriation can be lower than the authorization, and can sometimes fund an unauthorized program.",
+      id: 'authapprop',
+      title: 'Tell authorizers from appropriators',
+      p: 'chips-nist-authorization',
+      look: 'This law came from an authorizing committee. Watch for what it doesn’t do.',
+      stops: [
+        {
+          at: [1, 2], t: 'Permission, not payment',
+          says: 'Authorizing committees create programs and set limits like this one.',
+        },
+        {
+          at: [3, 3], t: '$1.55 billion, on paper',
+          says: '{authorized to be appropriated} provides no money.',
+          inset: { p: 'nist-strs', only: [4] },
+        },
+        {
+          at: [4, 4], t: 'Then the money',
+          says: 'A different law, from a different committee, for the next fiscal year. It provides real money for NIST’s research account.',
+          more: 'An appropriation can come in below the authorization. Sometimes one even funds a program with no authorization at all.',
+        },
       ],
       check: 'pi.c2',
     },
     {
-      id: "limits", title: "Read limits and riders", p: "hrule-xxi", hl: [2, 4, 5, 6],
-      body: [
-        "House Rule XXI bars unauthorized appropriations and legislation in general appropriation bills, except cuts in amounts and rescissions. The House often waives these rules in a special rule.",
-        "Limitation amendments (“none of the funds”) can be offered on the floor only after the bill is read and the motion to rise and report fails. These bars don’t apply to CRs.",
-      ],
-      notes: [
-        { at: 2, t: "No unauthorized appropriations" },
-        { at: 4, t: "No legislation", b: "Except cuts and rescissions." },
-        { at: 5, t: "Limitations wait" },
-        { at: 6, t: "After rise and report fails" },
+      id: 'limits',
+      title: 'Read limits and riders',
+      p: 'hrule-xxi',
+      look: 'The House tries to keep policy out of its spending bills. Find each barrier.',
+      stops: [
+        {
+          at: [2, 2], t: 'No money without permission',
+          says: 'The program has to be authorized first.',
+        },
+        {
+          at: [4, 4], t: 'No new law',
+          says: 'You can’t change existing law in a spending bill. Cutting amounts and taking money back are allowed.',
+        },
+        {
+          at: [5, 5], t: '“None of the funds” has to wait',
+          says: 'That kind of amendment is a **limitation**.',
+        },
+        {
+          at: [6, 6], t: 'The leader can shut it out',
+          says: 'It comes up only if the motion to finish and report the bill fails or isn’t made.',
+          more: 'The House often waives all of this in a special rule. And none of it applies to a continuing resolution.',
+        },
       ],
       check: 'pi.c3',
     },
     {
-      id: "cr", title: "Read a continuing resolution", p: "cr-practice", hl: [1, 2, 3, 6, 7],
-      body: [
-        "A CR funds agencies at a rate tied to the prior year’s act. It usually bars new projects and ends on a set date or when a full-year bill is enacted, whichever comes first.",
-        "An anomaly is a section that sets a different rate for one account. It starts with “notwithstanding” the general rate.",
-      ],
-      notes: [
-        { at: 1, t: "Prior year’s rate" },
-        { at: 2, t: "No new starts" },
-        { at: 3, t: "Ends at the first of three events" },
-        { at: 6, t: "The hard end date" },
-        { at: 7, t: "An anomaly for NIST" },
+      id: 'cr',
+      title: 'Read a continuing resolution',
+      p: 'cr-practice',
+      look: 'A stopgap has a rate, an end, and usually an exception. Find all three.',
+      stops: [
+        {
+          at: [1, 1], t: 'Last year’s rate',
+          says: 'The same pace as the year before.',
+        },
+        {
+          at: [2, 2], t: 'Nothing new',
+          says: 'Only what was funded in 2026 can go on.',
+        },
+        {
+          at: [3, 5], t: 'It ends at the first of these',
+          says: 'A full-year bill that funds the project, a full-year bill that doesn’t, or the date below.',
+        },
+        {
+          at: [6, 6], t: 'The hard stop',
+          says: 'December 18, 2026.',
+        },
+        {
+          at: [7, 7], t: 'One account does better',
+          says: '{Notwithstanding section 101} is how an **anomaly** starts. NIST gets its own rate.',
+        },
       ],
       check: 'pi.c4',
     },
     {
-      id: "crparts", title: "Know a CR’s parts",
-      body: [
-        "CRS names six main features of a CR: coverage, duration, a funding rate, a bar on new activities, anomalies, and sometimes legislative provisions that extend or amend other laws.",
-        "CRs are routine. Congress has enacted at least one in all but three fiscal years since FY1977; FY1997 was the last year without one.",
+      id: 'crparts',
+      title: 'Know a CR’s parts',
+      p: 'cr-practice',
+      look: 'CRS names six parts of a continuing resolution. Five of them are on this page.',
+      stops: [
+        {
+          at: [1, 1], t: 'Coverage and rate',
+          says: 'What it funds, and how much.',
+        },
+        {
+          at: [2, 2], t: 'A bar on new starts',
+          says: 'Common, because this is only a stopgap.',
+        },
+        {
+          at: [3, 6], t: 'Duration',
+          says: 'It lasts until one of these happens.',
+        },
+        {
+          at: [7, 7], t: 'An anomaly',
+          says: 'A special rate for one account.',
+          more: 'The sixth isn’t here: extra provisions that extend or change other laws. These bills are routine. Congress has passed at least one in all but three fiscal years since 1977, and 1997 was the last year without one.',
+        },
       ],
       check: 'pi.c5',
     },
     {
-      id: "ada", title: "Know what a lapse forbids", p: "ada", hl: [2, 3, 4, 9],
-      body: [
-        "The Antideficiency Act bars obligating more than an appropriation provides, or before it is made. When appropriations lapse, agencies must stop work that needs new obligations.",
-        "Section 1342 bars voluntary services, except in emergencies involving the safety of human life or the protection of property. Those excepted employees keep working during a shutdown.",
-      ],
-      notes: [
-        { at: 2, t: "Applies to officers and employees" },
-        { at: 3, t: "Not more than available" },
-        { at: 4, t: "Not before it is made" },
-        { at: 9, t: "No volunteers, except emergencies", b: "Routine functions do not count as emergencies." },
+      id: 'ada',
+      title: 'Know what a lapse forbids',
+      p: 'ada',
+      look: 'The money runs out at midnight. Find what an agency can and can’t do.',
+      stops: [
+        {
+          at: [2, 2], t: 'It binds the people',
+          says: '{an officer or employee} may not, so this is about what each official does.',
+        },
+        {
+          at: [3, 3], t: 'Don’t spend more than you have',
+          says: 'Not over what’s in the account.',
+        },
+        {
+          at: [4, 4], t: 'Don’t spend before you have it',
+          says: 'This is what stops work in a shutdown. With no appropriation, no new commitments.',
+        },
+        {
+          at: [9, 9], t: 'No volunteers',
+          says: 'Except in {emergencies involving the safety of human life or the protection of property}. Those employees keep working.',
+          why: 'The last sentence closes a loophole. Regular work that can safely wait isn’t an emergency.',
+        },
       ],
       check: 'pi.c6',
     },

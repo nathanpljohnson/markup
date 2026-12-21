@@ -8,70 +8,115 @@ export const m7: Module = {
   objectives: ["Group conjunctions and alternatives", "Attach a trailing modifier", "Read qualifiers with their targets", "Trace relation words and antecedents", "Classify conditions and date signals", "Track consistent and changed wording"],
   concepts: [
     {
-      id: "joins", title: "Group conjunctions and alternatives", p: "logic-review", hl: [1],
-      body: [
-        "Find the common lead-in and each branch. An and outside an or group adds a condition to both alternatives.",
-      ],
-      notes: [
-        { at: 1, t: "A plan, plus audit or certification", b: "The and sits outside the or group, so the plan is needed on both branches." },
-        { at: 2, t: "A plain list of three items" },
+      id: 'joins',
+      title: 'Group conjunctions and alternatives',
+      p: 'logic-review',
+      look: 'Sort the “and” from the “or” in line 1.',
+      stops: [
+        {
+          at: [1, 1], t: 'A plan, plus one of two',
+          says: 'The applicant submits a plan **and** either completes an audit **or** files a certification. The plan is needed both ways, because the “and” sits outside the “or” pair.',
+          change: 'Move the plan inside as “(1) submits a plan and completes an audit or (2) files a certification”, and a certification alone would be enough.',
+        },
+        {
+          at: [2, 2], t: 'A plain list',
+          says: 'Three kinds of records, joined by one “and”. The Director keeps all of them.',
+        },
       ],
       check: 'm7.c1',
     },
     {
-      id: "modifier", title: "Attach a trailing modifier", p: "logic-review", hl: [2, 3],
-      body: [
-        "The last-antecedent and series-qualifier canons point to different readings. Wording, punctuation, and context can change which reading fits. Explicit each case language resolves this example.",
-      ],
-      notes: [
-        { at: 2, t: "Trailing modifier, reach unclear" },
-        { at: 3, t: "In each case: reaches every item" },
+      id: 'modifier',
+      title: 'Attach a trailing modifier',
+      p: 'logic-review',
+      look: 'Two lists look alike. Ask what the last few words attach to.',
+      stops: [
+        {
+          at: [2, 2], t: '{executed overseas}: just contracts, or all three?',
+          says: 'You can read it both ways. One canon attaches it to the nearest item, the contracts. Another stretches it over the whole list. Wording, punctuation, and context decide which fits.',
+        },
+        {
+          at: [3, 3], t: 'This one is clear',
+          says: '{in each case} makes {prepared during the pilot} apply to reports, invoices, and contracts alike.',
+          why: 'Those three words exist to prevent the fight that line 2 invites.',
+        },
       ],
       check: 'm7.c2',
     },
     {
-      id: "limits", title: "Read qualifiers with their targets", p: "logic-review", hl: [4, 5, 12],
-      body: [
-        "Unless gives a condition for escaping the stated bar. Except that identifies a carveout. A proviso introduces a qualification whose scope depends on placement and text.",
-      ],
-      notes: [
-        { at: 4, t: "Subject to: (e) controls" },
-        { at: 5, t: "Unless, then an except-that carveout" },
-        { at: 12, t: "Other than, then a proviso" },
+      id: 'limits',
+      title: 'Read qualifiers with their targets',
+      p: 'logic-review',
+      look: 'Find each limiting word and what it limits.',
+      stops: [
+        {
+          at: [4, 4], t: '“Subject to”: another line wins',
+          says: 'The Director may release a record if the applicant consents, but only within (e).',
+        },
+        {
+          at: [5, 5], t: '“Unless”, then “except that”',
+          says: 'Records stay closed unless anonymized. That’s the condition for getting out of the ban. Then a carveout: an original can go to a court under a sealed order.',
+        },
+        {
+          at: [12, 12], t: '“Other than”, then “provided that”',
+          says: 'Raw transcripts are out from the start. The proviso then puts a condition on what’s left: each published record must be anonymized. How far a proviso reaches depends on where it sits and what it says.',
+        },
       ],
       check: 'm7.c3',
     },
     {
-      id: "references", title: "Trace relation words and antecedents", p: "logic-review", hl: [6, 8],
-      body: [
-        "By can identify direct creation. Under points to authority. Pursuant to identifies an action taken in accordance with another act or instruction. Such points back to a specific antecedent.",
-      ],
-      notes: [
-        { at: 6, t: "By, under, pursuant to", b: "Created by this section, grant under section 3, determination under section 4." },
-        { at: 8, t: "Such points back to the request" },
+      id: 'references',
+      title: 'Trace relation words and antecedents',
+      p: 'logic-review',
+      look: 'Small linking words tell you where power and meaning come from.',
+      stops: [
+        {
+          at: [6, 6], t: 'By, under, pursuant to',
+          says: 'This section creates the review ({by}). Section 3 is the authority for the grant ({under}). The determination under section 4 is what the grant followed ({pursuant to}).',
+        },
+        {
+          at: [8, 8], t: '“Such a request” looks back',
+          says: 'It means the request in the sentence before, one an inspector makes for a file. “Such” always points to something already named.',
+        },
       ],
       check: 'm7.c4',
     },
     {
-      id: "conditions", title: "Classify conditions and date signals", p: "logic-review", hl: [1, 7],
-      body: [
-        "If usually states a condition, when often supplies a timing trigger, and where can specify a location or set of circumstances. Read the clause as a whole.",
-      ],
-      notes: [
-        { at: 1, t: "If: the approval conditions" },
-        { at: 7, t: "When: timing; where: place" },
+      id: 'conditions',
+      title: 'Classify conditions and date signals',
+      p: 'logic-review',
+      look: '“If”, “when”, and “where” do different work.',
+      stops: [
+        {
+          at: [1, 1], t: '“If” sets a condition',
+          says: 'Approval depends on what the applicant does.',
+        },
+        {
+          at: [7, 7], t: '“When” is timing. “Where” is place.',
+          says: 'Notice is due once the register opens. The posting duty applies only in places that have a public counter.',
+          change: '“Where” can also mean “in cases where”. “Where a public counter exists” points to a place. Read the whole clause to tell.',
+        },
       ],
       check: 'm7.c5',
     },
     {
-      id: "consistency", title: "Track consistent and changed wording", p: "logic-review", hl: [9, 10, 11],
-      body: [
-        "Repeated wording can point to repeated meaning. Changed wording can signal changed coverage. A nested exception or negative can alter only part of the rule.",
-      ],
-      notes: [
-        { at: 9, t: "Covered and eligible: different terms" },
-        { at: 10, t: "Bar on rejection, with an exception" },
-        { at: 11, t: "The exception: the only certification" },
+      id: 'consistency',
+      title: 'Track consistent and changed wording',
+      p: 'logic-review',
+      look: 'When the wording changes, ask whether the meaning did too.',
+      stops: [
+        {
+          at: [9, 9], t: '“Covered” office, “eligible” office',
+          says: 'Two different words suggest two different groups. Don’t assume every covered office can ask for more time.',
+        },
+        {
+          at: [10, 10], t: 'A ban on one reason',
+          says: 'The Director can’t reject a filing {solely because an attachment is not signed}. Other reasons still work. And (k) makes an exception.',
+        },
+        {
+          at: [11, 11], t: 'The exception',
+          says: 'If the unsigned attachment is the {only certification}, the Director must reject it. That’s the attachment, not the whole filing.',
+        },
       ],
       check: 'm7.c6',
     },

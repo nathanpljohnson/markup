@@ -8,76 +8,131 @@ export const m11: Module = {
   objectives: ["Execute successive amendments", "Check what a repeal actually removes", "Move the text and update references", "Use indentation to identify scope", "Distinguish bill edits from amendments to law", "Read the comparison legend and baseline"],
   concepts: [
     {
-      id: "execute", title: "Execute successive amendments", p: "amend-transfer", hl: [5, 6, 7, 8],
-      body: [
-        "Keep an intermediate version as you apply each operation. As so redesignated points to the result of a prior operation.",
-      ],
-      notes: [
-        { at: 5, t: "First: the repeal frees § 302" },
-        { at: 6, t: "Then: transfer and renumber" },
-        { at: 7, t: "As so redesignated: the moved text" },
-        { at: 8, t: "Number 209 reused for new text" },
+      id: 'execute',
+      title: 'Execute successive amendments',
+      p: 'amend-transfer',
+      look: 'Keep a working copy, and change it one section at a time.',
+      stops: [
+        {
+          at: [5, 5], t: 'Clear the space',
+          says: 'Old section 302, Reports, is repealed. The number 302 is free.',
+        },
+        {
+          at: [6, 6], t: 'Move and rename',
+          says: 'Old 209 goes to chapter 3 and becomes the new 302.',
+        },
+        {
+          at: [7, 7], t: 'Edit the moved text',
+          says: '{as so redesignated} tells you which 302: the one that was 209. Annual inventories become quarterly.',
+        },
+        {
+          at: [8, 8], t: 'Reuse the old number',
+          says: 'A new 209 appears, about pilot notices. It has nothing to do with the old one.',
+        },
       ],
       check: 'm11.c1',
     },
     {
-      id: "repeal", title: "Check what a repeal actually removes", p: "amend-comparison", hl: [5],
-      body: [
-        "Under 1 U.S.C. 108, repeal of a repealing Act does not revive the former Act unless expressly provided. Read a targeted strike and a unit repeal at their stated boundaries.",
-      ],
-      notes: [
-        { at: 5, t: "Repealing a repealer revives nothing", b: "Section 13 returns only if a law says so expressly." },
+      id: 'repeal',
+      title: 'Check what a repeal actually removes',
+      p: 'amend-comparison',
+      look: 'Follow a repeal of a repeal.',
+      stops: [
+        {
+          at: [5, 5], t: 'Section 13 stays gone',
+          says: 'Section 14 had repealed section 13. Repealing section 14 doesn’t bring 13 back. Under 1 U.S.C. 108, that takes express words.',
+          change: 'Add “and section 13 is revived”, and it would return. When you see any repeal, check whether it hits a few words or a whole unit.',
+        },
       ],
       check: 'm11.c2',
     },
     {
-      id: "transfer", title: "Move the text and update references", p: "amend-transfer", hl: [5, 6, 8, 9],
-      body: [
-        "A transfer specifies a destination and can assign a new designation. A conforming edit updates an affected reference. Technical edits can correct mechanics such as punctuation or citation form.",
-      ],
-      notes: [
-        { at: 5, t: "Old § 302 removed first" },
-        { at: 6, t: "Move, place, renumber" },
-        { at: 8, t: "The old label is reused" },
-        { at: 9, t: "Cross-reference updated by hand" },
+      id: 'transfer',
+      title: 'Move the text and update references',
+      p: 'amend-transfer',
+      look: 'One section moves. List everything else that has to change because of it.',
+      stops: [
+        {
+          at: [5, 5], t: 'Make room',
+          says: 'The old 302 has to go before another section can take its number.',
+        },
+        {
+          at: [6, 6], t: 'Where it goes, and its new name',
+          says: 'The instruction gives a chapter, a spot after section 301, and a number.',
+        },
+        {
+          at: [8, 8], t: 'The old number gets reused',
+          says: 'So a reference to “209” that nobody fixed would now point to pilot notices.',
+        },
+        {
+          at: [9, 9], t: 'Fix the reference',
+          says: 'Section 205 pointed to 209(b). That text is now 302(b), so the reference changes. This is a **conforming** edit. A **technical** edit fixes things like punctuation or citation form.',
+        },
       ],
       check: 'm11.c3',
     },
     {
-      id: "margin", title: "Use indentation to identify scope", p: "amend-margin", hl: [3, 4, 5, 9],
-      body: [
-        "An instruction to adjust margins can change which provision contains a line. Same-level enumerators can be siblings even when they follow a nested list.",
-      ],
-      notes: [
-        { at: 3, t: "Paragraph (2) opens a sublist" },
-        { at: 4, t: "Grant-level items (A) and (B)" },
-        { at: 9, t: "New (3) aligns with paragraph (2)" },
+      id: 'margin',
+      title: 'Use indentation to identify scope',
+      p: 'amend-margin',
+      look: 'Use the indents to see what belongs to what.',
+      stops: [
+        {
+          at: [3, 3], t: 'Paragraph (2) opens its own list',
+          says: '{for every covered grant—} leads into (A) and (B).',
+        },
+        {
+          at: [4, 5], t: 'Two items inside (2)',
+          says: 'Amount and recipient, for each covered grant.',
+        },
+        {
+          at: [9, 9], t: '(3) goes back out',
+          says: '{align it with paragraph (2)} makes it a third item in the report, next to (1) and (2), even though it comes right after (B).',
+          change: 'Align it with (B) instead, and it would sit inside the per-grant list.',
+        },
       ],
       check: 'm11.c4',
     },
     {
-      id: "floor", title: "Distinguish bill edits from amendments to law", p: "amend-margin", hl: [7, 8, 9, 10, 11],
-      body: [
-        "A floor amendment may target a bill print by page and line. A substitute replaces the body after the enacting clause. Read a separately stated title amendment when it is offered.",
-      ],
-      notes: [
-        { at: 7, t: "Page-line edit: strike and" },
-        { at: 8, t: "Page-line edit: new connector" },
-        { at: 9, t: "Page-line insertion" },
-        { at: 10, t: "Substitute: all after the enacting clause" },
-        { at: 11, t: "Title amendment acts separately" },
+      id: 'floor',
+      title: 'Distinguish bill edits from amendments to law',
+      p: 'amend-margin',
+      look: 'These edits point to a page and line, not to a section of law.',
+      stops: [
+        {
+          at: [7, 8], t: 'Small fixes to the print',
+          says: 'Floor amendments often change the bill’s text by page and line. These two move the “and” to make room for a new item.',
+        },
+        {
+          at: [9, 9], t: 'The new item',
+          says: 'It goes in after line 5.',
+        },
+        {
+          at: [10, 10], t: 'A substitute',
+          says: '{Strike all after the enacting clause} replaces the whole bill. The number stays.',
+        },
+        {
+          at: [11, 11], t: 'The title is separate',
+          says: 'Replacing the body doesn’t change the long title. That takes its own amendment.',
+        },
       ],
       check: 'm11.c5',
     },
     {
-      id: "compare", title: "Read the comparison legend and baseline", p: "amend-comparison", hl: [1, 2, 3, 4],
-      body: [
-        "A comparative print shows changes to existing law. House Rule XIII, clause 3(e), is the Ramseyer rule. Senate Rule XXVI, paragraph 12, is the Cordon rule. Check whether you have the introduced, reported, or another text version.",
-      ],
-      notes: [
-        { at: 1, t: "Current text: may, interim" },
-        { at: 2, t: "Brackets struck, new words follow" },
-        { at: 4, t: "No brackets: no change" },
+      id: 'compare',
+      title: 'Read the comparison legend and baseline',
+      p: 'amend-comparison',
+      look: 'Learn the legend first: brackets come out, italics go in.',
+      stops: [
+        {
+          at: [1, 2], t: 'Two edits in one line',
+          says: '{may} becomes {shall}, and {interim} becomes {final}. The Secretary now has a duty to issue final rules.',
+        },
+        {
+          at: [3, 4], t: 'No marks, no change',
+          says: 'The two lines are identical, so (b) stays as it is.',
+          more: 'Committee reports carry prints like this to show changes to existing law. House Rule XIII, clause 3(e) requires it there (the **Ramseyer rule**), and Senate Rule XXVI, paragraph 12 does in the Senate (the **Cordon rule**). Check which version of the bill the print compares.',
+        },
       ],
       check: 'm11.c6',
     },

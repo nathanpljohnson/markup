@@ -8,67 +8,127 @@ export const m5: Module = {
   objectives: ["Apply means and includes", "Find the boundary of a definition", "Trace nested terms", "Read the borrowed provision", "Resolve a local parenthetical", "Apply default rules in context"],
   concepts: [
     {
-      id: "operators", title: "Apply means and includes", p: "def-lab", hl: [1, 4],
-      body: [
-        "Means states the definition’s limits. Includes identifies items within a category without necessarily exhausting it.",
-      ],
-      notes: [
-        { at: 1, t: "Means: the whole definition", b: "Two tests: the § 9401(3) definition and benefit-eligibility use." },
-        { at: 4, t: "Includes: examples, not a limit" },
+      id: 'operators',
+      title: 'Apply means and includes',
+      p: 'def-lab',
+      look: 'Look at the verb in each definition: “means” or “includes”.',
+      stops: [
+        {
+          at: [1, 1], t: '“Means” closes the list',
+          says: 'A system has to pass both tests: meet the section 9401(3) definition and be used to recommend eligibility for a benefit. Nothing else counts.',
+        },
+        {
+          at: [4, 4], t: '“Includes” leaves it open',
+          says: 'Benchmark results and protocols count, and other things might too.',
+          change: '“Means benchmark results and evaluation protocols” would leave out everything else.',
+        },
       ],
       check: 'm5.c1',
     },
     {
-      id: "scope", title: "Find the boundary of a definition", p: "def-scope", hl: [1, 3, 4, 6, 7],
-      body: [
-        "The lead-in controls. A section-level meaning can differ from a title-wide definition for the same words.",
-      ],
-      notes: [
-        { at: 3, t: "Title I definition" },
-        { at: 6, t: "Title II definition" },
-        { at: 7, t: "Section 210 narrows it locally" },
+      id: 'scope',
+      title: 'Find the boundary of a definition',
+      p: 'def-scope',
+      look: 'The same term is defined three times. Check how far each definition reaches.',
+      stops: [
+        {
+          at: [2, 3], t: 'Title I’s meaning',
+          says: '{In this title} covers section 101, so its list holds only public research institutions approved under section 104.',
+        },
+        {
+          at: [5, 6], t: 'Title II’s meaning',
+          says: 'The same words now mean an accredited university or a State agency. Section 201 uses this meaning.',
+        },
+        {
+          at: [7, 7], t: 'One section goes its own way',
+          says: '{In this section} narrows it to State agencies, but only inside section 210.',
+          why: 'When a narrow definition and a wide one both seem to fit, use the narrower one inside its own unit.',
+        },
       ],
       check: 'm5.c2',
     },
     {
-      id: "chain", title: "Trace nested terms", p: "def-lab", hl: [1, 2, 3],
-      body: [
-        "Start with the definition used by the rule and follow every defined predicate. An exclusion at one level can stop the chain.",
-      ],
-      notes: [
-        { at: 1, t: "Link one: covered model" },
-        { at: 2, t: "Link two: covered service" },
-        { at: 3, t: "Link three: covered applicant", b: "The storage-only subcontractor carveout stops the chain." },
+      id: 'chain',
+      title: 'Trace nested terms',
+      p: 'def-lab',
+      look: 'Start at “covered applicant” and work back up. Each term leans on the one before.',
+      stops: [
+        {
+          at: [1, 1], t: 'Link one: covered model',
+          says: 'The base of the chain. If the system isn’t a covered model, nothing below applies.',
+        },
+        {
+          at: [2, 2], t: 'Link two: covered service',
+          says: 'It uses a covered model for an agency.',
+        },
+        {
+          at: [3, 3], t: 'Link three: covered applicant',
+          says: 'It runs a covered service. But a subcontractor that provides {only data storage} is out, and the chain stops there.',
+        },
       ],
       check: 'm5.c3',
     },
     {
-      id: "borrow", title: "Read the borrowed provision", p: "initiative-defs-code", hl: [7, 8, 9, 10, 11],
-      body: [
-        "A borrowed definition requires checking the cited source and the applicable version. A Code locator can point to the same text as an Act citation using a different number.",
-      ],
-      notes: [
-        { at: 7, t: "The term the practice bill borrows" },
-        { at: 8, t: "Objectives, outputs, environments" },
-        { at: 9, t: "Three input uses follow" },
+      id: 'borrow',
+      title: 'Read the borrowed provision',
+      p: 'initiative-defs-code',
+      look: 'Another law borrows this definition by citing its number. Read the real thing.',
+      stops: [
+        {
+          at: [1, 2], t: 'The number depends on the book',
+          says: 'This is section 9401 of title 15. The Act that created it uses a different section number for the same text. When a bill borrows a definition, check which source it cites and which version applies.',
+        },
+        {
+          at: [7, 8], t: 'The definition being borrowed',
+          says: 'A machine-based system, with goals set by people, that makes predictions, recommendations, or decisions.',
+        },
+        {
+          at: [9, 11], t: 'Three uses of its inputs',
+          says: '{and} joins them: perceive, turn that into models, and use the models to form options.',
+        },
       ],
       check: 'm5.c4',
     },
     {
-      id: "local", title: "Resolve a local parenthetical", p: "def-lab", hl: [5, 6],
-      body: [
-        "A parenthetical can define a shorthand in the sentence that introduces it. Apply the shorthand only over the stated scope.",
-      ],
-      notes: [
-        { at: 5, t: "Repository: defined for this section" },
-        { at: 6, t: "Director: shorthand set in-line" },
+      id: 'local',
+      title: 'Resolve a local parenthetical',
+      p: 'def-lab',
+      look: 'Some definitions hide in the middle of a sentence. Find one.',
+      stops: [
+        {
+          at: [5, 5], t: '“Repository”, for this section',
+          says: 'The definition comes with its reach: {In this section}.',
+        },
+        {
+          at: [6, 6], t: '“Director”, set in parentheses',
+          says: '{in this section referred to as the} makes a short name on the spot. It works from here on, and only in this section.',
+        },
       ],
       check: 'm5.c5',
     },
     {
-      id: "defaults", title: "Apply default rules in context",
-      body: [
-        "Under 1 U.S.C. 1, singular and plural can include each other, present tense can include the future, and person includes entities such as corporations and partnerships, unless context indicates otherwise.",
+      id: 'defaults',
+      title: 'Apply default rules in context',
+      p: 'usc-1-1',
+      look: 'If a bill doesn’t define a word, these rules fill the gap.',
+      stops: [
+        {
+          at: [2, 2], t: 'Only a default',
+          says: '{unless the context indicates otherwise} means the bill’s own words come first.',
+        },
+        {
+          at: [3, 4], t: 'One can mean many',
+          says: 'Singular covers plural, and plural covers singular. So a rule about “a report” can cover several.',
+        },
+        {
+          at: [5, 5], t: 'Present covers future',
+          says: '“A platform that serves the public” includes one that starts next year.',
+        },
+        {
+          at: [6, 6], t: '“Person” includes companies',
+          says: 'Corporations and partnerships count, along with individuals.',
+          more: 'A bill can define “person” more narrowly. Then its own definition wins.',
+        },
       ],
       check: 'm5.c6',
     },

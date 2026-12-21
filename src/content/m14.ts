@@ -8,92 +8,170 @@ export const m14: Module = {
   objectives: ["Read a rulemaking or regulation mandate", "Read report and briefing requirements", "Read outside study arrangements", "Read waivers, certifications, and delegation limits", "Read a mandate to set policy", "Read enforcement provisions"],
   concepts: [
     {
-      id: "rules", title: "Read a rulemaking or regulation mandate", p: "coi-cert", hl: [3, 6],
-      body: [
-        "A mandate to issue or amend regulations names the agency, the instrument, the deadline, and what the rule must require. Here the Secretary must amend the defense acquisition regulation within 180 days to require a certification.",
-        "Paragraph (2) adds a statutory bar: no covered contract with a firm that cannot certify.",
+      id: 'rules',
+      title: 'Read a rulemaking or regulation mandate',
+      p: 'coi-cert',
+      look: 'Find four things: which agency, which rule, by when, and what the rule must say.',
+      stops: [
+        {
+          at: [3, 3], t: 'Amend the defense buying rules',
+          says: 'The Secretary has 180 days to change the regulation. The new rule must make consulting firms certify something before they get a covered contract.',
+        },
+        {
+          at: [4, 4], t: 'Way one: no contracts with them',
+          says: 'The firm and its affiliates hold no consulting contracts with covered foreign entities.',
+        },
+        {
+          at: [5, 5], t: 'Way two: a plan',
+          says: '{or} means either is enough. The firm can have a conflict plan that can be audited.',
+        },
+        {
+          at: [6, 6], t: 'The law’s own ban',
+          says: 'This doesn’t wait for the wording of the rule. The Secretary {may not enter into} a covered contract with a firm that can’t certify.',
+        },
       ],
-      notes: [
-        { at: 3, t: "Amend the regulation in 180 days", b: "The rule must require a certification before a covered contract." },
-        { at: 4, t: "First way to certify" },
-        { at: 5, t: "Or: an auditable mitigation plan" },
-        { at: 6, t: "The statute’s own prohibition" },
-      ],
-      check: "m14.c1",
+      check: 'm14.c1',
     },
     {
-      id: "reports", title: "Read report and briefing requirements", p: "ndaa-ai-study", hl: [2, 7, 9, 10],
-      body: [
-        "Reporting provisions name who reports, to whom, by when, what it must include, and in what form. A briefing is oral; a report is written. Each can have its own deadline and its own official.",
-        "{Submitted in unclassified form, but may include a classified annex} means the main report must be unclassified. Only an annex may be classified.",
+      id: 'reports',
+      title: 'Read report and briefing requirements',
+      p: 'ndaa-ai-study',
+      look: 'One study, three due dates. Match each to who owes it and who gets it.',
+      stops: [
+        {
+          at: [2, 2], t: 'The study',
+          says: 'The Secretary finishes it within a year.',
+        },
+        {
+          at: [3, 6], t: 'What it must cover',
+          says: '{shall include} sets the required contents.',
+        },
+        {
+          at: [7, 7], t: 'A briefing at 180 days',
+          says: 'From the Chief Digital and AI Officer, to the congressional defense committees. A briefing is given in person. A report is written.',
+        },
+        {
+          at: [8, 9], t: 'The final report',
+          says: 'From the Secretary, within a year, to the same committees.',
+        },
+        {
+          at: [10, 10], t: 'Public, with a secret part allowed',
+          says: 'The report must be unclassified. Only an annex can be classified.',
+        },
       ],
-      notes: [
-        { at: 2, t: "The study: one year, Secretary" },
-        { at: 3, t: "Required contents follow" },
-        { at: 7, t: "Interim briefing: 180 days, CDAO" },
-        { at: 9, t: "Final report: one year, Secretary" },
-        { at: 10, t: "Unclassified, with optional annex" },
-      ],
-      check: "m14.c2",
+      check: 'm14.c2',
     },
     {
-      id: "reviews", title: "Read outside study arrangements", p: "nas-talent", hl: [3, 4, 6],
-      body: [
-        "Congress often sends a question to an outside body: the National Academies, the Government Accountability Office, or an inspector general. With the National Academies, the agency {shall seek to} enter an agreement, because the Academies are not bound to accept.",
-        "Read who does the work, who receives the recommendations, and what the analysis must contain.",
+      id: 'reviews',
+      title: 'Read outside study arrangements',
+      p: 'nas-talent',
+      look: 'Congress wants an answer from outside the government. See how it asks.',
+      stops: [
+        {
+          at: [3, 3], t: '“Shall seek to”',
+          says: 'The Secretary has to try. The National Academies aren’t bound to say yes.',
+          change: '“Shall enter into an agreement” would order something the Secretary can’t control.',
+        },
+        {
+          at: [4, 4], t: 'Sixty days to try',
+          says: 'The deadline is on the effort, not on the study.',
+        },
+        {
+          at: [6, 6], t: 'Who does the work',
+          says: 'The Academies compare the two countries’ efforts and recommend steps to the Secretary and other agencies. Congress also uses GAO and inspectors general for questions like this.',
+        },
+        {
+          at: [7, 9], t: 'What it must include',
+          says: 'Lists of the programs, then who each one targets.',
+        },
       ],
-      notes: [
-        { at: 3, t: "Shall seek to: the Academies may decline" },
-        { at: 4, t: "The effort is due in 60 days" },
-        { at: 6, t: "The Academies do the analysis" },
-        { at: 7, t: "Required elements follow" },
-      ],
-      check: "m14.c3",
+      check: 'm14.c3',
     },
     {
-      id: "waivers", title: "Read waivers, certifications, and delegation limits", p: "coi-waiver", hl: [3, 7, 8],
-      body: [
-        "A waiver or exception lets an official set a rule aside if a condition is met. Some require a certification to Congress first; others require notice after the fact.",
-        "Delegation limits keep the decision at a senior level. {May not delegate … to an official who has not been Presidentially appointed and confirmed by the Senate} keeps it with Senate-confirmed officials.",
+      id: 'waivers',
+      title: 'Read waivers, certifications, and delegation limits',
+      p: 'coi-waiver',
+      look: 'Two ways out of a rule. One needs notice before, the other after.',
+      stops: [
+        {
+          at: [2, 2], t: 'The rule',
+          says: 'At least 24 aircraft get upgraded, {Except as provided in subsection (b)}.',
+        },
+        {
+          at: [3, 3], t: 'Certify first',
+          says: 'The Secretary can go below 24 by certifying to Congress that it’s in the interest of national security.',
+        },
+        {
+          at: [7, 7], t: 'Waive case by case',
+          says: 'A different law and a different way out. The Secretary can’t hand this decision to anyone who isn’t {Presidentially appointed and confirmed by the Senate}.',
+          why: 'Limits on delegation keep the decision with people Congress can hold to account.',
+        },
+        {
+          at: [8, 8], t: 'Tell Congress after',
+          says: 'Written notice within 30 days of the waiver.',
+        },
+        {
+          at: [9, 13], t: 'What the notice says',
+          says: 'Why, who, how many bidders, and how much.',
+        },
       ],
-      notes: [
-        { at: 2, t: "The floor: at least 24 aircraft" },
-        { at: 3, t: "Exception by certification to Congress" },
-        { at: 7, t: "Waiver case by case; delegation limit" },
-        { at: 8, t: "Notice within 30 days after" },
-        { at: 11, t: "Required contents of the notice" },
-      ],
-      check: "m14.c4",
+      check: 'm14.c4',
     },
     {
-      id: "policies", title: "Read a mandate to set policy", p: "dni-ai-policies", hl: [7, 8],
-      body: [
-        "A policy mandate names who sets the policy, whom they must consult, when the deadline runs from, and what the policy must cover. Consultation is a process duty, not a veto.",
-        "Watch the anchor date. This deadline runs from the enactment of a different Act, named in the text.",
+      id: 'policies',
+      title: 'Read a mandate to set policy',
+      p: 'dni-ai-policies',
+      look: 'Find who writes the policy, who they talk to first, and when the clock starts.',
+      stops: [
+        {
+          at: [2, 4], t: 'Making room in an older law',
+          says: 'The bill edits a 2023 intelligence law and moves old (b) to (c).',
+        },
+        {
+          at: [7, 7], t: 'The DNI decides',
+          says: 'The Director consults intelligence agencies, OMB, and others. Consulting is a step in the process. None of them can veto the policy.',
+          change: '“With the concurrence of the Director of the Office of Management and Budget” would give OMB a veto.',
+        },
+        {
+          at: [8, 9], t: 'What the policies must do',
+          says: 'The list starts with shared vocabulary.',
+        },
+        {
+          at: [10, 11], t: 'Examples, not limits',
+          says: '{such as by} shows some ways to do it. The deadline back in (1) runs from the enactment of the intelligence law for 2024, which is named there.',
+        },
       ],
-      notes: [
-        { at: 2, t: "Amends an earlier intelligence Act" },
-        { at: 4, t: "Old (b) becomes (c)" },
-        { at: 7, t: "DNI sets policy after consulting", b: "The deadline runs from the 2024 intelligence Act." },
-        { at: 8, t: "What the policies must do" },
-        { at: 10, t: "Such as by: examples, not limits" },
-      ],
-      check: "m14.c5",
+      check: 'm14.c5',
     },
     {
-      id: "enforce", title: "Read enforcement provisions", p: "enforce-practice", hl: [3, 5, 6, 7],
-      body: [
-        "Treating a violation as a breach of an FTC rule under section 18(a)(1)(B) gives the Commission its rule-violation remedies, including civil penalties for a first violation.",
-        "Read who else may sue. State attorneys general often get a civil action. Private parties get one only if the bill creates it, and many bills say expressly that it does not.",
+      id: 'enforce',
+      title: 'Read enforcement provisions',
+      p: 'enforce-practice',
+      look: 'Who can go to court over a violation?',
+      stops: [
+        {
+          at: [3, 3], t: 'The FTC, with penalties',
+          says: 'Treating a violation as breaking an FTC rule brings the FTC’s remedies for rule violations, including civil penalties the first time.',
+        },
+        {
+          at: [4, 4], t: 'The full toolkit',
+          says: 'All of the FTC Act’s powers and procedures come along.',
+        },
+        {
+          at: [5, 5], t: 'State attorneys general',
+          says: 'They can sue in federal court for their residents.',
+        },
+        {
+          at: [6, 6], t: 'Rules within a year',
+          says: '{section 553 of title 5} means public notice and comment.',
+        },
+        {
+          at: [7, 7], t: 'Not you',
+          says: 'No private lawsuits.',
+          why: 'Private parties can sue only if a law lets them. Many bills say this outright so no court has to guess.',
+        },
       ],
-      notes: [
-        { at: 3, t: "Treated as an FTC rule violation" },
-        { at: 4, t: "The FTC’s full toolkit applies" },
-        { at: 5, t: "State AGs may sue in Federal court" },
-        { at: 6, t: "Notice-and-comment rules in a year" },
-        { at: 7, t: "No private suits" },
-      ],
-      check: "m14.c6",
+      check: 'm14.c6',
     },
   ],
   drill: ["m14.d1", "m14.d2", "m14.d3", "m14.d4", "m14.d5", "m14.d6", "m14.d7", "m14.d8", "m14.d9", "m14.d10", "m14.d11", "m14.d12", "m14.d13", "m14.d14", "m14.d15", "m14.d16", "m14.d17", "m14.d18"],

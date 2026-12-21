@@ -15,79 +15,130 @@ export const pc: Module = {
   ],
   concepts: [
     {
-      id: "suspension", title: "Read the suspension rule", p: "hrule-xv", hl: [2, 4],
-      body: [
-        "Most House bills pass under suspension of the rules: 40 minutes of debate, no floor amendments, and a two-thirds vote of those voting. The standing rule allows suspensions only on Mondays, Tuesdays, and Wednesdays; a special rule can authorize other days.",
-        "Suspension suits bills with broad support. A bill that fails under suspension can come back under a special rule, where a simple majority passes it.",
-      ],
-      notes: [
-        { at: 2, t: "Two-thirds of those voting", b: "Suspension days: Monday through Wednesday." },
-        { at: 4, t: "40 minutes, split evenly" },
+      id: 'suspension',
+      title: 'Read the suspension rule',
+      p: 'hrule-xv',
+      look: 'This is how most House bills pass. Find the vote it takes and the time it allows.',
+      stops: [
+        {
+          at: [2, 2], t: 'Two-thirds, on three days a week',
+          says: 'It’s two-thirds {of the Members voting}, not of the whole House. A special rule can add other days.',
+          more: 'A bill that fails here isn’t dead. It can come back under a special rule, where a simple majority passes it.',
+        },
+        {
+          at: [4, 4], t: '40 minutes',
+          says: 'Split evenly, and no floor amendments. That suits bills with broad support.',
+        },
       ],
       check: 'pc.c1',
     },
     {
-      id: "rule", title: "Read a special rule", p: "special-rule", hl: [2, 3, 4, 5, 6],
-      body: [
-        "A special rule is a House resolution from the Rules Committee that sets the terms for one bill: debate time, waivers, the base text, which amendments are in order, and how the vote ends. The House adopts it by majority vote before taking up the bill.",
-        "A structured rule allows only amendments printed in the Rules Committee report. An open rule allows any germane amendment; a closed rule allows none.",
-      ],
-      notes: [
-        { at: 2, t: "Committee of the Whole" },
-        { at: 3, t: "Waivers and one hour of debate" },
-        { at: 4, t: "Self-executing substitute" },
-        { at: 5, t: "Structured: only printed amendments" },
-        { at: 6, t: "Previous question: straight to passage" },
+      id: 'rule',
+      title: 'Read a special rule',
+      p: 'special-rule',
+      look: 'This resolution sets the terms of debate for one bill. Go line by line.',
+      stops: [
+        {
+          at: [2, 2], t: 'Which bill, and where',
+          says: 'The House will work on H.R. 2100 in the Committee of the Whole.',
+        },
+        {
+          at: [3, 3], t: 'Objections waived, one hour of debate',
+          says: '{All points of order} against taking up the bill are off the table.',
+        },
+        {
+          at: [4, 4], t: 'The text changes without a vote',
+          says: '{considered as adopted} swaps in the committee print with no separate vote.',
+        },
+        {
+          at: [5, 5], t: 'Only listed amendments',
+          says: 'That makes it a **structured rule**.',
+          change: 'An **open rule** would allow any germane amendment. A **closed rule** would allow none.',
+        },
+        {
+          at: [6, 6], t: 'Straight to the final vote',
+          says: '{The previous question shall be considered as ordered} cuts off anything else, {except one motion to recommit}.',
+          more: 'The Rules Committee writes the rule, and the House adopts it by majority vote before it takes up the bill.',
+        },
       ],
       check: 'pc.c2',
     },
     {
-      id: "amend", title: "Get an amendment made in order", p: "special-rule", hl: [5],
-      body: [
-        "Under a structured rule, Members submit amendments to the Rules Committee by a deadline it announces in a Dear Colleague letter. Rules gives preference to amendments filed on time that comply with House rules and show bipartisan support, at least 20 Members from each party.",
-        "The committee’s report lists the amendments made in order, who offers each, and its debate time. On big bills like the NDAA, many are packaged into en bloc amendments adopted in one vote.",
-      ],
-      notes: [
-        { at: 5, t: "Only amendments in the report" },
+      id: 'amend',
+      title: 'Get an amendment made in order',
+      p: 'special-rule',
+      look: 'Your boss wants an amendment on the floor. Find what it takes.',
+      stops: [
+        {
+          at: [5, 5], t: 'It has to be in the report',
+          says: 'The Rules Committee’s report lists each amendment allowed, who offers it, and how long it gets.',
+          more: 'To get listed, a Member submits the amendment to Rules by the deadline in its Dear Colleague letter. Rules favors amendments filed on time that follow House rules and have at least 20 Members from each party behind them. On big bills like the NDAA, many get packed into **en bloc** amendments and adopted in one vote.',
+        },
       ],
       check: 'pc.c3',
     },
     {
-      id: "cow", title: "Know the Committee of the Whole", p: "hrule-cow", hl: [2, 3],
-      body: [
-        "Major bills are debated and amended in the Committee of the Whole House on the state of the Union: all Members, with a quorum of 100 instead of 218. Amendments are debated under the five-minute rule.",
-        "When amending ends, the Committee rises and reports the bill to the House, which votes on the amendments adopted and then on passage.",
-      ],
-      notes: [
-        { at: 2, t: "Five minutes for, five against" },
-        { at: 3, t: "Quorum: 100" },
+      id: 'cow',
+      title: 'Know the Committee of the Whole',
+      p: 'hrule-cow',
+      look: 'The whole House becomes one giant committee. Find what gets easier.',
+      stops: [
+        {
+          at: [2, 2], t: 'Five minutes for, five against',
+          says: 'That’s all the debate an amendment gets under this rule.',
+        },
+        {
+          at: [3, 3], t: 'A quorum of 100',
+          says: 'The House itself needs 218.',
+          more: 'When amending ends, the Committee **rises** and reports the bill to the House, which votes on the amendments it adopted and then on passage.',
+        },
       ],
       check: 'pc.c4',
     },
     {
-      id: "recommit", title: "Know the previous question and recommittal", p: "hrule-cow", hl: [6, 7, 8],
-      body: [
-        "Ordering the previous question ends debate and forces a vote. On a special rule, the minority tries to defeat it so it can offer its own amendment to the rule.",
-        "Before passage, an opponent may move to recommit the bill to committee. Under the current rule the motion carries no instructions, so it cannot amend the bill, and it is not debatable.",
-      ],
-      notes: [
-        { at: 6, t: "Ends debate" },
-        { at: 7, t: "No instructions", b: "Preference goes to a Member opposed to the bill." },
-        { at: 8, t: "No debate on it" },
+      id: 'recommit',
+      title: 'Know the previous question and recommittal',
+      p: 'hrule-cow',
+      look: 'The House is about to vote. What can the other side still do?',
+      stops: [
+        {
+          at: [6, 6], t: 'Debate is over',
+          says: 'The **previous question** cuts off debate and forces a vote. On a special rule, the minority tries to defeat it so it can offer its own change.',
+        },
+        {
+          at: [7, 7], t: 'One last motion',
+          says: 'Someone opposed to the bill can move to send it back to committee. {without instructions} means the motion can’t amend the bill.',
+          change: 'With instructions, a motion to recommit could carry an amendment. The current rule doesn’t allow that.',
+        },
+        {
+          at: [8, 8], t: 'And no debate on it',
+          says: 'The previous question is already ordered.',
+        },
       ],
       check: 'pc.c5',
     },
     {
-      id: "discharge", title: "Read the discharge rule", p: "hrule-xv", hl: [6, 7, 9, 10],
-      body: [
-        "If a committee holds a bill 30 legislative days, any Member may file a discharge petition. Once 218 Members sign, it goes on the discharge calendar. After seven legislative days there, a signer can give notice, and the Speaker must schedule it within two legislative days.",
-        "Petitions often target a special rule instead of the bill (after seven legislative days in Rules), so supporters can set their own terms for debate.",
-      ],
-      notes: [
-        { at: 6, t: "Bill in committee: 30 days" },
-        { at: 7, t: "Special rule: seven days" },
-        { at: 9, t: "218 signatures", b: "Signers can withdraw until the 218th signs." },
-        { at: 10, t: "Seven days, then two" },
+      id: 'discharge',
+      title: 'Read the discharge rule',
+      p: 'hrule-xv',
+      look: 'A committee is sitting on a bill. Count the steps to get it out.',
+      stops: [
+        {
+          at: [6, 6], t: 'Wait 30 legislative days',
+          says: 'Then any Member can file a discharge petition on the bill.',
+        },
+        {
+          at: [7, 7], t: 'Or go after a special rule',
+          says: 'Only seven legislative days in the Rules Committee. Supporters often do this, because the rule lets them set their own terms for debate.',
+        },
+        {
+          at: [9, 9], t: 'Get 218 signatures',
+          says: '{a majority of the total membership}. A signer can back out until the 218th signs.',
+        },
+        {
+          at: [10, 10], t: 'Seven days, then two more',
+          says: 'After seven legislative days on the calendar, a signer announces it. The Speaker then has to schedule it within two legislative days.',
+        },
       ],
       check: 'pc.c6',
     },

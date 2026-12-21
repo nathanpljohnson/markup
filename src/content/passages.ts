@@ -1,5 +1,6 @@
 import type { Passage } from '../types'
 import { ACT_BLOCKS, ACT_REFS } from './act'
+import { refsFor } from './refs'
 
 // Real passages are verbatim from GovInfo (see docs/sources). Typographic quotes replace `` ''.
 // GPO prints headings like "In General" in small caps; ^...^ reproduces that.
@@ -18,6 +19,7 @@ const list: Passage[] = [
   act('tid-ftc', ', sec. 3(b)', 111, 117),
   {
     id: 'tid-top',
+    act: 1,
     source: 'enacted',
     label: 'TAKE IT DOWN Act, Pub. L. 119–12, 139 Stat. 55',
     url: PLAW,
@@ -30,8 +32,8 @@ const list: Passage[] = [
       '1|[e:(a)] ^In General^.—[n:Section 223 of the Communications Act of 1934] ([r:47 U.S.C. 223]) [v:is amended]—',
       '2|[e:(1)] [n:by redesignating subsection (h) as subsection (i)]; and',
       '2|[e:(2)] [n:by inserting after subsection (g) the following]:',
-      '1|[i:“(h) ^Intentional Disclosure of Nonconsensual Intimate Visual Depictions^.—]',
-      '2|[i:“(1) ^Definitions^.—In this subsection:]',
+      '1|[i:“(h) Intentional Disclosure of Nonconsensual Intimate Visual Depictions.—]',
+      '2|[i:“(1) Definitions.—In this subsection:]',
     ],
     foot: 'Excerpt from 139 STAT. 55. Marginal notes and the remaining Act text are omitted.',
   },
@@ -73,6 +75,7 @@ const list: Passage[] = [
   },
   {
     id: 'tid-notice',
+    act: 91,
     source: 'enacted',
     label: 'Pub. L. 119–12, sec. 3(a) (47 U.S.C. 223a note)',
     url: PLAW,
@@ -93,6 +96,8 @@ const list: Passage[] = [
   },
   {
     id: 'tid-enforce',
+    act: 111,
+    start: 'Sec. 3',
     source: 'enacted',
     label: 'Pub. L. 119–12, sec. 3(b)',
     url: PLAW,
@@ -108,6 +113,7 @@ const list: Passage[] = [
   },
   {
     id: 'tid-sec4',
+    act: 118,
     source: 'enacted',
     label: 'Pub. L. 119–12, secs. 4–5 (47 U.S.C. 223a note; 223 note)',
     url: PLAW,
@@ -130,6 +136,8 @@ const list: Passage[] = [
   },
   {
     id: 'tid-amend2',
+    act: 89,
+    start: 'Sec. 2',
     source: 'enacted',
     label: 'Pub. L. 119–12, sec. 2(b)–(c)',
     url: PLAW,
@@ -1655,7 +1663,7 @@ const list: Passage[] = [
     foot: 'Senate Document 113–18, the Standing Rules as revised to January 24, 2013.',
   },
   {
-    id: 'hrule-xii-spons', source: 'document', label: 'Rules of the House, 119th Congress, Rule XII, clause 7, excerpts',
+    id: 'hrule-xii-spons', start: 'Rule XII', source: 'document', label: 'Rules of the House, 119th Congress, Rule XII, clause 7, excerpts',
     url: 'https://clerk.house.gov/legislative/house-rules.pdf',
     blocks: [
       '[e:7.] [e:(b)(1)] The [a:sponsor] of a public bill or public resolution [v:may name] cosponsors. The name of a cosponsor added after the initial printing of a bill or resolution shall appear in the next printing of the bill or resolution on the written request of the sponsor. Such a request [v:may] be submitted to the Speaker [t:at any time until the last committee authorized to consider and report the bill or resolution reports it to the House or is discharged from its consideration].',
@@ -1942,6 +1950,108 @@ const list: Passage[] = [
     ],
     foot: 'Paragraphs (d)(2)(B) and (d)(3) and subsection (e) are omitted.',
   },
+  {
+    id: 'four-forms',
+    source: 'document',
+    label: 'Opening words of S. 146, H.J. Res. 20, H. Con. Res. 14, and H. Res. 5 (119th Congress)',
+    url: IS,
+    extraSources: [
+      { label: 'H.J. Res. 20', url: 'https://www.govinfo.gov/content/pkg/BILLS-119hjres20enr/html/BILLS-119hjres20enr.htm' },
+      { label: 'H. Con. Res. 14', url: 'https://www.govinfo.gov/content/pkg/BILLS-119hconres14enr/html/BILLS-119hconres14enr.htm' },
+      { label: 'H. Res. 5', url: 'https://www.govinfo.gov/content/pkg/BILLS-119hres5eh/html/BILLS-119hres5eh.htm' },
+    ],
+    blocks: [
+      'c|S. 146',
+      'Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled,',
+      'c|H.J. Res. 20',
+      'Resolved by the Senate and House of Representatives of the United States of America in Congress assembled, That Congress disapproves the rule submitted by the Department of Energy relating to “Energy Conservation Program: Energy Conservation Standards for Consumer Gas-fired Instantaneous Water Heaters” (89 Fed. Reg. 105188 (December 26, 2024)), and such rule shall have no force or effect.',
+      'c|H. Con. Res. 14',
+      'Resolved by the House of Representatives (the Senate concurring), SECTION 1. ^Concurrent Resolution on the Budget for Fiscal Year 2025^.',
+      'c|H. Res. 5',
+      'Resolved, SECTION 1. ^Adoption of the Rules of the One Hundred Eighteenth Congress^.',
+    ],
+    foot: 'The first words of each measure. The rest of each is omitted, except that line 4 is the whole joint resolution.',
+  },
+  {
+    id: 'usc-1-1',
+    source: 'code',
+    label: '1 U.S.C. 1 (the Dictionary Act), excerpts',
+    url: 'https://www.govinfo.gov/link/uscode/1/1?type=usc&year=mostrecent&link-type=html',
+    blocks: [
+      '§1. Words denoting number, gender, and so forth',
+      'In determining the meaning of any Act of Congress, [c:unless the context indicates otherwise]—',
+      '1|words importing the singular include and apply to several persons, parties, or things;',
+      '1|words importing the plural include the singular;',
+      '1|words used in the present tense include the future as well as the present;',
+      '1|the words “[d:person]” and “[d:whoever]” include corporations, companies, associations, firms, partnerships, societies, and joint stock companies, as well as individuals;',
+      '1|“[d:officer]” includes any person authorized by law to perform the duties of the office;',
+    ],
+    foot: 'The entries on gender, mental capacity, signatures, oaths, and writing are omitted.',
+  },
+  {
+    id: 'const-executive',
+    source: 'document',
+    label: 'U.S. Constitution, Article II, Section 2, second paragraph',
+    url: 'https://www.archives.gov/founding-docs/constitution-transcript',
+    blocks: [
+      '[a:He] [v:shall have Power], [c:by and with the Advice and Consent of the Senate], to make Treaties, [c:provided two thirds of the Senators present concur];',
+      'and he [v:shall nominate], and [c:by and with the Advice and Consent of the Senate], [v:shall appoint] Ambassadors, other public Ministers and Consuls, Judges of the supreme Court, and all other Officers of the United States, whose Appointments are not herein otherwise provided for, and which shall be established by Law:',
+      'but the [a:Congress] [v:may by Law vest] the Appointment of such inferior Officers, as they think proper, in the President alone, in the Courts of Law, or in the Heads of Departments.',
+    ],
+    foot: 'One sentence, split into three lines here. “He” is the President.',
+  },
+  {
+    id: 'srule-xiv',
+    source: 'document',
+    label: 'Standing Rules of the Senate, Rule XIV, paragraphs 2–4, excerpts',
+    url: 'https://www.govinfo.gov/content/pkg/CDOC-113sdoc18/pdf/CDOC-113sdoc18.pdf',
+    blocks: [
+      'RULE XIV. BILLS, JOINT RESOLUTIONS, RESOLUTIONS, AND PREAMBLES THERETO',
+      '[e:2.] Every bill and joint resolution [v:shall receive three readings] previous to its passage which readings on demand of any Senator shall be on three different legislative days, …',
+      '[e:3.] No bill or joint resolution [v:shall be committed or amended] until it shall have been twice read, after which it [v:may be referred to a committee]; …',
+      '[e:4.] … every bill and joint resolution introduced on leave, and every bill and joint resolution of the House of Representatives which shall have received a first and second reading without being referred to a committee, shall, [c:if objection be made to further proceeding thereon], [v:be placed on the Calendar].',
+    ],
+    foot: 'Senate Document 113–18, the Standing Rules as revised to January 24, 2013. Omissions drop how readings are announced, same-day readings for reference, and the rule for reported bills.',
+  },
+  {
+    id: 'budget-632',
+    source: 'code',
+    label: '2 U.S.C. 632(a), (b) (Congressional Budget Act, § 301), excerpts',
+    url: 'https://www.govinfo.gov/link/uscode/2/632?type=usc&year=mostrecent&link-type=html',
+    blocks: [
+      '§632. Annual adoption of concurrent resolution on the budget',
+      '[e:(a)] [t:On or before April 15 of each year], the [a:Congress] [v:shall complete action on] a [d:concurrent resolution on the budget] for the fiscal year beginning on October 1 of such year. The concurrent resolution [v:shall set forth] appropriate levels for the fiscal year beginning on October 1 of such year and for at least each of the 4 ensuing fiscal years for the following—',
+      '1|[e:(1)] totals of new budget authority and outlays;',
+      '1|[e:(2)] total Federal revenues and the amount, if any, by which the aggregate level of Federal revenues should be increased or decreased by bills and resolutions to be reported by the appropriate committees;',
+      '1|[e:(3)] the surplus or deficit in the budget;',
+      '1|[e:(4)] new budget authority and outlays for each major functional category, based on allocations of the total levels set forth pursuant to [r:paragraph (1)];',
+      '1|[e:(5)] the public debt;',
+      'c|∗ ∗ ∗ ∗ ∗ ∗ ∗',
+      '[e:(b)] The concurrent resolution on the budget [v:may]—',
+      '1|[e:(2)] include reconciliation directives described in [r:section 641 of this title];',
+    ],
+    foot: 'The subsection headings, paragraphs (a)(6) and (7) on Social Security, and the rest of subsection (b) are omitted.',
+  },
+  {
+    id: 'gao-ig',
+    source: 'code',
+    label: '31 U.S.C. 717(b) and 5 U.S.C. 404(a), excerpts',
+    url: 'https://www.govinfo.gov/link/uscode/31/717?type=usc&year=mostrecent&link-type=html',
+    extraSources: [{ label: '5 U.S.C. 404', url: 'https://www.govinfo.gov/link/uscode/5/404?type=usc&year=mostrecent&link-type=html' }],
+    blocks: [
+      '§717. Evaluating programs and activities of the United States Government',
+      '[e:(b)] The [a:Comptroller General] [v:shall evaluate] the results of a program or activity the Government carries out under existing law—',
+      '1|[e:(1)] on the initiative of the Comptroller General;',
+      '1|[e:(2)] when either House of Congress orders an evaluation; or',
+      '1|[e:(3)] when a committee of Congress with jurisdiction over the program or activity requests the evaluation.',
+      'c|∗ ∗ ∗ ∗ ∗ ∗ ∗',
+      '§404. Duties and responsibilities',
+      '[e:(a)] … It [v:shall be the duty and responsibility] of [a:each Inspector General], with respect to the establishment within which the Inspector General’s Office is established—',
+      '1|[e:(1)] to provide policy direction for and to conduct, supervise, and coordinate audits and investigations relating to the programs and operations of the establishment;',
+      '1|[e:(5)] to keep the head of the establishment and Congress fully and currently informed, by means of the reports required by [r:section 405 of this title] and otherwise, concerning fraud and other serious problems, …',
+    ],
+    foot: 'Section 717 is in title 31 and section 404 is in title 5. Other subsections and paragraphs are omitted.',
+  },
 ]
 
-export const PASSAGES: Record<string, Passage> = Object.fromEntries(list.map((p) => [p.id, p]))
+export const PASSAGES: Record<string, Passage> = Object.fromEntries(list.map((p) => [p.id, { ...p, refs: p.refs ?? refsFor(p.id, p.blocks) }]))

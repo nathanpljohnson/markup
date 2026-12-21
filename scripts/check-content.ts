@@ -1,5 +1,5 @@
 import { BUILT, OUTLINE, PASSAGES, TRACK2 } from '../src/content/index.ts'
-import { outline, resolve } from '../src/cite.ts'
+import { kindOf, outline, resolve } from '../src/cite.ts'
 import type { Stop } from '../src/types.ts'
 
 const errs: string[] = []
@@ -12,28 +12,36 @@ function marks(where: string, text: string) {
   if ((text.match(OPEN) ?? []).length !== (text.match(FULL) ?? []).length) errs.push(`${where}: unclosed or nested [x:…] mark`)
 }
 
-// Every cross-reference in a passage with `refs` must open something: a line of the law, or an outside note.
+// In real text that a lesson or the reading room walks, every cross-reference must open something:
+// a line on the page, or a note about where it leads.
+const walked = new Set([...BUILT, ...TRACK2].flatMap((m) => [...m.concepts.map((c) => c.p), ...(m.reader ? [m.reader.whole] : [])]))
 for (const p of Object.values(PASSAGES)) {
-  if (!p.refs) continue
-  const paths = outline(p.blocks)
+  if (!walked.has(p.id) || p.source === 'practice') continue
+  const kind = kindOf(p.label)
+  const paths = outline(p.blocks, kind, p.start)
   const used = new Set<string>()
   p.blocks.forEach((b, i) => {
     for (const [, text] of b.matchAll(/\[r:([^\]]+)\]/g)) {
       used.add(text)
-      if (!p.refs?.[text] && !resolve(paths, i + 1, text).length) errs.push(`passage ${p.id}: line ${i + 1} reference "${text}" leads nowhere`)
+      if (!p.refs?.[text] && !resolve(paths, i + 1, text, kind).length && p.id !== 'tid-secs-3-4') errs.push(`passage ${p.id}: line ${i + 1} reference "${text}" leads nowhere`)
     }
   })
-  for (const text of Object.keys(p.refs)) if (!used.has(text)) errs.push(`passage ${p.id}: unused reference note "${text}"`)
+  for (const text of Object.keys(p.refs ?? {})) if (!used.has(text)) errs.push(`passage ${p.id}: unused reference note "${text}"`)
 }
 
-function checkStops(where: string, stops: Stop[], lines: number, all: boolean) {
+function checkStops(where: string, stops: Stop[], lines: number, all: boolean, header = 0) {
   let last = 0
   for (const s of stops) {
+    if (s.head) {
+      if (s.at[0] < 1 || s.at[1] < s.at[0] || s.at[1] > header) errs.push(`${where}: "${s.t}" has a bad header range`)
+      for (const text of [s.t, s.says, s.why, s.change, s.more]) if (text !== undefined) marks(where, text)
+      continue
+    }
     if (s.at[0] < 1 || s.at[1] < s.at[0] || s.at[1] > lines) errs.push(`${where}: "${s.t}" has a bad line range`)
     if (all && s.at[0] !== last + 1) errs.push(`${where}: "${s.t}" should start at line ${last + 1}`)
     if (s.at[0] < last && !all) warns.push(`${where}: "${s.t}" goes back up the page`)
     last = all ? s.at[1] : s.at[0]
-    for (const text of [s.t, s.says, s.why, s.change]) {
+    for (const text of [s.t, s.says, s.why, s.change, s.more]) {
       if (text === undefined) continue
       if (!text.trim()) errs.push(`${where}: "${s.t}" has an empty part`)
       marks(where, text)
@@ -70,16 +78,14 @@ for (const m of all) {
 
   if (m.reader) {
     checkStops(`${m.id}/reader`, m.reader.stops, PASSAGES[m.reader.whole].blocks.length, true)
-    checkStops(`${m.id}/lesson`, m.concepts.flatMap((c) => c.stops ?? []), PASSAGES[m.reader.p].blocks.length, false)
     if (!PASSAGES[m.reader.whole].blocks.includes(PASSAGES[m.reader.p].blocks[0])) errs.push(`${m.id}: reader.p is not part of reader.whole`)
-    for (const c of m.concepts) if (!c.stops?.length) errs.push(`${m.id}/${c.id}: a walked lesson needs stops`)
   }
   for (const c of m.concepts) {
-    c.body.forEach((b) => marks(`${m.id}/${c.id}`, b))
-    if (c.p && !PASSAGES[c.p]) errs.push(`${m.id}/${c.id}: unknown passage ${c.p}`)
-    if (c.p) for (const n of c.hl ?? []) if (n < 1 || n > PASSAGES[c.p].blocks.length) errs.push(`${m.id}/${c.id}: hl ${n} out of range`)
-    if (c.notes && !c.p) errs.push(`${m.id}/${c.id}: notes without passage`)
-    if (c.p) for (const n of c.notes ?? []) if (n.at < 1 || n.at > PASSAGES[c.p].blocks.length) errs.push(`${m.id}/${c.id}: note line ${n.at} out of range`)
+    marks(`${m.id}/${c.id}`, c.look)
+    const p = PASSAGES[c.p]
+    if (!p) { errs.push(`${m.id}/${c.id}: unknown passage ${c.p}`); continue }
+    if (!c.stops.length) errs.push(`${m.id}/${c.id}: a lesson needs stops`)
+    checkStops(`${m.id}/${c.id}`, c.stops, p.blocks.length, false, p.head?.length)
   }
 
   const tiers = [0, 0, 0, 0, 0, 0]

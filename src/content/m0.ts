@@ -17,11 +17,25 @@ export const m0: Module = {
     {
       id: 'measures',
       title: 'Only two kinds of measures become law',
-      body: [
-        'Congress uses four forms of legislation, each of which can originate in either chamber. Only **bills** (H.R., S.) and **joint resolutions** (H.J.Res., S.J.Res.) go to the President and can become law. There is no legal difference between a law that started as a bill and one that started as a joint resolution.',
-        '- Concurrent resolutions (H.Con.Res., S.Con.Res.) pass both chambers but are never presented to the President. Use: the budget resolution, adjournments of more than three days, sense-of-Congress statements.',
-        '- Simple resolutions (H.Res., S.Res.) act only in one chamber. Use: House special rules, chamber rules, commemorations.',
-        '- One exception to remember: a joint resolution proposing a constitutional amendment skips the President and goes to the states.',
+      p: 'four-forms',
+      look: 'Look at the first word of each one. It tells you what kind of measure you’re holding.',
+      stops: [
+        {
+          at: [1, 2], t: 'Bill: “Be it enacted”',
+          says: '**Bills** (H.R., S.) go to the President and can become law. Any of these four forms can start in either chamber.',
+        },
+        {
+          at: [3, 4], t: 'Joint resolution: also makes law',
+          says: '**Joint resolutions** (H.J. Res., S.J. Res.) go to the President too. A law that began as one is no different from a law that began as a bill. One exception: a joint resolution proposing a constitutional amendment skips the President and goes to the states.',
+        },
+        {
+          at: [5, 6], t: 'Concurrent resolution: both chambers, no President',
+          says: '{the Senate concurring} means both chambers must agree. It is never presented to the President, so it isn’t law. Congress uses it for the budget resolution, adjournments of more than three days, and sense-of-Congress statements.',
+        },
+        {
+          at: [7, 8], t: 'Simple resolution: one chamber',
+          says: '{Resolved} stands alone, with no other chamber named. It governs only the chamber that passes it. Uses: House special rules, chamber rules, and commemorations.',
+        },
       ],
       check: 'm0.c1',
     },
@@ -29,15 +43,28 @@ export const m0: Module = {
       id: 'numbers',
       title: 'Bill, Act, Public Law, Statutes at Large',
       p: 'tid-top',
-      body: [
-        'Once a bill passes its first chamber, the printed text is headed "An Act". Once enacted as a public law, it gets a **Public Law number**: {Public Law 119–12} is the 12th public law enacted by the 119th Congress, numbered in order of enactment.',
-        'Each law is first printed alone as a **slip law**, then compiled in the **Statutes at Large** by volume and page: {139 Stat. 55} is volume 139, page 55.',
-        'Neither the slip law nor the Statutes at Large is updated when later laws amend it. They show the text as enacted, frozen.',
-      ],
-      notes: [
-        { at: 1, t: "Enacting clause opens the Act" },
-        { at: 3, t: "Short title: the Act’s name" },
-        { at: 5, t: "Amends an Act, cites the Code", b: "Title 47 is not positive law, so the Act is amended and the Code cite only locates it." },
+      look: 'Each stage gives the text a new name or number. Find them in the header and the citation.',
+      stops: [
+        {
+          at: [1, 2], head: true, t: 'The Public Law number',
+          says: '{Public Law 119–12} is the 12th public law of the 119th Congress, numbered in order of enactment.',
+        },
+        {
+          at: [3, 3], head: true, t: '“An Act”, not “A Bill”',
+          says: 'The heading changes once a bill passes its first chamber. By the time it’s a public law, it has carried this heading for a while.',
+        },
+        {
+          at: [1, 1], t: 'The page it was printed on',
+          says: 'This text starts at 139 Stat. 55: volume 139 of the **Statutes at Large**, page 55. Each law is first printed alone as a **slip law**, then bound into those volumes. Neither is updated when a later law amends it. They show the text as enacted, frozen.',
+        },
+        {
+          at: [3, 3], t: 'The name people use',
+          says: 'The short title. Section 1 of this law gives it two, one long and one short.',
+        },
+        {
+          at: [5, 5], t: 'It changes another law',
+          says: 'The Communications Act is being amended. The U.S.C. cite in parentheses shows where to find that Act’s current text.',
+        },
       ],
       check: 'm0.c2',
     },
@@ -45,15 +72,21 @@ export const m0: Module = {
       id: 'code',
       title: 'Where the pieces land in the U.S. Code',
       p: 'tid-history',
-      hl: [1, 2, 3],
-      body: [
-        'The U.S. Code arranges current law by subject in 54 titles, and the Law Revision Counsel updates it as laws change. A single Act gets scattered across it.',
-        '- Amendments to an existing Act change that Act\'s Code section. TAKE IT DOWN sec. 2 amended 47 U.S.C. 223.',
-        '- Freestanding sections that do not amend anything are often placed in a **note** under a related section: {47 USC 223a note}. A note can be real, binding law. It is not commentary just because it is called a note.',
-        'The margin notes in the slip law (the {<<NOTE: …>>} text) can point to related Code sections or notes. Use the Code and classification tables to confirm placement.',
-      ],
-      notes: [
-        { at: 2, t: 'A note can be binding', b: 'Section 3 amends nothing, so it was filed as a note under 223a. It is still law.' },
+      look: 'Read the notes in double brackets. They show where each section landed in the U.S. Code.',
+      stops: [
+        {
+          at: [1, 1], t: 'A section filed as a note',
+          says: 'The U.S. Code arranges current law by subject in 54 titles, and one Act gets scattered across it. The short title landed in a **note** under 47 U.S.C. 609. Section 2 isn’t listed here. It amended 47 U.S.C. 223, so it changed that section’s own text.',
+        },
+        {
+          at: [2, 2], t: 'A note can be binding',
+          says: 'Section 3 amends nothing, so it was filed as a note under 223a. It is still law. It isn’t commentary just because it’s called a note.',
+          why: 'The Law Revision Counsel decides where freestanding text goes. Filing it as a note puts it beside related law without inventing a new section number.',
+        },
+        {
+          at: [3, 3], t: 'Same law, different spot',
+          says: 'Section 5 went to a note under 223. Margin notes point you to the place. Confirm it in the Code or its classification tables.',
+        },
       ],
       check: 'm0.c3',
     },
@@ -61,14 +94,17 @@ export const m0: Module = {
       id: 'positive',
       title: 'Positive law: why citations come in two styles',
       p: 'tid-top',
-      hl: [5],
-      body: [
-        'About half the Code\'s titles have been **enacted as positive law**: Congress re-passed the title itself, so the Code text *is* the law. Title 18 (crimes) is one. Bills amend these directly: {section 2256 of title 18, United States Code}.',
-        'The other titles are only **prima facie evidence** of the law (1 U.S.C. 204). The underlying Act is the law, so bills amend the Act and add the Code cite as a finding aid: {Section 223 of the Communications Act of 1934 (47 U.S.C. 223)}.',
-        'If a non-positive-law Code title and the Statutes at Large disagree, the Statutes at Large wins.',
-      ],
-      notes: [
-        { at: 5, t: 'Amends the Act, not the Code', b: 'Title 47 is not positive law. The Communications Act is the law, and the Code cite is a finding aid.' },
+      look: 'Line 5 names an Act first and a Code section second. Find out why.',
+      stops: [
+        {
+          at: [5, 5], t: 'Amends the Act, not the Code',
+          says: 'Title 47 was never passed as law in its own right. It is only **prima facie evidence** of the law (1 U.S.C. 204). So the bill amends the Communications Act and adds {47 U.S.C. 223} as a finding aid. If the two ever disagree, the Statutes at Large wins.',
+          more: 'In a title enacted as **positive law**, like title 18, the Code text is the law. The bill would name the Code directly: “Section 2256 of title 18, United States Code, is amended”. About half the titles work that way.',
+        },
+        {
+          at: [6, 6], t: 'The edit lands in the Act',
+          says: 'Subsection (h) here means (h) of section 223 of the Communications Act. The Code is updated to match.',
+        },
       ],
       check: 'm0.c4',
     },
@@ -76,17 +112,24 @@ export const m0: Module = {
       id: 'versions',
       title: 'Which version are you holding?',
       p: 'tid-is-head',
-      body: [
-        'Every printing has a version code. GovInfo puts it in the file name: {BILLS-119s146is} is S. 146, 119th Congress, introduced in Senate.',
-        '- IH / IS: introduced. The header says "A BILL".',
-        '- RH / RS: reported by committee, often with the committee\'s changes.',
-        '- EH / ES: engrossed, as passed by the first chamber. Now headed "AN ACT".',
-        '- ENR: enrolled, the identical text both chambers passed, sent to the President. Enrollment does not enact it. It can become law by signature, veto override, or after 10 days without a return (Sundays excepted), provided adjournment does not prevent return.',
-        'A bill keeps its number in the other chamber. S. 146 stayed S. 146 in the House.',
-      ],
-      notes: [
-        { at: 1, t: "Same words in every printing", b: "The version code sits in the file name, such as BILLS-119s146is, not in these lines." },
-        { at: 3, t: "Short title, unchanged by version" },
+      look: 'Before you read a word of a bill, work out which printing you have.',
+      stops: [
+        {
+          at: [1, 3], head: true, t: 'Congress, session, number',
+          says: '{S. 146} of the 119th. A bill keeps its number in the other chamber, so it stayed S. 146 in the House. GovInfo adds the version to the file name: BILLS-119s146**is** means introduced in the Senate.',
+        },
+        {
+          at: [8, 8], head: true, t: '“A BILL” means introduced',
+          says: 'IH and IS are introduced versions. RH and RS were reported by a committee, often with its changes. EH and ES are **engrossed**, as passed by the first chamber, and the heading becomes “AN ACT”.',
+        },
+        {
+          at: [1, 1], t: 'The last version',
+          says: 'ENR is **enrolled**: the identical text both chambers passed, sent to the President. Enrollment doesn’t make it law. It becomes law by signature, by veto override, or after 10 days without a return (Sundays excepted), as long as adjournment doesn’t prevent return.',
+        },
+        {
+          at: [3, 3], t: 'These lines won’t tell you',
+          says: 'The enacting clause and short title often read the same in every printing. Check the header or the file name.',
+        },
       ],
       check: 'm0.c5',
     },
@@ -94,16 +137,24 @@ export const m0: Module = {
       id: 'history',
       title: 'Legislative history and companion bills',
       p: 'tid-history',
-      hl: [5, 6, 7, 8, 9],
-      body: [
-        'The legislative history note at the end of a slip law lists reports, floor action, and related bills. {S. 146 (H.R. 633)} means H.R. 633 was a related bill, usually a **companion** with the same or similar text, introduced in the other chamber.',
-        'Here the House committee (Energy and Commerce) reported H.R. 633, but the House then passed the Senate\'s S. 146 instead. So the House report explains a companion, not the exact bill that became law. Check that the texts match before relying on it.',
-        'Bills that have not been enacted die when a Congress ends. A new Congress starts from zero.',
-      ],
-      notes: [
-        { at: 5, t: 'The related bill', b: 'H.R. 633 was the House companion.' },
-        { at: 6, t: 'Check the match', b: 'This report explains H.R. 633, not the S. 146 text that became law.' },
-        { at: 9, t: 'What the House passed', b: 'The Senate’s bill, S. 146.' },
+      look: 'Read the history note at the bottom from top to bottom. It’s the bill’s life story.',
+      stops: [
+        {
+          at: [4, 4], t: 'The day it became law',
+          says: 'The approval date is the day the President signed.',
+        },
+        {
+          at: [5, 5], t: 'The related bill',
+          says: '{S. 146 (H.R. 633)} names the bill that became law, then a related one. That is usually a **companion**: the same or similar text in the other chamber.',
+        },
+        {
+          at: [6, 6], t: 'Check the match',
+          says: 'This report explains H.R. 633, not the S. 146 text that became law. Compare the two texts before you rely on it.',
+        },
+        {
+          at: [7, 9], t: 'What each chamber passed',
+          says: 'Both passed S. 146, the Senate’s bill. The House set its own H.R. 633 aside. A bill that isn’t enacted dies when its Congress ends, and a new Congress starts from zero.',
+        },
       ],
       check: 'm0.c6',
     },

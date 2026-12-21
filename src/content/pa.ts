@@ -15,67 +15,148 @@ export const pa: Module = {
   ],
   concepts: [
     {
-      id: "status", title: "Read the latest action",
-      p: "tid-is-head",
-      body: [
-        "An introduced header records the original sponsor and referral. Find the latest dated action before describing current status.",
-        "A committee vote to order a bill reported, a published reported print, and floor passage are different milestones.",
-      ],
-      notes: [
-        { at: 1, t: "Enacting clause: the body begins", b: "Sponsor, date and referral sit in the header above this line." },
-        { at: 3, t: "Short title says nothing of status" },
+      id: 'status',
+      title: 'Read the latest action',
+      p: 'tid-is-head',
+      look: 'Try to tell from this page where the bill stands today. You can’t, and that’s the point.',
+      stops: [
+        {
+          at: [1, 3], head: true, t: 'Which bill',
+          says: 'You need the Congress and the number to look up its status.',
+        },
+        {
+          at: [5, 6], head: true, t: 'One date',
+          says: 'The day it was introduced. Everything since then is somewhere else.',
+        },
+        {
+          at: [7, 7], head: true, t: 'Where it started',
+          says: 'The original sponsors and the first committee.',
+        },
+        {
+          at: [8, 8], head: true, t: 'Introduced, not passed',
+          says: '{A BILL} is the heading on an introduced print. For current status, find the latest dated action.',
+          more: 'A committee vote to report a bill, the printed reported version, and passage on the floor are three different milestones. Don’t call one by another’s name.',
+        },
+        {
+          at: [3, 3], t: 'The short title doesn’t help',
+          says: 'It gives a name, not a status.',
+        },
       ],
       check: 'pa.c1',
     },
     {
-      id: "measures", title: "The designation sets the procedural path",
-      body: [
-        "Bills and ordinary joint resolutions can become law. Concurrent resolutions act through both chambers. Simple resolutions handle matters of one chamber.",
-        "A joint resolution proposing a constitutional amendment follows Article V and goes to the states without presidential presentment.",
+      id: 'measures',
+      title: 'The designation sets the procedural path',
+      p: 'four-forms',
+      look: 'Read the first words of each. They tell you who has to agree.',
+      stops: [
+        {
+          at: [1, 2], t: 'A bill',
+          says: 'Both chambers, then the President. It can become law.',
+        },
+        {
+          at: [3, 4], t: 'A joint resolution',
+          says: 'The same path as a bill. One exception: a constitutional amendment proposed under Article V goes to the states, not to the President.',
+        },
+        {
+          at: [5, 6], t: 'A concurrent resolution',
+          says: '{the Senate concurring}: both chambers, no President. It isn’t law.',
+        },
+        {
+          at: [7, 8], t: 'A simple resolution',
+          says: 'One chamber, for its own business.',
+        },
       ],
       check: 'pa.c2',
     },
     {
-      id: "agreement", title: "Follow the vehicle and its text",
-      body: [
-        "Before presentment, both chambers must agree to the same legislative vehicle and wording. Check the number and any amendments.",
-        "The chambers can resolve differences through exchanges of amendments or by adopting a conference report.",
+      id: 'agreement',
+      title: 'Follow the vehicle and its text',
+      p: 'ver-pingpong',
+      look: 'Two chambers, one bill number. Check whether the words match yet.',
+      stops: [
+        {
+          at: [2, 2], t: 'Follow the number',
+          says: 'The Senate passes H.R. 2100, the House’s own bill. That’s the **vehicle**.',
+        },
+        {
+          at: [4, 5], t: 'The words don’t match yet',
+          says: 'The Senate changed one word and added a sunset.',
+        },
+        {
+          at: [7, 7], t: 'Still not done',
+          says: 'The House agrees but edits the sunset, so the Senate has to answer.',
+          more: 'Before a bill goes to the President, both chambers must pass the same measure with the same words. They get there by trading amendments like this, or with a conference report.',
+        },
       ],
       check: 'pa.c3',
     },
     {
-      id: "presentment", title: "Find evidence of enactment",
-      p: "tid-history",
-      body: [
-        "An enrolled version reflects agreement and is prepared for presentment. A signature, veto override, or expiration of the constitutional period without return can enact a bill.",
-        "The period is 10 days excluding Sundays. If adjournment prevents return and the President does not sign, the bill does not become law.",
-      ],
-      notes: [
-        { at: 4, t: "Approval date: signed into law" },
-        { at: 8, t: "Senate passage" },
-        { at: 9, t: "House passage of the same vehicle" },
+      id: 'presentment',
+      title: 'Find evidence of enactment',
+      p: 'tid-history',
+      look: 'Look for proof that this became law.',
+      stops: [
+        {
+          at: [4, 4], t: 'It was signed',
+          says: 'The approval date settles it. A bill can also become law by a veto override, or if the President does nothing for 10 days, not counting Sundays.',
+          more: 'If adjournment keeps the President from returning it and the President doesn’t sign, the bill dies.',
+        },
+        {
+          at: [8, 8], t: 'The Senate passed it',
+          says: 'On this date.',
+        },
+        {
+          at: [9, 9], t: 'The House passed the same bill',
+          says: 'With both chambers on one text, it could be enrolled and presented.',
+        },
       ],
       check: 'pa.c4',
     },
     {
-      id: "executive", title: "Recognize Senate executive business",
-      body: [
-        "A PN identifier points to a presidential nomination. Senate confirmation supplies advice and consent to an appointment.",
-        "For a treaty the Senate considers a resolution of ratification. The Constitution requires two-thirds of Senators present to concur. Ratification is a later executive step.",
+      id: 'executive',
+      title: 'Recognize Senate executive business',
+      p: 'const-executive',
+      look: 'The Senate has jobs the House doesn’t. Find them in the Constitution.',
+      stops: [
+        {
+          at: [1, 1], t: 'Treaties: two-thirds of those present',
+          says: 'The Senate votes on a resolution of ratification. Ratifying the treaty is a later step, and the President takes it.',
+          change: '“Two thirds of the Senators” would count everyone, there or not. {present} makes it a share of who shows up.',
+        },
+        {
+          at: [2, 2], t: 'Appointments: advice and consent',
+          says: 'The President nominates, and the Senate confirms. On Congress.gov, a number that starts with PN is a presidential nomination.',
+        },
+        {
+          at: [3, 3], t: 'Some offices can skip the Senate',
+          says: 'Congress can pass a law letting the President, a court, or a department head fill lower offices.',
+        },
       ],
       check: 'pa.c5',
     },
     {
-      id: "documents", title: "Choose a source suited to the question",
-      p: "tid-history",
-      body: [
-        "Use an action record for status, a bill version for wording at a particular stage, the slip law for text as enacted, and the Congressional Record for floor proceedings.",
-        "A report explains the committee’s work. Check the measure it accompanied and compare its text with the provision you are researching.",
-      ],
-      notes: [
-        { at: 5, t: "Vehicle, companion in parentheses" },
-        { at: 6, t: "Report on the companion bill" },
-        { at: 7, t: "Record volume for floor remarks" },
+      id: 'documents',
+      title: 'Choose a source suited to the question',
+      p: 'tid-history',
+      look: 'Each line points to a different source. Match the source to your question.',
+      stops: [
+        {
+          at: [4, 4], t: '“Is it law?”',
+          says: 'An action record or this note. For the enacted words, use the slip law.',
+        },
+        {
+          at: [5, 5], t: '“What did it say back then?”',
+          says: 'Find the bill, then the version from that stage.',
+        },
+        {
+          at: [6, 6], t: '“Why did the committee do it?”',
+          says: 'The report. Check which bill it goes with. This one explains H.R. 633, so compare the text before you quote it.',
+        },
+        {
+          at: [7, 7], t: '“What was said on the floor?”',
+          says: 'The Congressional Record.',
+        },
       ],
       check: 'pa.c6',
     },
