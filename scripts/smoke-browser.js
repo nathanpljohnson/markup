@@ -76,7 +76,8 @@ async (page) => {
   await page.evaluate(() => {
     const key = 'markup.v1'
     const state = JSON.parse(localStorage.getItem(key))
-    state.seen.push(...Array.from({ length: 10 }, (_, i) => `m18.g${i + 1}`))
+    // Drop earlier sections' seen questions: the Gauntlet would mix two in, and one could come up first.
+    state.seen = Array.from({ length: 10 }, (_, i) => `m18.g${i + 1}`)
     const ids = Array.from({ length: 22 }, (_, i) => `m0.d${i + 1}`)
     state.srs = Object.fromEntries(ids.map((id) => [id, { box: 0, due: Date.now() - 1000 }]))
     localStorage.setItem(key, JSON.stringify(state))
