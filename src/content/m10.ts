@@ -180,7 +180,7 @@ export const m10: Module = {
       id: "m10.d4", tier: 3, concept: "punctuation", p: "amend-edit", hl: [3, 8],
       ask: "What punctuation remains at the end of paragraph (1) after Instruction 4?",
       opts: [
-        { t: "A semicolon", ok: true, why: "Instruction 4 strikes only the word “and” at the end of paragraph (1). The preceding semicolon is outside the quoted strike target and remains.", at: [9] },
+        { t: "A semicolon", ok: true, why: "Instruction 4 strikes only the word “and” at the end of paragraph (1). The preceding semicolon is outside the quoted strike target and remains.", at: [3, 8] },
         { t: "A period", why: "No period is inserted for paragraph (1)." },
         { t: "A semicolon and and", why: "The terminal word is removed." },
         { t: "No punctuation", why: "The instruction names and, not the semicolon." },

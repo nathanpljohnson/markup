@@ -313,7 +313,7 @@ export const m13: Module = {
       id: "m13.d16", tier: 3, concept: "cr", p: "cr-practice", hl: [3, 4, 5, 6],
       ask: "The CJS appropriations Act for fiscal year 2027 is enacted on December 5, 2026. When do CR funds for CJS programs stop?",
       opts: [
-        { t: "December 5, 2026, the first trigger", ok: true, why: "Enactment of the applicable Act comes before the fallback date.", at: [3, 5] },
+        { t: "December 5, 2026, the first trigger", ok: true, why: "Enactment of the applicable Act comes before the fallback date.", at: [3, 4, 5] },
         { t: "December 18, 2026, the fixed date", why: "The CR ends at whichever trigger comes first.", at: [3, 6] },
         { t: "September 30, 2027", why: "A CR is not a full-year Act." },
         { t: "When the President signs a new CR", why: "That is not one of the listed triggers." },

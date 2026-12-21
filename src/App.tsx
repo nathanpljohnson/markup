@@ -1,8 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Congress } from './components/Congress'
 import { Home } from './components/Home'
 import { Reference } from './components/Reference'
 import { Logo, ThemeToggle } from './components/ui'
+import { focusMainHeading } from './focus'
 import { OUTLINE } from './content/outline'
 import { canSave, dueCards, useStore } from './store'
 import contentIndex from '../generated/index.json'
@@ -70,6 +71,13 @@ export default function App() {
     window.addEventListener('hashchange', update)
     return () => window.removeEventListener('hashchange', update)
   }, [])
+
+  const screen = section?.id ?? page
+  const firstScreen = useRef(true)
+  useEffect(() => {
+    if (firstScreen.current) firstScreen.current = false
+    else focusMainHeading()
+  }, [screen])
 
   useEffect(() => {
     document.title = section ? `${section.title} | Markup`

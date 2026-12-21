@@ -537,7 +537,7 @@ const list: Passage[] = [
       "[e:(d)] Grants may be awarded [t:for fiscal year 2028 and each fiscal year thereafter].",
       "[e:(e)] The amendments made by subsection (a) take effect on [t:January 1, 2028] and apply to applications filed [t:on or after April 1, 2028].",
       "[e:(f)] The alternative review process takes effect upon the Director’s certification of readiness.",
-      "[e:(g)] The waiver authority under subsection (f) shall terminate on [t:September 30, 2030].",
+      "[e:(g)] The Director’s authority to waive the deadline in subsection (b) shall terminate on [t:September 30, 2030].",
       "[e:(h)] The Director shall report by [t:March 1, 2028] and by the same date annually thereafter.",
       "[e:(i)] The Inspector General shall conduct a review not less frequently than once every 2 years, starting on January 1, 2028.",
       "[e:(j)] The congressional review period closes after 15 days of continuous session. In calculating this period, exclude each day when either chamber is adjourned for more than 3 days to a day certain.",

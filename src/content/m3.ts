@@ -575,7 +575,7 @@ export const m3: Module = {
         2,
         3
       ],
-      ask: "The office acknowledges every application and works toward 30 days but misses that deadline. What can be concluded from those facts alone?",
+      ask: "Every applicant receives an acknowledgment, and the office works toward 30 days but misses that deadline. What can be concluded from those facts alone?",
       opts: [
         {
           t: "Receipt was met; the missed target alone does not show breach of the effort duty",

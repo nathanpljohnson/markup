@@ -402,7 +402,7 @@ export const pc: Module = {
         { t: "A floor amendment via Rules", ok: true, why: "Rules decides which floor amendments are in order." },
         { t: "A motion to recommit", why: "It carries no amendments." },
         { t: "Amending the conference report", why: "Conference reports are not amendable." },
-        { t: "A suspension vote", why: "The NDAA is not taken up under suspension." },
+        { t: "A suspension vote", why: "Suspension allows no amendments, so it offers no opening." },
       ],
     },
     {

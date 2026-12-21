@@ -148,7 +148,7 @@ export const pj: Module = {
         { t: "No; debate is capped at 10 hours", ok: true, why: "Limited debate means a majority can pass it.", at: [6] },
         { t: "Yes; cloture is needed", why: "Debate is capped by statute." },
         { t: "Yes, after 10 hours", why: "Debate ends at 10 hours." },
-        { t: "Only on the motion to proceed", why: "The motion is not debatable this way." },
+        { t: "Only on the motion to proceed", why: "The motion to proceed is not debatable, per CRS IF10023." },
       ],
     },
     {

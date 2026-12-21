@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { inline } from '../marks'
 import { ICONS, PASS, titleName } from '../progress'
 import { getState, saveSession, updateModule, useStore } from '../store'
@@ -11,6 +11,7 @@ import { Lesson } from './Lesson'
 import { SourceLink } from './SourceLink'
 import { QuestionCard } from './QuestionCard'
 import { Bar, Cells, Icon, Logo, Stat, ThemeToggle } from './ui'
+import { focusMainHeading } from '../focus'
 
 const STEPS: { id: Step; label: string }[] = [
   { id: 'lesson', label: 'Lesson' },
@@ -78,6 +79,11 @@ export function Runner({ units, go, idea, resumeOnOpen }: { units: UnitContent[]
   const title = OUTLINE[0].titles.findIndex((t) => t.items.some((i) => i.id === m.id))
   const place = two ? 'Procedure' : titleName(OUTLINE[0].titles[title].title)
 
+  const firstPhase = useRef(true)
+  useEffect(() => {
+    if (firstPhase.current) firstPhase.current = false
+    else if (phase === 'done' || phase === 'intro') focusMainHeading()
+  }, [phase])
   const active = session.phase === 'lesson' || session.phase === 'drill' || session.phase === 'gauntlet'
   const resume = () => {
     setReading(undefined)

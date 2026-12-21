@@ -320,7 +320,8 @@ export function QuestionCard({
             </p>
           }
         >
-          <button type="button" className="btn hot big" ref={cont} onClick={() => onDone(res)} autoFocus={!take}>
+          {/* The key stops React reusing the Skip check button, so autoFocus runs on a new mount. */}
+          <button key="continue" type="button" className="btn hot big" ref={cont} onClick={() => onDone(res)} autoFocus={!take}>
             Continue
           </button>
         </Bar>
