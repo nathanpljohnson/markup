@@ -38,7 +38,7 @@ Distractors get harder as you go up these tiers. Every module mixes tiers, and t
 
 ### How each module works (as built)
 Every section is open; there are no locks. The course map recommends an order.
-1. **Lesson.** 6 short concept cards, each beside a fully annotated passage, each followed by one retrieval check question.
+1. **Lesson.** 6 ideas. Each one walks down a fully annotated passage with one margin note at a time, then asks one retrieval check question in the margin.
 2. **Drill.** Annotations fade across the drill: full for the first third, only the marks that matter for that question in the middle, plain text at the end. A miss comes back 4 questions later as a "second look", at most twice (mastery learning). Order is interleaved across the module's concepts.
 3. **Gauntlet.** Ten assessment questions in random order, plus up to two previously answered Gauntlet questions from earlier sections in the main track. Line cues appear after submission. A fresh assessment can earn a pass at 80%. A set with repeated questions is practice and can record a separate practice pass. The capstone has a ten-question reserve with a source-evidence step.
 4. **Spaced review.** Confident misses are due immediately, incorrect guesses in 12 hours, and correct guesses in one day. Confident correct answers advance existing cards through the 1-, 3-, 7-, 16-, and 35-day intervals. Mixed practice uses previously answered questions.

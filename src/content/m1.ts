@@ -18,15 +18,28 @@ export const m1: Module = {
       id: 'header',
       title: 'The header is a history in miniature',
       p: 'tid-is-head',
-      body: [
-        'Top to bottom: Congress and session, bill number, long title, chamber, date of introduction, then one sentence naming the sponsor, the original cosponsors in parentheses, and the referral.',
-        '{Mr. Cruz (for himself, Ms. Klobuchar, …) introduced the following bill}: the name outside the parentheses is the **sponsor**. After the reference to the sponsor himself, the named senators are **original cosponsors**. Cosponsors who sign on later are not listed here.',
-        '{read twice and referred to the Committee on Commerce, Science, and Transportation}: Senate bills are formally "read twice" before referral. The committee named received the bill at introduction.',
-        'The long title ("To require covered platforms…, and for other purposes") describes the bill. It is not operative, and "for other purposes" warns that the bill may do more than the title says.',
-      ],
-      notes: [
-        { at: 1, t: "Enacting clause ends the header", b: "Sponsor, cosponsors and referral all sit above this line." },
-        { at: 3, t: "Short title begins the body" },
+      look: 'Read it from top to bottom. Each line tells you something about where the bill has been.',
+      stops: [
+        {
+          at: [1, 3], head: true, t: 'Congress, session, bill number',
+          says: 'These three lines identify the bill. Numbers start over with each new Congress.',
+        },
+        {
+          at: [4, 4], head: true, t: 'The long title',
+          says: 'It describes the bill and does nothing by itself. {and for other purposes} warns you the bill may do more than the title says.',
+        },
+        {
+          at: [5, 6], head: true, t: 'Where and when it was introduced',
+          says: 'In the Senate, on January 16, 2025.',
+        },
+        {
+          at: [7, 7], head: true, t: 'Sponsor, cosponsors, referral',
+          says: 'The name outside the parentheses is the **sponsor**. The others are **original cosponsors**. Anyone who signs on later isn’t listed here. Senate bills are formally {read twice} before going to a committee, and the committee named got the bill at introduction.',
+        },
+        {
+          at: [1, 1], t: 'The header ends here',
+          says: 'The enacting clause starts the bill itself. Everything above it is a label, not law.',
+        },
       ],
       check: 'm1.c1',
     },
@@ -34,13 +47,17 @@ export const m1: Module = {
       id: 'referral',
       title: 'Multiple referral',
       p: 'pr-head',
-      body: [
-        'The House can send one bill to several committees. The first committee named is the **primary** committee. Others follow "and in addition to", and each is limited to the provisions within its jurisdiction.',
-        '{for a period to be subsequently determined by the Speaker} means the additional committees have no fixed deadline yet. The Speaker can set one later.',
-        'The Senate almost always refers a bill to a single committee, the one with jurisdiction over its predominant subject.',
-      ],
-      notes: [
-        { at: 1, t: "Enacting clause, after the referral" },
+      look: 'Read the long sentence in the header. How many committees got this bill?',
+      stops: [
+        {
+          at: [7, 7], head: true, t: 'One primary committee, then the rest',
+          says: 'The first one named, Science, is the **primary** committee. {in addition to} brings in Oversight, which is limited to the parts within its jurisdiction.',
+          why: '{for a period to be subsequently determined by the Speaker} means the second committee has no deadline yet. The Speaker can set one later, so it can’t hold the bill forever.',
+        },
+        {
+          at: [5, 5], head: true, t: 'This is a House habit',
+          says: 'The Senate almost always sends a bill to one committee, the one with jurisdiction over its main subject.',
+        },
       ],
       check: 'm1.c2',
     },
@@ -48,15 +65,17 @@ export const m1: Module = {
       id: 'enacting',
       title: 'Enacting clause, short title, table of contents',
       p: 'pr-body',
-      hl: [1, 2, 3, 4],
-      body: [
-        '{Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled} is the **enacting clause**, required by law (1 U.S.C. 101). If the House agrees to a recommendation to strike the enacting clause, the bill is rejected.',
-        'Joint resolutions use a resolving clause instead: "Resolved by the Senate and House of Representatives…". Simple resolutions begin "Resolved, That".',
-        'Section 1 usually gives the **short title**: the name you cite the Act by. A **table of contents** follows in longer bills. It is a map and does not change what the sections mean.',
-      ],
-      notes: [
-        { at: 2, t: 'Short title', b: 'The name you cite the Act by.' },
-        { at: 4, t: 'Table of contents', b: 'A map. It does not change what the sections mean.' },
+      look: 'The first lines name the bill and map it. Check what they do and don’t do.',
+      stops: [
+        {
+          at: [2, 2], t: 'Short title',
+          says: 'The name you cite the Act by. Just before it, every bill has an **enacting clause**: “Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled”. The law requires those words (1 U.S.C. 101). If the House agrees to strike them, the bill is dead.',
+          change: 'A joint resolution says “Resolved by the Senate and House of Representatives” instead. A simple resolution starts “Resolved, That”.',
+        },
+        {
+          at: [3, 4], t: 'Table of contents',
+          says: 'A map for longer bills. It doesn’t change what the sections mean.',
+        },
       ],
       check: 'm1.c3',
     },
@@ -64,16 +83,17 @@ export const m1: Module = {
       id: 'findings',
       title: 'Findings and sense of Congress do not bind',
       p: 'pr-body',
-      hl: [5, 6, 7, 8],
-      focus: ['v'],
-      body: [
-        '**Findings** state why Congress is acting. **Sense of Congress** (or "Sense of the Senate") sections state an opinion. Neither creates a duty, and the verb usually gives it away: {should}, not {shall}.',
-        'They matter because they show intent and signal politics. Do not read them as requirements. A staffer who reports "the bill requires NIST to publish results" when the only text is a sense-of-Congress section has made a real error.',
-        'A sense-of-Congress section in an enacted law still has no binding effect.',
-      ],
-      notes: [
-        { at: 6, t: 'Finding: “should”', b: 'Says why Congress is acting. It creates no duty.' },
-        { at: 8, t: 'Sense of Congress: “should”', b: 'An opinion. It has no binding effect even in an enacted law.' },
+      look: 'Compare the verbs in sections 2 and 3 with {shall} in section 4.',
+      stops: [
+        {
+          at: [5, 6], t: 'Findings say why',
+          says: 'Congress explains why it’s acting. {should} creates no duty.',
+        },
+        {
+          at: [7, 8], t: 'Sense of Congress says what it hopes',
+          says: 'An opinion. It has no binding effect, even in an enacted law. Tell your boss “the bill requires NIST to publish results” because of this line, and you’ve made a real mistake.',
+          change: '“The Director shall publish” would make it a duty. The verb is the whole difference.',
+        },
       ],
       check: 'm1.c4',
     },
@@ -81,19 +101,24 @@ export const m1: Module = {
       id: 'operative',
       title: 'Inside an operative section',
       p: 'pr-body',
-      hl: [9, 10, 11, 12, 13],
-      body: [
-        'Operative sections follow a predictable order: the general rule (often headed ^In General^), then exceptions, special rules, and limits. Read the whole section before deciding what it does. The exception in (b) changes the rule in (a).',
-        '- An **exception** removes cases from the rule ({shall not apply to}).',
-        '- A **special rule** changes how the rule applies to a group ({In the case of an agency with fewer than 500 employees}).',
-        '- A **termination** or **sunset** date ends the program.',
-        'Headings help you navigate but cannot override the text under them.',
-      ],
-      notes: [
-        { at: 10, t: 'General rule', b: 'Start here, then read the rest before deciding what it does.' },
-        { at: 11, t: 'Exception', b: 'Removes national security systems from the rule in (a).' },
-        { at: 12, t: 'Special rule', b: 'Changes how small agencies are tested. It does not remove the testing.' },
-        { at: 13, t: 'Termination', b: 'The date the program ends.' },
+      look: 'Read the whole section before you say what it does. Later lines change the first one.',
+      stops: [
+        {
+          at: [9, 10], t: 'The general rule',
+          says: 'It usually comes first, under a heading like ^In General^. Headings help you find your way, but they can’t override the text under them.',
+        },
+        {
+          at: [11, 11], t: 'Exception',
+          says: '{shall not apply to} takes cases out of the rule. National security systems are out.',
+        },
+        {
+          at: [12, 12], t: 'Special rule',
+          says: '{In the case of an agency with fewer than 500 employees} changes how the rule works for one group. Small agencies still get tested. The Director may do it jointly.',
+        },
+        {
+          at: [13, 13], t: 'Termination',
+          says: 'The program ends on this date. You’ll also hear this called a **sunset**.',
+        },
       ],
       check: 'm1.c5',
     },
@@ -101,17 +126,20 @@ export const m1: Module = {
       id: 'tail',
       title: 'Definitions, money, and the end matter',
       p: 'pr-body',
-      hl: [14, 15, 16, 17, 18, 19],
-      body: [
-        'Definitions often sit in their own section near the end, scoped by a lead-in: {In this Act:} applies everywhere in the Act; "In this section" or "In this subsection" applies only there. Always check the scope.',
-        'A defined term means what the definition says. "Director" here means only the NIST Director, even in a section that never names NIST.',
-        'An **authorization of appropriations** ({There is authorized to be appropriated}) permits funding; it provides no money by itself. Providing budget authority requires an appropriation.',
-        'Other end matter: severability ("If any provision… is held invalid…"), effective dates, and rules of construction ("Nothing in this Act shall be construed…").',
-      ],
-      notes: [
-        { at: 15, t: 'Check the scope', b: '“In this Act” reaches every section.' },
-        { at: 17, t: '“Director” is defined', b: 'It means only the NIST Director, even in section 4.' },
-        { at: 19, t: 'Authorizes, does not fund', b: 'This permits funding. Providing the money takes an appropriation.' },
+      look: 'The end of a bill holds the parts people skip. Start with how far the definitions reach.',
+      stops: [
+        {
+          at: [14, 15], t: 'Check the reach',
+          says: '{In this Act:} covers every section. “In this section” or “In this subsection” would cover only that unit.',
+        },
+        {
+          at: [17, 17], t: '“Director” is defined',
+          says: 'It means only the NIST Director, even in section 4, which never mentions NIST.',
+        },
+        {
+          at: [18, 19], t: 'This permits money. It doesn’t provide any.',
+          says: '{There is authorized to be appropriated} is an **authorization**. The money itself takes a separate appropriation. Other end matter to expect: severability, effective dates, and rules of construction (“Nothing in this Act shall be construed…”).',
+        },
       ],
       check: 'm1.c6',
     },

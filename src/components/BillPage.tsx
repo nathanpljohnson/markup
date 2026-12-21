@@ -68,12 +68,13 @@ export function BillPage({
   source?: boolean
   only?: number[]
   draw?: Draw
-  // A guided read: `at` is the highlighted range.
-  walk?: { at?: [number, number]; open: (line: number) => Opener; onLine?: (line: number) => void }
+  // A guided read: `at` is the highlighted range, counted in header lines if `head` is set.
+  walk?: { at?: [number, number]; head?: boolean; open: (line: number) => Opener; onLine?: (line: number) => void }
 }) {
   const shown = usedMarks(p.blocks).filter(
     (m) => m === 'i' || m === 'x' || annot === 'full' || (annot === 'focus' && focus?.includes(m)),
   )
+  const inRange = (n: number) => !!walk?.at && n >= walk.at[0] && n <= walk.at[1]
   const depth = (ls: number[]) => Math.min(...ls.map((n) => parse(p.blocks[n - 1]).ind))
   return (
     <figure className="bill">
@@ -96,7 +97,7 @@ export function BillPage({
         {p.head && !only && (
           <div className="page-head">
             {p.head.map((h, i) => (
-              <p key={i} className={h.startsWith('c|') ? 'c' : ''}>
+              <p key={i} data-line={`h${i + 1}`} className={`${h.startsWith('c|') ? 'c' : ''}${walk?.head && inRange(i + 1) ? ' lit' : ''}`}>
                 {inline(h.replace(/^c\|/, ''), annot, focus)}
               </p>
             ))}
@@ -113,7 +114,7 @@ export function BillPage({
             const on = right || wrong
             const a: Annot = on && annot === 'none' ? 'focus' : annot
             const f = on ? [...(annot === 'focus' ? (focus ?? []) : []), 'e' as Mark] : focus
-            const lit = !!walk?.at && n >= walk.at[0] && n <= walk.at[1]
+            const lit = !walk?.head && inRange(n)
             return (
               <li
                 value={n}

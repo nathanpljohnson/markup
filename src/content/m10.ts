@@ -8,77 +8,132 @@ export const m10: Module = {
   objectives: ["Match the exact words and target", "Distinguish placement and append", "Read the end of the edit range", "Read punctuation as part of the operation", "Track old and new designations", "Apply serial edits in order"],
   concepts: [
     {
-      id: "replace", title: "Match the exact words and target", p: "amend-edit", hl: [1, 5, 6],
-      body: [
-        "An enacted amendment makes the specified textual change when it takes effect. Striking and inserting replaces the named string in the named unit. Each place it appears repeats the operation within that boundary.",
-      ],
-      notes: [
-        { at: 1, t: "The original target text" },
-        { at: 5, t: "Strike and insert one word" },
-        { at: 6, t: "Each place it appears: every use" },
+      id: 'replace',
+      title: 'Match the exact words and target',
+      p: 'amend-edit',
+      look: 'Compare each instruction with the original text at the top.',
+      stops: [
+        {
+          at: [1, 1], t: 'The target',
+          says: 'Everything in instructions 1 to 3 happens to this sentence.',
+        },
+        {
+          at: [5, 5], t: 'Swap one word',
+          says: 'Strike “may”, insert “shall”. The draft report goes from optional to required.',
+        },
+        {
+          at: [6, 6], t: 'Swap every one',
+          says: '“Report” appears twice in 4(a), so both change.',
+          change: 'Without {each place it appears}, you couldn’t tell which “report” was meant.',
+        },
       ],
       check: 'm10.c1',
     },
     {
-      id: "insert", title: "Distinguish placement and append", p: "amend-edit", hl: [7, 10, 11],
-      body: [
-        "Before and after attach the new words to a named anchor. Adding at the end appends to the named unit rather than to the whole statute.",
-      ],
-      notes: [
-        { at: 7, t: "Before: placement inside the text" },
-        { at: 10, t: "Adding at the end: an append" },
-        { at: 11, t: "The appended paragraph" },
+      id: 'insert',
+      title: 'Distinguish placement and append',
+      p: 'amend-edit',
+      look: 'Find where each new piece lands.',
+      stops: [
+        {
+          at: [7, 7], t: 'Before these words',
+          says: '“Redacted” goes right in front of “final summary”, so only the final summary is redacted.',
+        },
+        {
+          at: [10, 11], t: 'At the end of 4(b)',
+          says: 'The new paragraph (3) follows paragraph (2).',
+          change: '“Section 4 is amended by adding at the end” would put the text after all of section 4, not inside the list.',
+        },
       ],
       check: 'm10.c2',
     },
     {
-      id: "range", title: "Read the end of the edit range", p: "amend-range", hl: [4, 5, 6, 7],
-      body: [
-        "Through includes the named endpoint. All that follows extends to the end of the unit. Amended to read as follows replaces the entire named unit.",
-      ],
-      notes: [
-        { at: 4, t: "Through includes the end word" },
-        { at: 5, t: "All that follows: to the end" },
-        { at: 6, t: "Amended to read: full replacement" },
-        { at: 7, t: "The replacement text" },
+      id: 'range',
+      title: 'Read the end of the edit range',
+      p: 'amend-range',
+      look: 'Look at where each edit stops.',
+      stops: [
+        {
+          at: [4, 4], t: '“Through” takes the last word too',
+          says: 'Everything from “an interim notice,” through “and” comes out. The result: “The Board may publish a plan and an annual evaluation.”',
+        },
+        {
+          at: [5, 5], t: 'To the end of the unit',
+          says: '{all that follows} takes the rest of 8(b), including the period. That’s why the new text brings its own.',
+        },
+        {
+          at: [6, 7], t: 'The whole unit, replaced',
+          says: '{to read as follows} wipes out 8(c) and puts this in its place. Nothing in the old version survives unless it’s repeated here.',
+        },
       ],
       check: 'm10.c3',
     },
     {
-      id: "punctuation", title: "Read punctuation as part of the operation", p: "amend-edit", hl: [3, 4, 8, 9, 10],
-      body: [
-        "Punctuation and connectors are characters the instruction can move or replace. Apply edits at the specified margin and level.",
-      ],
-      notes: [
-        { at: 3, t: "Paragraph (1) ends with and" },
-        { at: 4, t: "Paragraph (2) ends with a period" },
-        { at: 8, t: "Strikes the trailing and" },
-        { at: 9, t: "Period becomes semicolon and" },
+      id: 'punctuation',
+      title: 'Read punctuation as part of the operation',
+      p: 'amend-edit',
+      look: 'Watch one “and” move down the list.',
+      stops: [
+        {
+          at: [3, 4], t: 'Before: two items',
+          says: 'The “and” after (1) joins it to (2). The period ends the list.',
+        },
+        {
+          at: [8, 8], t: 'Out with the old “and”',
+          says: '(1) will no longer be the second-to-last item.',
+        },
+        {
+          at: [9, 9], t: 'The period becomes “; and”',
+          says: 'Now (2) is second to last, and the new (3) can follow it.',
+          why: 'Drafters write these small edits so the finished list reads right. They change no policy.',
+        },
       ],
       check: 'm10.c4',
     },
     {
-      id: "redesignate", title: "Track old and new designations", p: "ndaa-redesignation", hl: [4, 5, 6],
-      body: [
-        "Respectively pairs old and new labels positionally. References can be conformed to follow the moved text while a fresh unit reuses an earlier label.",
-      ],
-      notes: [
-        { at: 4, t: "Three old labels move" },
-        { at: 5, t: "References follow the move" },
-        { at: 6, t: "New (k) fills the gap" },
+      id: 'redesignate',
+      title: 'Track old and new designations',
+      p: 'ndaa-redesignation',
+      look: 'Track three old letters to their new ones, one at a time.',
+      stops: [
+        {
+          at: [4, 4], t: 'Match them in order',
+          says: '{respectively} pairs them: (k) becomes (m), (l) becomes (n), and (m) becomes (l).',
+        },
+        {
+          at: [5, 5], t: 'References follow',
+          says: 'Text that pointed to old (k) now has to say (m).',
+          change: 'Skip this step, and every old reference to (k) would point to the new, unrelated (k).',
+        },
+        {
+          at: [6, 6], t: 'A new (k)',
+          says: 'The letter is free now, so new text takes it. In an older document, “subsection (k)” means something else.',
+        },
       ],
       check: 'm10.c5',
     },
     {
-      id: "sequence", title: "Apply serial edits in order", p: "amend-edit", hl: [5, 6, 7, 13],
-      body: [
-        "An instruction can target text inserted by an earlier one. As so redesignated and as amended identify an intermediate version.",
-      ],
-      notes: [
-        { at: 5, t: "First edit: may to shall" },
-        { at: 6, t: "Second edit: report to summary" },
-        { at: 7, t: "Third edit relies on the second", b: "Final summary exists only after Instruction 2." },
-        { at: 13, t: "As amended: applied after the rest" },
+      id: 'sequence',
+      title: 'Apply serial edits in order',
+      p: 'amend-edit',
+      look: 'Do the edits in order. One of them won’t work out of order.',
+      stops: [
+        {
+          at: [5, 5], t: 'First: may to shall',
+          says: 'The sentence is now “The Office shall publish a draft report and a final report.”',
+        },
+        {
+          at: [6, 6], t: 'Second: report to summary',
+          says: 'Now it’s “a draft summary and a final summary”.',
+        },
+        {
+          at: [7, 7], t: 'Third: needs the second',
+          says: '“Final summary” exists only after instruction 2 has run.',
+        },
+        {
+          at: [13, 13], t: 'Last: built on all of them',
+          says: '{as amended by this section} tells you to start from the edited text. The result: “The Office shall publish annually a draft summary and a redacted final summary.”',
+        },
       ],
       check: 'm10.c6',
     },

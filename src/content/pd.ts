@@ -16,82 +16,164 @@ export const pd: Module = {
   ],
   concepts: [
     {
-      id: "timeline", title: "Read the budget timetable", p: "budget-timetable", hl: [2, 6, 7, 11],
-      body: [
-        "Section 300 of the Budget Act sets target dates: the President’s budget by the first Monday in February, the budget resolution by April 15, and the fiscal year starting October 1.",
-        "The dates are targets, with no penalty for missing them. In practice, Congress often adopts no budget resolution, or adopts one late.",
-      ],
-      notes: [
-        { at: 2, t: "President’s budget" },
-        { at: 4, t: "Views and estimates" },
-        { at: 6, t: "Budget resolution: April 15" },
-        { at: 7, t: "House may take up appropriations" },
-        { at: 11, t: "The fiscal year begins" },
+      id: 'timeline',
+      title: 'Read the budget timetable',
+      p: 'budget-timetable',
+      look: 'A year of budget deadlines in one table. Nothing happens if Congress misses them.',
+      stops: [
+        {
+          at: [2, 2], t: 'The President goes first',
+          says: 'The budget is due the first Monday in February.',
+        },
+        {
+          at: [4, 4], t: 'Committees weigh in',
+          says: 'Within six weeks, they tell the Budget Committees what they expect.',
+        },
+        {
+          at: [6, 6], t: 'Budget resolution by April 15',
+          says: 'In practice, Congress often adopts it late or not at all.',
+          more: 'These are targets. The law sets no penalty for missing one.',
+        },
+        {
+          at: [7, 7], t: 'The House can start on spending bills',
+          says: 'From May 15.',
+        },
+        {
+          at: [11, 11], t: 'The fiscal year begins',
+          says: 'October 1, ready or not.',
+        },
       ],
       check: 'pd.c1',
     },
     {
-      id: "resolution", title: "Know what the budget resolution does",
-      body: [
-        "The budget resolution is a concurrent resolution. It never goes to the President and is not law, but it sets enforceable totals for spending and revenue, and it is the only way to start reconciliation.",
-        "Its text uses broad functional categories. The allocations to committees appear in the joint explanatory statement. In the Senate its debate is limited, so it can’t be filibustered.",
+      id: 'resolution',
+      title: 'Know what the budget resolution does',
+      p: 'budget-632',
+      look: 'This is what the law says a budget resolution must contain. Look for how general it is.',
+      stops: [
+        {
+          at: [2, 2], t: 'A concurrent resolution, by April 15',
+          says: 'It never goes to the President and isn’t law. It still sets totals for spending and revenue that Congress can enforce on itself.',
+        },
+        {
+          at: [3, 5], t: 'The big totals',
+          says: 'Spending, revenue, and the gap between them.',
+        },
+        {
+          at: [6, 6], t: 'By category, not by program',
+          says: '{each major functional category} is broad. How much each committee gets is in the joint explanatory statement, not here.',
+        },
+        {
+          at: [9, 10], t: 'It can start reconciliation',
+          says: '{may} makes it optional. A budget resolution is the only way to start one.',
+          more: 'Debate on a budget resolution is limited in the Senate, so nobody can filibuster it.',
+        },
       ],
       check: 'pd.c2',
     },
     {
-      id: "alloc", title: "Read 302(a) and 302(b) allocations", p: "alloc-practice", hl: [2, 3, 4],
-      body: [
-        "Section 302(a) allocates the budget resolution’s totals to committees, including a total for discretionary spending by the Appropriations Committees.",
-        "Each Appropriations Committee divides its 302(a) among its 12 subcommittees. Those 302(b) suballocations cap each annual bill.",
-      ],
-      notes: [
-        { at: 2, t: "The 302(a) total" },
-        { at: 3, t: "Defense gets more" },
-        { at: 4, t: "CJS gets less", b: "CJS funds NIST, NSF, and NASA." },
-        { at: 6, t: "Nine more subcommittees" },
+      id: 'alloc',
+      title: 'Read 302(a) and 302(b) allocations',
+      p: 'alloc-practice',
+      look: 'One total at the top, split up below it. Find which number caps which bill.',
+      stops: [
+        {
+          at: [2, 2], t: 'The 302(a) total',
+          says: 'The budget resolution gives the Appropriations Committee one number for discretionary spending.',
+        },
+        {
+          at: [3, 3], t: 'Defense gets more than last year',
+          says: 'Compare the two columns. This is a 302(b), a slice of the total.',
+        },
+        {
+          at: [4, 4], t: 'CJS gets less',
+          says: 'This subcommittee funds NIST, NSF, and NASA, so $66 billion is the cap on the bill that pays for them.',
+        },
+        {
+          at: [6, 6], t: 'The other nine',
+          says: 'There are 12 subcommittees in all, and each one’s number caps its annual bill.',
+        },
       ],
       check: 'pd.c3',
     },
     {
-      id: "reconciliation", title: "Read the reconciliation instructions", p: "recon-641", hl: [2, 3, 4, 5, 7, 9],
-      body: [
-        "A budget resolution can direct committees to change spending, revenue, or the debt limit. When several committees are instructed, the Budget Committee packages their changes without substantive revision.",
-        "In the Senate, debate on a reconciliation bill is capped at 20 hours, so it can pass by simple majority. At most one bill may respond to each type of instruction.",
-      ],
-      notes: [
-        { at: 2, t: "Only through a budget resolution" },
-        { at: 3, t: "Spending" },
-        { at: 4, t: "Revenue" },
-        { at: 5, t: "Debt limit" },
-        { at: 7, t: "Budget packages it" },
-        { at: 9, t: "20 hours" },
+      id: 'reconciliation',
+      title: 'Read the reconciliation instructions',
+      p: 'recon-641',
+      look: 'Congress tells its own committees to find money. See what they can be told to change.',
+      stops: [
+        {
+          at: [2, 2], t: 'It starts in a budget resolution',
+          says: 'No budget resolution, no reconciliation.',
+        },
+        {
+          at: [3, 3], t: 'Spending',
+          says: 'A total, and an order to a committee to find it.',
+        },
+        {
+          at: [4, 4], t: 'Revenue',
+          says: 'The same, for the tax laws.',
+        },
+        {
+          at: [5, 5], t: 'The debt limit',
+          says: 'At most one bill can answer each of the three kinds of instruction.',
+        },
+        {
+          at: [7, 7], t: 'The Budget Committee packages it',
+          says: 'When several committees are told to act, Budget combines their work {without any substantive revision}.',
+        },
+        {
+          at: [9, 9], t: '20 hours in the Senate',
+          says: 'With debate capped, a simple majority can pass it.',
+        },
       ],
       check: 'pd.c4',
     },
     {
-      id: "byrd", title: "Read the Byrd rule", p: "byrd-644", hl: [2, 4, 6, 7, 8],
-      body: [
-        "In the Senate, section 313 strikes extraneous matter from reconciliation bills: provisions with no budget effect, outside the committee’s jurisdiction, with merely incidental budget effects, or that add to deficits after the bill’s window.",
-        "A Senator must raise it; the Parliamentarian advises the Chair. A sustained point of order strikes only the offending text. Waiving it takes three-fifths of Senators duly chosen and sworn.",
-      ],
-      notes: [
-        { at: 2, t: "Struck on a point of order" },
-        { at: 4, t: "No budget effect" },
-        { at: 6, t: "Wrong committee" },
-        { at: 7, t: "Merely incidental" },
-        { at: 8, t: "Out-year deficits" },
-        { at: 9, t: "No Social Security changes" },
+      id: 'byrd',
+      title: 'Read the Byrd rule',
+      p: 'byrd-644',
+      look: 'A test for what can stay in a reconciliation bill. Each letter is a way to fail.',
+      stops: [
+        {
+          at: [2, 2], t: 'Somebody has to object',
+          says: 'A Senator raises a point of order, and the Chair rules with the Parliamentarian’s advice. Only the bad part is {stricken}. The rest of the bill lives.',
+          more: 'Keeping the text takes a waiver: three-fifths of the Senators “duly chosen and sworn”.',
+        },
+        {
+          at: [4, 4], t: 'No effect on the budget',
+          says: 'Policy with no dollar change is out.',
+        },
+        {
+          at: [6, 6], t: 'Wrong committee',
+          says: 'It has to be in the jurisdiction of the committee that wrote the title.',
+        },
+        {
+          at: [7, 7], t: 'Money is an afterthought',
+          says: '{merely incidental} is the hard one to judge. The budget effect is there, but it isn’t the point.',
+        },
+        {
+          at: [8, 8], t: 'It costs money later',
+          says: 'Adding to deficits after the years the bill covers.',
+        },
+        {
+          at: [9, 9], t: 'Social Security',
+          says: 'The law it points to bars changing the program this way.',
+        },
       ],
       check: 'pd.c5',
     },
     {
-      id: "points", title: "Spot budget points of order", p: "alloc-practice", hl: [4],
-      body: [
-        "A bill that would exceed a subcommittee’s 302(b) suballocation is subject to a point of order under section 302(f) of the Budget Act.",
-        "Points of order are not self-enforcing. A Member must raise one, and the chamber can waive it. In the House, special rules often waive them.",
-      ],
-      notes: [
-        { at: 4, t: "The CJS cap: $66 billion" },
+      id: 'points',
+      title: 'Spot budget points of order',
+      p: 'alloc-practice',
+      look: 'A number in this table can stop a bill, but only if someone speaks up.',
+      stops: [
+        {
+          at: [4, 4], t: 'The CJS cap is $66 billion',
+          says: 'A bill that spends more is open to a point of order under section 302(f) of the Budget Act.',
+          more: 'Points of order don’t enforce themselves. A Member has to raise one, and the chamber can waive it. In the House, the special rule often does.',
+        },
       ],
       check: 'pd.c6',
     },

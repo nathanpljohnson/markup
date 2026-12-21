@@ -23,4 +23,4 @@
 - [x] Full TAKE IT DOWN Act as one passage, checked against the GPO text
 - [x] Lesson as one walk down secs. 3–4: one note at a time, questions in the margin, live references, "you are here"
 - [x] Reading room at `#m2/act`: 45 notes covering every line, extras closed by default and only where useful
-- [ ] Decide whether to roll it out to the other sections
+- [x] Rolled out to every section (branch `reader-everywhere`): 168 ideas rewritten as notes, header lines and outside references included

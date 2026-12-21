@@ -8,92 +8,179 @@ export const m17: Module = {
   objectives: ["Name each version of a bill", "Read a reported bill’s cover page", "Read a substitute against the introduced text", "Judge whether an edit matters", "Follow amendments between the Houses", "Trace a real bill’s path"],
   concepts: [
     {
-      id: "stages", title: "Name each version of a bill", p: "ver-stages", hl: [1, 2, 3, 5, 6],
-      body: [
-        "A bill is reprinted at each stage. GPO’s codes tell you which text you have: introduced (IH, IS), reported (RH, RS), engrossed as passed by one House (EH, ES), and enrolled (ENR), the final text sent to the President.",
-        "Always check which version you are reading. A summary of the introduced bill may not describe what passed.",
+      id: 'stages',
+      title: 'Name each version of a bill',
+      p: 'ver-stages',
+      look: 'Every bill has several printings. Learn the code that tells you which one you’re holding.',
+      stops: [
+        {
+          at: [1, 1], t: 'IH: introduced in the House',
+          says: 'The Senate’s is IS. This is what the sponsor wrote.',
+        },
+        {
+          at: [2, 2], t: 'RH: reported in the House',
+          says: 'The committee replaced the text with its own. The Senate’s is RS.',
+        },
+        {
+          at: [3, 3], t: 'EH: engrossed in the House',
+          says: 'The text as the House passed it. The Senate’s is ES.',
+        },
+        {
+          at: [4, 4], t: 'RFS: sent across',
+          says: 'The Senate received the House’s bill and referred it to a committee.',
+        },
+        {
+          at: [5, 5], t: 'EAS: the Senate’s changes',
+          says: 'The Senate passed the bill with an amendment, so the two chambers don’t agree yet.',
+        },
+        {
+          at: [6, 6], t: 'ENR: enrolled',
+          says: 'The final text, agreed to by both and sent to the President.',
+          more: 'Use a summary of the IH print here, and you’d miss the committee’s substitute and the Senate’s amendment.',
+        },
       ],
-      notes: [
-        { at: 1, t: "IH: as introduced" },
-        { at: 2, t: "RH: committee’s substitute" },
-        { at: 3, t: "EH: as passed by the House" },
-        { at: 5, t: "EAS: Senate’s amendment" },
-        { at: 6, t: "ENR: final text to the President" },
-      ],
-      check: "m17.c1",
+      check: 'm17.c1',
     },
     {
-      id: "cover", title: "Read a reported bill’s cover page", p: "ver-cover", hl: [1, 3, 5, 6],
-      body: [
-        "A reported bill’s cover gives its calendar number, the committee report number, the date it was reported, and a legend telling you how to read the changes.",
-        "{Strike out all after the enacting clause and insert the part printed in italic} means the committee replaced the whole bill. The italic text is the committee’s version.",
+      id: 'cover',
+      title: 'Read a reported bill’s cover page',
+      p: 'ver-cover',
+      look: 'The cover of a reported bill tells you how to read the pages inside.',
+      stops: [
+        {
+          at: [1, 1], t: 'It’s on a calendar',
+          says: 'It’s on the Union Calendar, waiting for the House floor.',
+        },
+        {
+          at: [3, 3], t: 'The report that explains it',
+          says: 'Look up this number for the committee’s reasons.',
+        },
+        {
+          at: [5, 5], t: 'Reported with an amendment',
+          says: 'The committee changed the bill on May 12, 2026.',
+        },
+        {
+          at: [6, 6], t: 'How to read the changes',
+          says: 'The committee threw out everything after the enacting clause. The italic text is its new version.',
+          more: 'Quote the struck text by mistake, and you’d describe a bill the committee rejected.',
+        },
       ],
-      notes: [
-        { at: 1, t: "Placed on the Union Calendar" },
-        { at: 3, t: "The accompanying report" },
-        { at: 5, t: "Reported with an amendment" },
-        { at: 6, t: "Legend: italic replaces everything" },
-      ],
-      check: "m17.c2",
+      check: 'm17.c2',
     },
     {
-      id: "ans", title: "Read a substitute against the introduced text", p: "ver-ans", hl: [2, 4, 5, 6],
-      body: [
-        "Compare clause by clause. Look for a narrowed or widened definition, a mandate softened to permission, a deadline dropped, and a new rule of construction.",
-        "A single word can move the law: {shall} to {may} turns a duty into an option.",
+      id: 'ans',
+      title: 'Read a substitute against the introduced text',
+      p: 'ver-ans',
+      look: 'Brackets come out, italics go in. Ask what each change does to the duty.',
+      stops: [
+        {
+          at: [2, 2], t: 'Fewer models are covered',
+          says: 'The old definition took in any public model. The new one adds a computing threshold.',
+        },
+        {
+          at: [4, 4], t: 'The duty disappears',
+          says: '{shall} becomes {may}, and the 72-hour deadline is gone. Reporting is now optional and has no clock.',
+          change: 'Keep {shall} and drop only the deadline, and developers would still have to report, just with no due date.',
+        },
+        {
+          at: [5, 5], t: 'More to say in a report',
+          says: 'It also has to describe the steps taken in response.',
+        },
+        {
+          at: [6, 6], t: 'A new line about lawsuits',
+          says: 'It says the section doesn’t let private parties sue.',
+        },
       ],
-      notes: [
-        { at: 2, t: "Definition narrowed by a threshold" },
-        { at: 4, t: "Shall becomes may; deadline dropped", b: "Reporting is now optional and has no clock." },
-        { at: 5, t: "More required content" },
-        { at: 6, t: "New: no private suits" },
-      ],
-      check: "m17.c3",
+      check: 'm17.c3',
     },
     {
-      id: "weigh", title: "Judge whether an edit matters", p: "ver-weigh", hl: [1, 2, 3, 5, 6],
-      body: [
-        "Most edits are technical, and a few are decisive. Ask whether the change alters who, what, when, or whether.",
-        "Watch the small words: {means} versus {includes}, {and} versus {or}, {later} versus {earlier}, {shall} versus {should}. A typo fix changes nothing.",
+      id: 'weigh',
+      title: 'Judge whether an edit matters',
+      p: 'ver-weigh',
+      look: 'Six small edits. Decide which ones change the law.',
+      stops: [
+        {
+          at: [1, 1], t: 'Closed becomes open',
+          says: '{means} limits the term to one thing. {includes} leaves room for more.',
+        },
+        {
+          at: [2, 2], t: 'A deadline becomes a wait',
+          says: '“Not later than” sets a last day. “Not earlier than” sets a first day, and no last day at all.',
+        },
+        {
+          at: [3, 3], t: 'More people are exempt',
+          says: 'With {and}, you had to be both. With {or}, either one is enough.',
+        },
+        {
+          at: [4, 4], t: 'One more step',
+          says: 'The Secretary has to consult the Attorney General, and still decides.',
+        },
+        {
+          at: [5, 5], t: 'Just a typo',
+          says: 'Nothing changes.',
+        },
+        {
+          at: [6, 6], t: 'A duty becomes advice',
+          says: '{should} doesn’t require electronic filing.',
+        },
       ],
-      notes: [
-        { at: 1, t: "Closed definition opened" },
-        { at: 2, t: "Deadline becomes a waiting period" },
-        { at: 3, t: "Exemption widened" },
-        { at: 4, t: "Adds a consultation step" },
-        { at: 5, t: "Typo fix only" },
-        { at: 6, t: "Mandate becomes advice" },
-      ],
-      check: "m17.c4",
+      check: 'm17.c4',
     },
     {
-      id: "pingpong", title: "Follow amendments between the Houses", p: "ver-pingpong", hl: [2, 4, 5, 7],
-      body: [
-        "When the second House passes a bill with an amendment, the first House can agree, disagree, or agree with an amendment of its own. Each answer goes back across the Capitol.",
-        "Nothing is final until both Houses agree to identical text. Only then is the bill enrolled.",
+      id: 'pingpong',
+      title: 'Follow amendments between the Houses',
+      p: 'ver-pingpong',
+      look: 'Follow the bill back and forth. At the end, ask whether both chambers agree on every word.',
+      stops: [
+        {
+          at: [2, 2], t: 'The Senate passes it, with a change',
+          says: 'So the House has to act again.',
+        },
+        {
+          at: [4, 4], t: '“May” back to “shall”',
+          says: 'One word makes reporting mandatory again.',
+        },
+        {
+          at: [5, 5], t: 'A new end date',
+          says: 'The Senate adds a sunset in 2031.',
+        },
+        {
+          at: [7, 7], t: 'The House says yes, with a change of its own',
+          says: 'It accepts the Senate’s amendment but moves the sunset to 2033. Now the Senate has to act.',
+          change: '“Resolved, That the House agree to the amendment of the Senate” with nothing after it would finish the job, and the bill could be enrolled.',
+        },
       ],
-      notes: [
-        { at: 2, t: "Senate passes with an amendment" },
-        { at: 4, t: "May back to shall" },
-        { at: 5, t: "Senate adds a sunset" },
-        { at: 7, t: "House agrees, with its own change", b: "The Senate must now act on 2033." },
-      ],
-      check: "m17.c5",
+      check: 'm17.c5',
     },
     {
-      id: "real", title: "Trace a real bill’s path", p: "tid-history", hl: [5, 6, 8, 9],
-      body: [
-        "The TAKE IT DOWN Act passed as S. 146. The House considered its own companion, H.R. 633, in committee, then passed the Senate bill.",
-        "Because the House passed S. 146 without amendment, the introduced Senate text and the public law read the same, word for word.",
+      id: 'real',
+      title: 'Trace a real bill’s path',
+      p: 'tid-history',
+      look: 'A real law’s path, in one note. Work out which bill became law and which one stopped.',
+      stops: [
+        {
+          at: [4, 4], t: 'Signed',
+          says: 'The date it became law.',
+        },
+        {
+          at: [5, 5], t: 'Two bills, one law',
+          says: '{S. 146} became law. {H.R. 633} was the House companion.',
+        },
+        {
+          at: [6, 6], t: 'The House worked on its own bill first',
+          says: 'This report goes with H.R. 633, the companion.',
+        },
+        {
+          at: [8, 8], t: 'The Senate passed S. 146',
+          says: 'This is the text that kept moving.',
+        },
+        {
+          at: [9, 9], t: 'The House passed the same bill',
+          says: 'It took up S. 146 and made no changes, so the introduced Senate text and the public law read the same.',
+          change: 'Had the House amended it, the bill would have gone back to the Senate.',
+        },
       ],
-      notes: [
-        { at: 4, t: "Signed into law" },
-        { at: 5, t: "The law’s bill number and its companion" },
-        { at: 6, t: "Report on the companion" },
-        { at: 8, t: "Senate passage" },
-        { at: 9, t: "House passage of S. 146" },
-      ],
-      check: "m17.c6",
+      check: 'm17.c6',
     },
   ],
   drill: ["m17.d1", "m17.d2", "m17.d3", "m17.d4", "m17.d5", "m17.d6", "m17.d7", "m17.d8", "m17.d9", "m17.d10", "m17.d11", "m17.d12", "m17.d13", "m17.d14", "m17.d15", "m17.d16", "m17.d17", "m17.d18"],

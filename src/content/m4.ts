@@ -8,74 +8,119 @@ export const m4: Module = {
   objectives: ["Read the local definition", "Find the actor and the instrument", "Separate notice from consultation", "Distinguish joint action and consent", "Read the named recipients", "Locate the institution and branch"],
   concepts: [
     {
-      id: "scope", title: "Read the local definition", p: "actor-map", hl: [1, 2],
-      body: [
-        "Trace titles such as Secretary, Secretary concerned, and Administrator to the scope of their definitions. A single bill can assign the same title to different officers.",
-      ],
-      notes: [
-        { at: 1, t: "Secretary means Commerce here" },
-        { at: 2, t: "Secretary concerned varies by dataset" },
-        { at: 11, t: "Administrator reviews complaints" },
-        { at: 12, t: "Definition reaches (k) only" },
+      id: 'scope',
+      title: 'Read the local definition',
+      p: 'actor-map',
+      look: 'Before you say who “the Secretary” is, find the line that defines it.',
+      stops: [
+        {
+          at: [1, 1], t: '“Secretary” means Commerce here',
+          says: 'Another bill, or another section, could give the same title to someone else.',
+        },
+        {
+          at: [2, 2], t: '“Secretary concerned” changes',
+          says: 'For defense data it’s the Secretary of Defense. For everything else it’s the Commerce Secretary.',
+        },
+        {
+          at: [11, 12], t: 'A definition with a short reach',
+          says: '{Administrator} means the Archivist only {For purposes of subsection (k)}. Anywhere else, the word isn’t defined.',
+        },
       ],
       check: 'm4.c1',
     },
     {
-      id: "chain", title: "Find the actor and the instrument", p: "actor-map", hl: [3, 4],
-      body: [
-        "Acting through designates how the named official carries out a duty. On behalf of identifies whose authority or interests the named operator represents.",
-      ],
-      notes: [
-        { at: 3, t: "Acting through: NIST performs the duty", b: "The duty stays with the Secretary." },
-        { at: 4, t: "Each agency head: its own catalogue" },
+      id: 'chain',
+      title: 'Find the actor and the instrument',
+      p: 'actor-map',
+      look: 'Find who holds the duty, then who does the work.',
+      stops: [
+        {
+          at: [3, 3], t: '“Acting through”: NIST does the work',
+          says: 'The duty stays with the Secretary. The NIST Director carries it out. Watch for “on behalf of” too: it tells you whose authority or interests someone is acting for.',
+        },
+        {
+          at: [4, 4], t: 'Many heads, many duties',
+          says: 'Each agency head prepares a catalogue of that agency’s own records. No single official does it for everyone.',
+        },
       ],
       check: 'm4.c2',
     },
     {
-      id: "input", title: "Separate notice from consultation", p: "actor-map", hl: [5, 6, 7],
-      body: [
-        "Notice communicates. Consultation solicits input. Coordination aligns related work. Read any procedural conditions the sentence adds.",
-      ],
-      notes: [
-        { at: 5, t: "Notice: OMB is only told" },
-        { at: 6, t: "Consultation: OMB’s input is sought" },
-        { at: 7, t: "Coordination: work aligned with the Archivist" },
+      id: 'input',
+      title: 'Separate notice from consultation',
+      p: 'actor-map',
+      look: 'Three lines bring in another office. Ask how much say each one gives it.',
+      stops: [
+        {
+          at: [5, 5], t: 'Notice: OMB is told',
+          says: 'OMB must hear about it before the evaluation begins. Its opinion isn’t asked for.',
+        },
+        {
+          at: [6, 6], t: 'Consultation: OMB is asked',
+          says: 'The Secretary has to seek OMB’s input. The Secretary still decides.',
+          change: '“With the concurrence of” would let OMB say no.',
+        },
+        {
+          at: [7, 7], t: 'Coordination: work lined up',
+          says: 'The Secretary and the Archivist align related work. Look for any extra steps the sentence adds.',
+        },
       ],
       check: 'm4.c3',
     },
     {
-      id: "control", title: "Distinguish joint action and consent", p: "actor-map", hl: [8, 9, 10],
-      body: [
-        "Jointly names co-actors. With concurrence or approval requires the second actor’s assent. A power to approve an action differs from a duty to perform it.",
-      ],
-      notes: [
-        { at: 8, t: "Jointly: OMB co-issues" },
-        { at: 9, t: "Concurrence: OMB must agree" },
-        { at: 10, t: "Approval: the Archivist must assent" },
+      id: 'control',
+      title: 'Distinguish joint action and consent',
+      p: 'actor-map',
+      look: 'Now the other office has real power. Work out how much.',
+      stops: [
+        {
+          at: [8, 8], t: '“Jointly”: both must act',
+          says: 'The Secretary and OMB issue the schedule together.',
+        },
+        {
+          at: [9, 9], t: '“Concurrence”: OMB must agree',
+          says: 'The Secretary may extend a deadline only if OMB consents.',
+        },
+        {
+          at: [10, 10], t: '“Approval”: the Archivist must agree',
+          says: 'The Archivist can block the transfer but has no duty to carry one out. A power to approve isn’t a duty to act.',
+        },
       ],
       check: 'm4.c4',
     },
     {
-      id: "recipients", title: "Read the named recipients", p: "chips-nist-report", hl: [2],
-      body: [
-        "Check a defined term such as appropriate congressional committees against its definition. A directly enumerated recipient list gives the answer itself.",
-      ],
-      notes: [
-        { at: 2, t: "Four committees named directly", b: "House Science and Appropriations, Senate Commerce and Appropriations." },
-        { at: 3, t: "First minimum content" },
-        { at: 4, t: "Second minimum content" },
+      id: 'recipients',
+      title: 'Read the named recipients',
+      p: 'chips-nist-report',
+      look: 'Count the committees that get this report.',
+      stops: [
+        {
+          at: [2, 2], t: 'Four committees, named outright',
+          says: 'House Science and House Appropriations, then Senate Commerce and Senate Appropriations. No definition to look up.',
+          change: 'If it said “the appropriate congressional committees”, you’d have to find that definition before you could name anyone.',
+        },
+        {
+          at: [3, 4], t: 'What the report must cover',
+          says: '{at a minimum} makes these two items a floor. The Director can add more.',
+        },
       ],
       check: 'm4.c5',
     },
     {
-      id: "offices", title: "Locate the institution and branch", p: "tid-sec4", hl: [3],
-      body: [
-        "The Comptroller General heads GAO. An agency’s inspector general, an independent commission, and a cabinet department occupy distinct roles. Trace a title to the office designated by the provision.",
-        "NIST is within Commerce, and its Center for AI Standards and Innovation (CAISI) develops standards and evaluation guidance.",
-      ],
-      notes: [
-        { at: 2, t: "Definitions apply Act-wide" },
-        { at: 3, t: "Commission means the FTC", b: "An independent commission, not a cabinet department." },
+      id: 'offices',
+      title: 'Locate the institution and branch',
+      p: 'tid-sec4',
+      look: 'A title points to an office. Work out what kind of office it is.',
+      stops: [
+        {
+          at: [2, 2], t: 'These reach the whole Act',
+          says: '{In this Act:} fixes the meaning of each term everywhere in the law.',
+        },
+        {
+          at: [3, 3], t: '“Commission” means the FTC',
+          says: 'The Federal Trade Commission is an independent commission, not part of a cabinet department. Other offices you’ll meet: the Comptroller General heads GAO, and an inspector general works inside an agency. NIST is part of Commerce, and its Center for AI Standards and Innovation (CAISI) develops standards and evaluation guidance.',
+          change: 'In a different bill, “Commission” could mean the FCC or the SEC. The definition is the only way to know.',
+        },
       ],
       check: 'm4.c6',
     },

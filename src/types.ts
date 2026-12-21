@@ -20,23 +20,28 @@ export type Passage = {
   blocks: string[]
   foot?: string
   refs?: Record<string, Ref>
+  // For an excerpt: the section it was cut from, if that heading isn't on the page.
+  start?: string
+  // For an excerpt of the TAKE IT DOWN Act: where it starts in the whole Act.
+  act?: number
 }
 
 // `at` lists the passage lines this answer points to (1-based, like `hl`). After the answer, the
 // right option's lines are bracketed on the bill; a wrong pick's lines are bracketed and struck.
 export type Option = { t: string; ok?: boolean; why: string; at?: number[] }
 
-// A margin comment pinned to one line of the concept's passage.
-export type Note = { at: number; t: string; b?: string }
-
 // One step of a guided read: the lines it covers (first and last), then the note.
 export type Stop = {
   at: [number, number]
+  // `at` counts the unnumbered header lines above the text instead.
+  head?: boolean
   t: string
   says: string
-  // Both optional, and closed until opened. Leave one out unless it adds something `says` can’t.
+  // All optional, and closed until opened. Leave one out unless it adds something `says` can’t.
   why?: string
   change?: string
+  // Background that isn’t about this wording.
+  more?: string
   // The idea that teaches this, as section and idea number: "m3/4".
   teach?: string
   // A few lines from another bill, for something this text doesn't have.
@@ -62,12 +67,10 @@ export type Question = {
 export type Concept = {
   id: string
   title: string
-  body: string[]
-  p?: string
-  hl?: number[]
-  focus?: Mark[]
-  notes?: Note[]
-  stops?: Stop[]
+  // One line saying what to look for.
+  look: string
+  p: string
+  stops: Stop[]
   check: string
 }
 
@@ -78,7 +81,7 @@ export type Module = {
   blurb: string
   objectives: string[]
   concepts: Concept[]
-  // Read the lesson as one walk down `p`. `whole` is the full law: `p`, and the text that cross-references open.
+  // For a lesson that stays on one excerpt, `p`. `whole` is the full law it came from, with a note on every line.
   reader?: { p: string; whole: string; stops: Stop[] }
   drill: string[]
   gauntlet: string[]

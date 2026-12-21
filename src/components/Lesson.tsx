@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { inline } from '../marks'
-import type { Concept, Passage } from '../types'
+import type { Mark, Passage } from '../types'
 import { BillPage } from './BillPage'
 import { lineY, useMeasure } from './useLines'
 
 const GAP = 12
+
+type Concept = { id: string; title: string; body: string[]; p?: string; hl?: number[]; focus?: Mark[]; notes?: { at: number; t: string; b?: string }[] }
 
 function Body({ body }: { body: string[] }) {
   return (

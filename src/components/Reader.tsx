@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { citation, define, headingOf, outline, resolve, within } from '../cite'
+import { citation, define, headingOf, kindOf, outline, resolve, titleAbove, within } from '../cite'
 import { inline, type Opener } from '../marks'
 import type { Passage, Ref } from '../types'
 import { BillPage, type Draw } from './BillPage'
@@ -19,6 +19,7 @@ export function Reader({
   title,
   look,
   at,
+  head,
   step,
   lit = true,
   hl,
@@ -33,6 +34,7 @@ export function Reader({
   title: string
   look: string
   at: [number, number]
+  head?: boolean
   // Changes whenever the reader moves on, even if the lines stay the same.
   step: string
   lit?: boolean
@@ -50,21 +52,31 @@ export function Reader({
   const [peek, setPeek] = useState<Peek & { step: string }>()
   const open = peek?.step === step ? peek : undefined
   const shift = whole.blocks.indexOf(p.blocks[0])
-  const paths = useMemo(() => outline(whole.blocks), [whole])
+  const kind = kindOf(whole.label)
+  const paths = useMemo(() => outline(whole.blocks, kindOf(whole.label), whole.start), [whole])
+  const first = head ? `h${at[0]}` : at[0]
 
-  function scrollTo(line: number, smooth = true) {
+  function scrollTo(line: number | string, smooth = true) {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     box.current?.querySelector(`[data-line="${line}"]`)?.scrollIntoView({ block: 'start', behavior: smooth && !calm ? 'smooth' : 'instant' })
   }
 
-  const first = useRef(true)
+  const fresh = useRef(true)
   useEffect(() => {
-    const opening = first.current
-    first.current = false
+    const opening = fresh.current
+    fresh.current = false
     if (opening) heading.current?.focus({ preventScroll: true })
     // The button that was pressed can be gone by now, for example after a question.
     else if (document.activeElement === document.body) margin.current?.focus({ preventScroll: true })
-    if (!opening || at[0] > 3) scrollTo(at[0], !opening)
+    if (!opening) return scrollTo(first, true)
+    window.scrollTo(0, 0)
+    const line = box.current?.querySelector(`[data-line="${first}"]`)
+    if (!line || line.getBoundingClientRect().top < window.innerHeight * 0.45) return
+    scrollTo(first, false)
+    // The fonts can arrive after this and move the line.
+    const again = () => scrollTo(first, false)
+    document.fonts.addEventListener('loadingdone', again, { once: true })
+    return () => document.fonts.removeEventListener('loadingdone', again)
     // Only a new step moves the page.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [step])
@@ -76,7 +88,7 @@ export function Reader({
   const opener = (line: number): Opener => (mark, text) => {
     const n = line + shift
     const defined = mark === 'd' ? define(whole.blocks, text) : []
-    const targets = mark === 'r' ? resolve(paths, n, text) : defined.includes(n) ? [] : defined
+    const targets = mark === 'r' ? resolve(paths, n, text, kind) : defined.includes(n) ? [] : defined
     const ref = mark === 'r' && !targets.length ? whole.refs?.[text] : undefined
     if (!targets.length && !ref) return undefined
     return (from) => setPeek({ line, text, targets, ref, from, step })
@@ -88,7 +100,7 @@ export function Reader({
     setPeek(undefined)
   }
 
-  const anchor = open ? (open.at ?? open.line) : at[0]
+  const anchor = open ? (open.at ?? open.line) : first
   const top = useMeasure(
     box,
     (el) => {
@@ -100,11 +112,13 @@ export function Reader({
     `${step}-${anchor}`,
   )
 
-  const a = paths[at[0] + shift - 1]
-  const b = paths[at[1] + shift - 1]
+  const a = head ? [] : paths[at[0] + shift - 1]
+  const b = head ? [] : paths[at[1] + shift - 1]
   const shared = a.filter((unit, i) => unit.line === b[i]?.line && unit.label === b[i].label)
   const here = at[1] - at[0] === 1 && shared.length === a.length ? b : shared
-  const named = [...here].reverse().map((unit) => headingOf(whole.blocks[unit.line - 1])).find(Boolean)
+  const named = head ? 'The header, above the numbered lines' : here.length
+    ? [...here].reverse().map((unit) => unit.line && headingOf(whole.blocks[unit.line - 1])).find(Boolean)
+    : titleAbove(whole.blocks, at[0] + shift) ?? p.label
   const sections = paths.flatMap((path, i) => path.length === 1 && path[0].line === i + 1 ? path : [])
   const onPage = (n: number) => n > shift && n <= shift + p.blocks.length
 
@@ -116,7 +130,7 @@ export function Reader({
           <p>{look}</p>
         </div>
         <nav className="crumbs" aria-label="You are here">
-          <ol>
+          <ol hidden={!here.length}>
             {here.map((unit) => (
               <li key={`${unit.line}-${unit.level}`}>
                 <button type="button" disabled={!onPage(unit.line)} onClick={() => scrollTo(unit.line - shift)}>
@@ -127,6 +141,7 @@ export function Reader({
             ))}
           </ol>
           {named && <p>{named}</p>}
+          {p.act && <a className="to-act" href={`#m2/act-${p.act}`}>Whole Act, with notes</a>}
           {jump && (
             <div className="rjump" role="group" aria-label="Go to section">
               {sections.map((unit) => (
@@ -144,7 +159,7 @@ export function Reader({
             p={p}
             hl={open?.at ? [open.at] : hl}
             draw={draw}
-            walk={{ at: lit && !open?.at ? at : undefined, open: opener, onLine }}
+            walk={{ at: lit && !open?.at ? at : undefined, head, open: opener, onLine }}
           />
         </div>
         <aside
@@ -164,7 +179,9 @@ export function Reader({
               {open.ref && (
                 <>
                   <p>{inline(open.ref.b)}</p>
-                  <p className="peek-go"><SourceLink url={open.ref.url}>Read the source</SourceLink></p>
+                  {open.ref.url.startsWith('#')
+                    ? <a className="peek-go" href={open.ref.url}>Open it in the full Act</a>
+                    : <p className="peek-go"><SourceLink url={open.ref.url}>Read the source</SourceLink></p>}
                 </>
               )}
               {open.targets.map((n) => {

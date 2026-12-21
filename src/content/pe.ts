@@ -14,78 +14,155 @@ export const pe: Module = {
   ],
   concepts: [
     {
-      id: "authority", title: "Know where oversight power comes from", p: "hrule-x-oversight", hl: [2, 5, 7],
-      body: [
-        "No clause of the Constitution mentions oversight, but the Supreme Court treats the power to investigate as implied by Congress’s legislative power. Each House delegates it to committees, so an inquiry must fit the committee’s jurisdiction and serve a valid legislative purpose (CRS IF10015).",
-        "House Rule X makes oversight a standing duty: committees review the laws and agencies in their jurisdiction on a continuing basis. By March 1 of the first session, each committee adopts an authorization and oversight plan in an open meeting.",
-      ],
-      notes: [
-        { at: 2, t: "Continuing review" },
-        { at: 5, t: "Over 20 members: oversight subcommittee" },
-        { at: 7, t: "Plan due March 1, in public" },
+      id: 'authority',
+      title: 'Know where oversight power comes from',
+      p: 'hrule-x-oversight',
+      look: 'The Constitution never says “oversight”. Find where the House makes it a duty.',
+      stops: [
+        {
+          at: [2, 2], t: 'A standing job',
+          says: 'Each committee reviews the laws and agencies in its area {on a continuing basis}.',
+          why: 'The Supreme Court treats the power to investigate as part of the power to legislate. So an inquiry has to fit the committee’s subject and serve a valid legislative purpose (CRS IF10015).',
+        },
+        {
+          at: [5, 5], t: 'Who does it',
+          says: 'A committee with more than 20 members needs an oversight subcommittee, or has to make its subcommittees do the work.',
+        },
+        {
+          at: [7, 7], t: 'A plan, in public',
+          says: 'Due March 1 of the first session, adopted in an open meeting.',
+        },
       ],
       check: 'pe.c1',
     },
     {
-      id: "letter", title: "Read an oversight request", p: "oversight-letter", hl: [3, 4, 5],
-      body: [
-        "A committee letter asks an agency for documents, briefings, or testimony by a deadline. It rests on the committee’s jurisdiction under House Rules X and XI.",
-        "A letter is a request. A subpoena compels, and refusing one can lead to contempt. In the House almost every committee lets the chair issue subpoenas; most Senate committees need the ranking member’s consent first, per CRS IF10015.",
-      ],
-      notes: [
-        { at: 3, t: "Authority and deadline" },
-        { at: 4, t: "Documents since 2026" },
-        { at: 5, t: "A staff briefing" },
-        { at: 7, t: "Signed by the chair" },
+      id: 'letter',
+      title: 'Read an oversight request',
+      p: 'oversight-letter',
+      look: 'Find what the committee wants, by when, and what gives it the right to ask.',
+      stops: [
+        {
+          at: [3, 3], t: 'The authority and the deadline',
+          says: 'Rules X and XI, and January 15, 2027. The program has to be within this committee’s subjects.',
+        },
+        {
+          at: [4, 4], t: 'A document request',
+          says: '{referring or relating to} reaches widely. Everything since January 1, 2026.',
+        },
+        {
+          at: [5, 5], t: 'And a briefing',
+          says: 'For staff, not a public hearing.',
+        },
+        {
+          at: [7, 7], t: 'It’s a request',
+          says: 'A letter doesn’t compel anything. A subpoena does, and refusing one can lead to contempt.',
+          more: 'In the House, almost every committee lets its chair issue subpoenas alone. Most Senate committees need the ranking member’s consent first (CRS IF10015).',
+        },
       ],
       check: 'pe.c2',
     },
     {
-      id: "subpoena", title: "Read the subpoena rule", p: "hrule-xi-subpoena", hl: [3, 5, 7],
-      body: [
-        "Rule XI lets a committee or subcommittee require testimony and documents by subpoena. The committee authorizes a subpoena with a majority present, or delegates that power to the chair, as almost every House committee now does.",
-        "Compliance is enforced only as the House authorizes or directs. Ranking members and individual Members cannot issue subpoenas, though they can seek information voluntarily (CRS IF10015).",
-      ],
-      notes: [
-        { at: 3, t: "Witnesses and papers" },
-        { at: 4, t: "The chair can swear witnesses" },
-        { at: 5, t: "A majority present, or the chair" },
-        { at: 7, t: "The House decides enforcement" },
-        { at: 8, t: "Reaches the White House" },
+      id: 'subpoena',
+      title: 'Read the subpoena rule',
+      p: 'hrule-xi-subpoena',
+      look: 'A subpoena is an order. Find who can issue one and who can enforce it.',
+      stops: [
+        {
+          at: [3, 3], t: 'People and papers',
+          says: 'Testimony, and documents of nearly any kind.',
+        },
+        {
+          at: [4, 4], t: 'Witnesses can be sworn in',
+          says: 'By the chair or someone the chair picks.',
+        },
+        {
+          at: [5, 5], t: 'Who can issue it',
+          says: 'The committee, with a majority present, or the chair if the committee hands over that power. Almost every House committee has.',
+          more: 'A ranking member or a single Member can’t issue one. They can only ask for information voluntarily (CRS IF10015).',
+        },
+        {
+          at: [7, 7], t: 'Only the House enforces it',
+          says: 'The committee can’t do that on its own.',
+        },
+        {
+          at: [8, 8], t: 'It reaches the White House',
+          says: 'The rule names the President, the Vice President, and their offices, {current or former}.',
+        },
       ],
       check: 'pe.c3',
     },
     {
-      id: "contempt", title: "Know how contempt works", p: "contempt-usc", hl: [2, 5],
-      body: [
-        "Under 2 U.S.C. 192, a summoned witness who willfully defaults, or refuses a pertinent question, commits a misdemeanor: a fine of $100 to $1,000 and one to twelve months in jail.",
-        "Under section 194 the Speaker or President of the Senate certifies the failure to the U.S. attorney, who takes it to a grand jury. In practice the full House votes first, and prosecution is then up to the executive branch (CRS RL30240). Congress can instead ask a court to order compliance.",
-      ],
-      notes: [
-        { at: 2, t: "Willful default is a misdemeanor" },
-        { at: 5, t: "Certified to the U.S. attorney" },
+      id: 'contempt',
+      title: 'Know how contempt works',
+      p: 'contempt-usc',
+      look: 'Someone ignores a subpoena. Trace what happens next.',
+      stops: [
+        {
+          at: [2, 2], t: 'It’s a crime',
+          says: 'A witness who {willfully makes default} or won’t answer a relevant question faces a fine of $100 to $1,000 and one to twelve months in jail.',
+        },
+        {
+          at: [5, 5], t: 'Congress sends it to a prosecutor',
+          says: 'The Speaker or the President of the Senate certifies the facts to the U.S. attorney, who takes them to a grand jury.',
+          more: 'In practice, the full House votes first. Whether to prosecute is then up to the executive branch (CRS RL30240). Congress can also ask a court to order the witness to comply.',
+        },
       ],
       check: 'pe.c4',
     },
     {
-      id: "gaoig", title: "Know what GAO and IGs do",
-      body: [
-        "GAO is a legislative branch agency, led by the Comptroller General. It audits and evaluates programs at the request of committees and Members, or as a statute directs.",
-        "Inspectors General sit inside agencies and report to both the agency head and Congress, including in semiannual reports. They investigate waste, fraud, and abuse.",
+      id: 'gaoig',
+      title: 'Know what GAO and IGs do',
+      p: 'gao-ig',
+      look: 'Two watchdogs. One works for Congress, and the other works inside an agency.',
+      stops: [
+        {
+          at: [2, 2], t: 'GAO evaluates programs',
+          says: 'The Comptroller General runs the Government Accountability Office, which is part of the legislative branch.',
+        },
+        {
+          at: [3, 5], t: 'Three ways to start a review',
+          says: 'GAO’s own choice, an order from either chamber, or a request from a committee with jurisdiction. A single Member isn’t on this list.',
+          more: 'GAO does take requests from individual Members in practice. The law only requires it to act on the ones listed here.',
+        },
+        {
+          at: [7, 8], t: 'Each inspector general',
+          says: 'An IG sits inside the agency it investigates.',
+        },
+        {
+          at: [9, 9], t: 'Audits and investigations',
+          says: 'IGs look for waste, fraud, and abuse.',
+        },
+        {
+          at: [10, 10], t: 'Two audiences',
+          says: 'The IG reports to the head of the agency and to Congress, including in semiannual reports.',
+        },
       ],
       check: 'pe.c5',
     },
     {
-      id: "sap", title: "Read a Statement of Administration Policy", p: "doc-sap", hl: [3, 4, 5, 6],
-      body: [
-        "OMB issues a SAP before floor action on major bills. It states the Administration’s position and often names the provisions it opposes.",
-        "Watch the strength of the language. “Senior advisors would recommend” a veto is weaker than “the President would veto.”",
-      ],
-      notes: [
-        { at: 3, t: "Supports the goal" },
-        { at: 4, t: "Opposes the deadline" },
-        { at: 5, t: "Strongly opposes an amendment" },
-        { at: 6, t: "Advisors would recommend a veto" },
+      id: 'sap',
+      title: 'Read a Statement of Administration Policy',
+      p: 'doc-sap',
+      look: 'The White House puts its position in writing before a floor vote. Find the warnings.',
+      stops: [
+        {
+          at: [3, 3], t: 'Support, for the goal',
+          says: 'Not for the bill.',
+        },
+        {
+          at: [4, 4], t: 'A named complaint',
+          says: 'The one-year deadline. This is a line the Administration wants changed.',
+        },
+        {
+          at: [5, 5], t: 'A warning about amendments',
+          says: '{strongly opposes} tells you what would make things worse.',
+        },
+        {
+          at: [6, 6], t: 'A threat, one step removed',
+          says: '{senior advisors would recommend} a veto.',
+          change: '“The President would veto it” is the stronger form.',
+          more: 'The Office of Management and Budget issues these before major bills reach the floor.',
+        },
       ],
       check: 'pe.c6',
     },

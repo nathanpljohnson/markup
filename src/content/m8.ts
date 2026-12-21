@@ -8,71 +8,117 @@ export const m8: Module = {
   objectives: ["Identify the priority and its scope", "Read interpretive limits before summarizing", "Locate preserved authority", "Distinguish a floor from a ceiling", "Read the trigger and surviving provisions", "Distinguish policy from operative text"],
   concepts: [
     {
-      id: "priority", title: "Identify the priority and its scope", p: "priority-pilot", hl: [3, 4, 5],
-      body: [
-        "Subject to usually yields to the named provision. Notwithstanding usually displaces conflicting law within the scope of the rule that follows.",
-      ],
-      notes: [
-        { at: 3, t: "Subject to: (a) yields to (b)" },
-        { at: 4, t: "The agreement condition" },
-        { at: 5, t: "Notwithstanding, minus one named Act", b: "The Records Privacy Act still applies; other conflicting law gives way." },
+      id: 'priority',
+      title: 'Identify the priority and its scope',
+      p: 'priority-pilot',
+      look: 'Two rules collide. Find the words that pick the winner.',
+      stops: [
+        {
+          at: [3, 3], t: '“Subject to”: this one yields',
+          says: 'The Secretary may share data, but (b) comes first.',
+        },
+        {
+          at: [4, 4], t: 'What it yields to',
+          says: 'No confidentiality agreement, no data.',
+        },
+        {
+          at: [5, 5], t: '“Notwithstanding”: this one wins',
+          says: 'It beats any conflicting law, within what the rule covers: sharing anonymized data with the Inspector General. One law is spared. The Records Privacy Act still applies.',
+          change: 'Drop {other than the Records Privacy Act}, and this would override that Act too.',
+        },
       ],
       check: 'm8.c1',
     },
     {
-      id: "construction", title: "Read interpretive limits before summarizing", p: "chips-disclosure-rule", hl: [2],
-      body: [
-        "A rule of construction tells readers how to interpret a specified part of the law. Check the named scope and what reading it forecloses.",
-      ],
-      notes: [
-        { at: 1, t: "Title IV heading sets the scope" },
-        { at: 2, t: "Forecloses reading in a duty to disclose" },
+      id: 'construction',
+      title: 'Read interpretive limits before summarizing',
+      p: 'chips-disclosure-rule',
+      look: 'This section gives no orders. It tells you how not to read the rest.',
+      stops: [
+        {
+          at: [2, 2], t: 'Don’t read in a duty to disclose',
+          says: '{Nothing in this title} sets the reach: one title, not the whole law. Within it, you can’t claim some other line forces out information that section 552 protects.',
+          why: 'Section 552 of title 5 is the Freedom of Information Act. This line keeps its exemptions in place, so nobody can use the new title to get around them.',
+        },
       ],
       check: 'm8.c2',
     },
     {
-      id: "savings", title: "Locate preserved authority", p: "tid-enforce", hl: [5],
-      body: [
-        "A savings clause can preserve existing rights or powers. Preservation does not itself create a new power.",
-      ],
-      notes: [
-        { at: 4, t: "The Commission enforces this section" },
-        { at: 5, t: "Preserves existing authority only", b: "It keeps other FTC powers; it grants none." },
-        { at: 6, t: "Extends enforcement to nonprofits" },
+      id: 'savings',
+      title: 'Locate preserved authority',
+      p: 'tid-enforce',
+      look: 'Find the line that gives power and the line that only protects it.',
+      stops: [
+        {
+          at: [4, 4], t: 'The grant',
+          says: 'The FTC {shall enforce this section} with the powers it already uses under its own Act.',
+        },
+        {
+          at: [5, 5], t: 'The savings clause',
+          says: 'The FTC keeps whatever authority it has under other laws. This line adds nothing new.',
+          change: '“The Commission shall have authority under any other provision of law” would be a grant. {Nothing in this Act shall be construed to limit} only preserves.',
+        },
+        {
+          at: [6, 6], t: 'A second grant',
+          says: 'This one reaches nonprofits. It uses {Notwithstanding} to get past limits in the FTC Act.',
+        },
       ],
       check: 'm8.c3',
     },
     {
-      id: "states", title: "Distinguish a floor from a ceiling", p: "priority-pilot", hl: [7, 8, 11],
-      body: [
-        "Express preemption names state rules to be displaced. A floor lets states go further. A ceiling can bar even stronger state standards.",
-      ],
-      notes: [
-        { at: 7, t: "Ceiling: no different label" },
-        { at: 8, t: "Floor: longer retention allowed" },
-        { at: 11, t: "Consistent state audits survive" },
+      id: 'states',
+      title: 'Distinguish a floor from a ceiling',
+      p: 'priority-pilot',
+      look: 'Ask whether each line stops states, or lets them go further.',
+      stops: [
+        {
+          at: [7, 7], t: 'No different labels',
+          says: '**Express preemption**: the line names the kind of state rule that’s out. It works as a ceiling, because even a stricter state label is barred.',
+          change: '“A label less protective than the Federal label” would make it a floor.',
+        },
+        {
+          at: [8, 8], t: 'States can go longer',
+          says: 'Two years is the floor. A state may require more.',
+        },
+        {
+          at: [11, 11], t: 'State audits survive, mostly',
+          says: 'They stay {to the extent it is consistent with this title}. The part that conflicts doesn’t.',
+        },
       ],
       check: 'm8.c4',
     },
     {
-      id: "sever", title: "Read the trigger and surviving provisions", p: "priority-pilot", hl: [9],
-      body: [
-        "A severability clause identifies what continues if a provision is held invalid. Its text can tie preservation to a specific ruling.",
-      ],
-      notes: [
-        { at: 7, t: "The provision named in the trigger" },
-        { at: 9, t: "Trigger and the survival list" },
+      id: 'sever',
+      title: 'Read the trigger and surviving provisions',
+      p: 'priority-pilot',
+      look: 'If a court strikes one part, what’s left?',
+      stops: [
+        {
+          at: [7, 7], t: 'The part at risk',
+          says: 'The federal label requirement lives here.',
+        },
+        {
+          at: [9, 9], t: 'A trigger and a list',
+          says: 'If section 13’s label requirement falls, sections 10 to 12 and 14 stay. The clause names one ruling and says what survives it. It says nothing about a ruling against any other section.',
+          change: '“If any provision of this title is held invalid, the remainder shall not be affected” would cover every ruling.',
+        },
       ],
       check: 'm8.c5',
     },
     {
-      id: "nonbinding", title: "Distinguish policy from operative text", p: "priority-pilot", hl: [8, 10],
-      body: [
-        "Findings, purposes, and a sense-of-Congress statement can explain policy. Look for an operative command before identifying a legal duty.",
-      ],
-      notes: [
-        { at: 8, t: "Operative text: a State may" },
-        { at: 10, t: "Sense of Congress: no duty" },
+      id: 'nonbinding',
+      title: 'Distinguish policy from operative text',
+      p: 'priority-pilot',
+      look: 'One of these lines changes the law. The other only shares a view.',
+      stops: [
+        {
+          at: [8, 8], t: 'This one does something',
+          says: '{may require} confirms a power states can use.',
+        },
+        {
+          at: [10, 10], t: 'This one hopes',
+          says: 'Congress thinks states {should} use uniform practices. No state has to. Findings and purposes work the same way: they explain, and they don’t order.',
+        },
       ],
       check: 'm8.c6',
     },

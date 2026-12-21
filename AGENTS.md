@@ -35,7 +35,12 @@ The design pass is done. The look lives in the files below. Unless your task say
   - A citation lists every ancestor line plus the line itself, such as `[2, 3, 4, 5, 7]`.
   - Leave it off an option that points to no line on the page. If the right option has none, the bracket falls back to `hl`.
   - A wrong option may have `at` only if the right option does too.
-- **Margin comments (`notes`, optional, on a concept):** `{ at, t, b? }` pins a short title and an optional sentence to one line of the concept's passage, in line order. Without `notes`, the whole `body` shows as one comment. `m2.ts` is the model for both.
+- **Lesson notes (`stops`, on every concept):** a lesson is a walk down the concept's passage `p`, one note at a time. `look` is one line saying what to look for.
+  - Each stop is `{ at: [first, last], t, says }`, in line order. Add `head: true` to count header lines instead of numbered ones.
+  - `why`, `change`, and `more` are optional and start closed. Use one only when it adds something `says` can't: `why` is the reason for this wording, `change` is what different wording would do, and `more` is background. Most stops have none.
+  - Text in `{}` must be on the page. Put invented wording in “quotes”.
+  - `inset` shows a few lines from another passage. `teach: 'm3/4'` links to the idea that teaches a point.
+- **Cross-references:** every `[r:…]` in real text that a lesson walks must open something, either a line on the page or a note in `src/content/refs.ts`. The checker enforces this.
 - **Inline marks:** `[a:actor]`, `[v:verb]`, `[c:condition]`, `[t:time]`, `[m:money]`, `[r:cross-ref]`, `[d:defined term]`, `[e:enumerator]`, `[n:instruction]`, `[i:inserted]`, `[x:struck]`, `^Small Caps^`, `{quoted bill text}`, `**bold**`, `*italic*`. Marks do not nest.
 - **Facts:** do not state a procedural number, date, citation, or statute name from memory. Verify it against a primary source or a current CRS report, and list anything you could not verify in your final message.
 - **Sensitive subject matter:** the TAKE IT DOWN Act is about nonconsensual intimate images. Use its structure and drafting, and keep explicit content out of questions.

@@ -8,91 +8,159 @@ export const m15: Module = {
   objectives: ["Navigate an NDAA’s divisions", "Read a funding table line", "Apply the rules that govern funding tables", "Read acting-through chains and committee terms", "Read a fence on funds", "Read pilot program amendments and extensions"],
   concepts: [
     {
-      id: "structure", title: "Navigate an NDAA’s divisions", p: "ndaa-org", hl: [2, 6, 8, 9],
-      body: [
-        "An NDAA is organized by division. Division A holds the Defense Department’s titles, Division D holds the funding tables, and later divisions often carry whole separate bills, such as a State Department or intelligence authorization.",
-        "Section 3 borrows its definition of {congressional defense committees} from title 10. That one term controls who receives most reports in the Act.",
+      id: 'structure',
+      title: 'Navigate an NDAA’s divisions',
+      p: 'ndaa-org',
+      look: 'The NDAA is several bills in one. Find where each part lives.',
+      stops: [
+        {
+          at: [2, 3], t: 'Seven divisions',
+          says: 'Division A holds the Defense Department’s own titles.',
+        },
+        {
+          at: [6, 6], t: 'The money tables',
+          says: 'Division D. Dollar amounts for programs are there, not in the sections about them.',
+        },
+        {
+          at: [8, 9], t: 'Other bills riding along',
+          says: 'A State Department bill and an intelligence bill, each in its own division.',
+        },
+        {
+          at: [10, 11], t: 'One term that reaches everywhere',
+          says: '{congressional defense committees} gets its meaning from title 10. That term decides who receives most of the reports in the Act.',
+        },
       ],
-      notes: [
-        { at: 2, t: "Seven divisions" },
-        { at: 6, t: "The funding tables" },
-        { at: 8, t: "A separate bill riding along" },
-        { at: 9, t: "Another separate bill" },
-        { at: 11, t: "Definition by reference to title 10" },
-      ],
-      check: "m15.c1",
+      check: 'm15.c1',
     },
     {
-      id: "tables", title: "Read a funding table line", p: "ndaa-table", hl: [1, 3, 4, 5, 6],
-      body: [
-        "Funding tables list amounts in thousands of dollars. Each line shows the budget request and the amount the conference agreed to authorize. A bracketed line under it explains the difference.",
-        "Read the two columns against each other: a higher authorized figure is an increase, a lower one a cut, and a dash under the request means a line Congress added.",
+      id: 'tables',
+      title: 'Read a funding table line',
+      p: 'ndaa-table',
+      look: 'Read across each row: what was asked for, then what Congress agreed to.',
+      stops: [
+        {
+          at: [1, 1], t: 'Two columns, in thousands',
+          says: 'So 10,708 means $10.7 million.',
+        },
+        {
+          at: [2, 2], t: 'Same number, no change',
+          says: 'Congress authorized what the President asked for.',
+        },
+        {
+          at: [3, 4], t: 'A raise, explained',
+          says: 'Up $5 million. The bracketed line under it says why.',
+        },
+        {
+          at: [5, 6], t: 'A cut, explained',
+          says: 'Down $32.9 million, for {Insufficient justification}.',
+        },
+        {
+          at: [7, 8], t: 'Added by Congress',
+          says: 'The dash means the President didn’t ask for it. Congress put in $174 million.',
+        },
       ],
-      notes: [
-        { at: 1, t: "Request versus authorized" },
-        { at: 2, t: "No change from the request" },
-        { at: 3, t: "Raised by $5 million" },
-        { at: 4, t: "Why the line went up" },
-        { at: 5, t: "Cut by $32.9 million" },
-        { at: 7, t: "A line Congress added" },
-      ],
-      check: "m15.c2",
+      check: 'm15.c2',
     },
     {
-      id: "tablerules", title: "Apply the rules that govern funding tables", p: "ndaa-4001", hl: [2, 3, 6, 8],
-      body: [
-        "Section 4001 turns table amounts into authorizations, still subject to appropriations. Awards to specific entities based on a table amount must use merit-based or competitive procedures.",
-        "Table amounts can be moved under other transfer authority. Moving them does not count against transfer ceilings unless money crosses appropriation accounts.",
+      id: 'tablerules',
+      title: 'Apply the rules that govern funding tables',
+      p: 'ndaa-4001',
+      look: 'The tables only list numbers. This section says what the numbers do.',
+      stops: [
+        {
+          at: [2, 2], t: 'They become authorizations',
+          says: 'Still {subject to the availability of appropriations}. A table line isn’t cash.',
+        },
+        {
+          at: [3, 5], t: 'No picking winners',
+          says: 'If a table amount goes to a specific company, it has to be through merit-based selection or competition.',
+        },
+        {
+          at: [6, 6], t: 'The money can move',
+          says: 'It can shift under other transfer authority. That doesn’t count against transfer limits unless it crosses between appropriation accounts.',
+        },
+        {
+          at: [7, 7], t: 'Secret tables too',
+          says: 'The classified annex follows the same rules.',
+        },
+        {
+          at: [8, 8], t: 'No side deals',
+          says: 'A phone call or a letter about a table amount can’t override this section.',
+        },
       ],
-      notes: [
-        { at: 2, t: "Table amounts become authorizations", b: "Still subject to the availability of appropriations." },
-        { at: 3, t: "Awards must be merit-based" },
-        { at: 6, t: "Movable; ceilings apply across accounts" },
-        { at: 7, t: "Covers the classified annex too" },
-        { at: 8, t: "No side communication overrides this" },
-      ],
-      check: "m15.c3",
+      check: 'm15.c3',
     },
     {
-      id: "acting", title: "Read acting-through chains and committee terms", p: "cdao-acting", hl: [7, 8, 10],
-      body: [
-        "{The Secretary of Defense, acting through} an official names who does the work while keeping the duty with the Secretary. Two duties in one section can run through two different officials.",
-        "The congressional defense committees are four committees: Armed Services and Appropriations in each House. A report to them is not a report to Armed Services alone.",
+      id: 'acting',
+      title: 'Read acting-through chains and committee terms',
+      p: 'cdao-acting',
+      look: 'Two duties, both the Secretary’s. Find who does each one.',
+      stops: [
+        {
+          at: [3, 3], t: 'Ten people, at any given time',
+          says: 'The staffing duty gets stronger words: the office must keep at least 10 full-time employees.',
+        },
+        {
+          at: [4, 4], t: 'Longer life',
+          says: 'The authority now runs through fiscal year 2029.',
+        },
+        {
+          at: [7, 7], t: 'A plan in 30 days',
+          says: '{acting through} the acquisition chief. The Secretary still owns the duty.',
+        },
+        {
+          at: [8, 8], t: 'A demonstration in 90 days',
+          says: 'This one goes through the Chief Digital and AI Officer.',
+        },
+        {
+          at: [10, 12], t: 'Four committees',
+          says: 'Armed Services and Appropriations, in each chamber. Sending the plan only to Armed Services would miss half of them.',
+        },
       ],
-      notes: [
-        { at: 3, t: "Staffing duty reworded" },
-        { at: 4, t: "Authority extended to 2029" },
-        { at: 7, t: "Plan: through acquisition chief, 30 days" },
-        { at: 8, t: "Demonstration: through CDAO, 90 days" },
-        { at: 10, t: "Four committees in all" },
-      ],
-      check: "m15.c4",
+      check: 'm15.c4',
     },
     {
-      id: "fencing", title: "Read a fence on funds", p: "ndaa-fence", hl: [2, 4],
-      body: [
-        "A fence withholds part of the money until the Department does something, often submit a report. {Not more than 90 percent may be obligated or expended until} leaves 10 percent locked.",
-        "Read the trigger closely: who must act, what they must deliver, and to whom. Here both officials must submit the report before the last 10 percent is free.",
+      id: 'fencing',
+      title: 'Read a fence on funds',
+      p: 'ndaa-fence',
+      look: 'Congress wants a report and holds money until it gets one.',
+      stops: [
+        {
+          at: [2, 2], t: 'The report',
+          says: 'Two officials owe it together, within 180 days.',
+        },
+        {
+          at: [4, 4], t: 'Ten percent is locked',
+          says: 'They can use up to 90 percent of these funds. The rest is **fenced** until both officials submit the report to the congressional defense committees.',
+          change: '“Not more than 90 percent may be obligated or expended”, with no {until}, would be a permanent cut.',
+        },
       ],
-      notes: [
-        { at: 2, t: "The report: joint, 180 days" },
-        { at: 4, t: "90 percent usable; 10 percent fenced", b: "The fence lifts when the report is submitted." },
-      ],
-      check: "m15.c5",
+      check: 'm15.c5',
     },
     {
-      id: "pilots", title: "Read pilot program amendments and extensions", p: "pilot-ext", hl: [3, 4, 8],
-      body: [
-        "Pilot programs often live in old NDAAs and are changed by later ones. Expect redesignations, inserted guidance, and a new sunset date.",
-        "Find the sunset date and read what changes. Here the pilot’s end date moves from January 2, 2024, to January 2, 2028.",
+      id: 'pilots',
+      title: 'Read pilot program amendments and extensions',
+      p: 'pilot-ext',
+      look: 'Pilots often live in old defense bills. Look for the new end date.',
+      stops: [
+        {
+          at: [2, 2], t: 'An amendment to the 2019 law',
+          says: 'The pilot isn’t here. You need the 2019 text next to you.',
+        },
+        {
+          at: [3, 3], t: 'Letters shift',
+          says: '(b) becomes (c), and (c) becomes (d).',
+        },
+        {
+          at: [4, 7], t: 'New guidance goes in at (b)',
+          says: 'Contracting officials get room to run the pilot efficiently, with few reports.',
+        },
+        {
+          at: [8, 8], t: 'Four more years',
+          says: 'The end date moves from January 2, 2024 to January 2, 2028. {as so redesignated} tells you to use the new letter, (d).',
+        },
       ],
-      notes: [
-        { at: 2, t: "Amends the 2019 NDAA" },
-        { at: 3, t: "Old (b), (c) become (c), (d)" },
-        { at: 5, t: "New guidance at (b)" },
-        { at: 8, t: "Sunset moved four years" },
-      ],
-      check: "m15.c6",
+      check: 'm15.c6',
     },
   ],
   drill: ["m15.d1", "m15.d2", "m15.d3", "m15.d4", "m15.d5", "m15.d6", "m15.d7", "m15.d8", "m15.d9", "m15.d10", "m15.d11", "m15.d12", "m15.d13", "m15.d14", "m15.d15", "m15.d16", "m15.d17", "m15.d18"],

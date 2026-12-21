@@ -12,129 +12,148 @@ export const m3: Module = {
   ],
   concepts: [
     {
-      id: "duty",
-      title: "Read the verb against its object",
-      p: "initiative-task-force",
-      hl: [
-        4,
-        5,
-        6
+      id: 'duty',
+      title: 'Read the verb against its object',
+      p: 'initiative-task-force',
+      look: 'Match each verb to the person doing it and the thing being done.',
+      stops: [
+        {
+          at: [4, 4], t: '“Shall establish”: a duty',
+          says: '{shall} and “must” state requirements. This one belongs to the NSF Director. {in coordination with the Office of Science and Technology Policy} says how the Director acts. It doesn’t add a second person with the duty.',
+        },
+        {
+          at: [5, 5], t: 'First job: look into it',
+          says: 'The task force investigates whether a national AI research resource is feasible and wise. Nobody has to build one yet.',
+        },
+        {
+          at: [6, 6], t: 'This “should” orders nothing',
+          says: 'The task force proposes a roadmap, and {should} describes what the roadmap is about.',
+          change: '“How such resource shall be established” still wouldn’t order anyone to build it. The word sits inside the description of the roadmap.',
+        },
+        {
+          at: [7, 7], t: 'It gets a name',
+          says: '{shall be known as} only names the task force, and sets its short form for this section.',
+        },
       ],
-      body: [
-        "[v:Shall] and [v:must] state requirements in operative provisions. A [v:should] embedded in a roadmap clause can describe the roadmap’s subject.",
-        "Match each modal to its own actor and action. Here the Director must establish a task force whose work includes a proposed roadmap."
-      ],
-      notes: [
-        { at: 4, t: "Shall establish: the Director’s duty", b: "In coordination with the Office qualifies how the Director acts, not who acts." },
-        { at: 5, t: "First purpose: investigate feasibility" },
-        { at: 6, t: "Second purpose: propose a roadmap", b: "Should here describes the roadmap’s subject. It imposes no duty of its own." },
-        { at: 7, t: "Designation names the task force" },
-      ],
-      check: "m3.c1"
+      check: 'm3.c1',
     },
     {
-      id: "permission",
-      title: "Authority can later become a duty",
-      p: "ndaa-data-council",
-      hl: [
-        2,
-        5
+      id: 'permission',
+      title: 'Authority can later become a duty',
+      p: 'ndaa-data-council',
+      look: 'Find “may” in one subsection and “shall” in the other. They belong to different people.',
+      stops: [
+        {
+          at: [2, 2], t: '“May”: a power',
+          says: 'The Chief Digital and AI Officer {may access and control} the data. “Is authorized to” works the same way. The officer can use this power or leave it alone.',
+          change: 'A later line saying the officer “shall” use the authority in some situation would make it a duty in that situation.',
+        },
+        {
+          at: [3, 4], t: 'These words change another law',
+          says: 'Subsection (b) rewrites a paragraph of the 2019 defense act. What follows in quotation marks goes into that law.',
+        },
+        {
+          at: [5, 5], t: '“Shall”: the Secretary’s duty',
+          says: 'The Secretary must set up the council. That’s a different person from the officer in (a).',
+        },
       ],
-      body: [
-        "[v:May] and [v:is authorized to] generally grant power. A later [v:shall] directing action under that authority makes its exercise mandatory in the stated circumstances.",
-        "The data-access grant and the council-establishment duty name separate actors."
-      ],
-      notes: [
-        { at: 2, t: "May access: a grant of power" },
-        { at: 3, t: "Instruction amending another Act" },
-        { at: 5, t: "Shall establish: the Secretary’s duty", b: "A different actor from the access grant in (a)." },
-      ],
-      check: "m3.c2"
+      check: 'm3.c2',
     },
     {
-      id: "prohibition",
-      title: "Read the scope of the prohibition",
-      p: "op-limits",
-      hl: [
-        1,
-        2,
-        3
+      id: 'prohibition',
+      title: 'Read the scope of the prohibition',
+      p: 'op-limits',
+      look: 'For each ban, find who is bound, what is barred, and what gets them out of it.',
+      stops: [
+        {
+          at: [1, 1], t: '“May not”, with a way out',
+          says: 'Staff are barred from disclosing raw responses {without written consent}. With consent, they can. House drafting guidance prefers “may not” for bans.',
+        },
+        {
+          at: [2, 2], t: '“No contractor may”: no way out',
+          says: 'The same ban on a different group, with no consent exception.',
+          change: 'Read (a)’s consent exception into (b), and you’d let contractors do something this line bars outright.',
+        },
+        {
+          at: [3, 3], t: '“Shall not” also bars',
+          says: 'This binds the Office, and it only covers releases {to the public}. What happens if someone breaks the ban, such as whether the act still counts, can be a separate question.',
+        },
+        {
+          at: [6, 6], t: 'A ban with one door',
+          says: 'Contractors can’t deliver a summary {except through the secure portal}.',
+        },
       ],
-      body: [
-        "[v:May not], [v:no person may], and usually [v:shall not] prohibit conduct. House drafting guidance prefers may not.",
-        "Check the actor, object, and exceptions. Whether forbidden conduct is legally ineffective can be a separate question."
-      ],
-      notes: [
-        { at: 1, t: "May not, with a consent exception" },
-        { at: 2, t: "No contractor may: no exception" },
-        { at: 3, t: "Shall not: binds the Office" },
-        { at: 6, t: "Bars delivery outside the portal" },
-      ],
-      check: "m3.c3"
+      check: 'm3.c3',
     },
     {
-      id: "effort",
-      title: "Distinguish outcome and effort",
-      p: "op-effort",
-      hl: [
-        1,
-        2,
-        3
+      id: 'effort',
+      title: 'Distinguish outcome and effort',
+      p: 'op-effort',
+      look: 'Ask whether each line promises a result or only an effort.',
+      stops: [
+        {
+          at: [1, 1], t: '“Shall ensure”: a result',
+          says: 'Every applicant must get an acknowledgment. If one doesn’t, the Office has failed.',
+        },
+        {
+          at: [2, 2], t: '“Shall seek to”: an effort',
+          says: 'The Office must try to decide within 30 days. Missing 30 days doesn’t by itself break this rule.',
+          change: '“Shall decide each application within 30 days” would make every late decision a violation.',
+        },
+        {
+          at: [3, 3], t: '“Shall endeavor to”: also an effort',
+          says: 'Weekly statistics are the goal. To judge compliance, ask what the Office did to get there.',
+        },
       ],
-      body: [
-        "[v:Shall ensure] directs the actor to achieve an outcome. [v:Shall seek to] and [v:shall endeavor to] direct effort toward a stated objective.",
-        "Read the specific outcome or effort before deciding what the facts establish about compliance."
-      ],
-      notes: [
-        { at: 1, t: "Shall ensure: an outcome" },
-        { at: 2, t: "Shall seek to: an effort" },
-        { at: 3, t: "Shall endeavor to: an effort" },
-      ],
-      check: "m3.c4"
+      check: 'm3.c4',
     },
     {
-      id: "discretion",
-      title: "Find who decides and under what standard",
-      p: "op-effort",
-      hl: [
-        4,
-        5,
-        6
+      id: 'discretion',
+      title: 'Find who decides and under what standard',
+      p: 'op-effort',
+      look: 'Each line says “shall publish”, then loosens it. Find who decides how much.',
+      stops: [
+        {
+          at: [4, 4], t: 'As far as it’s practicable',
+          says: '{to the maximum extent practicable} makes feasibility matter. The Director has to publish what can reasonably be published.',
+        },
+        {
+          at: [5, 5], t: '“As appropriate”, says who?',
+          says: 'Publishing depends on what’s appropriate. The line doesn’t say who judges that.',
+        },
+        {
+          at: [6, 6], t: 'Here the Director decides',
+          says: '{as the Director determines appropriate} hands the judgment to a named person. “If the Director considers it necessary” does the same.',
+        },
       ],
-      body: [
-        "[c:To the maximum extent practicable] makes feasibility relevant. [c:As appropriate] conditions a requirement on appropriateness. [c:As the Director determines appropriate] assigns that judgment expressly.",
-        "When an actor [v:considers] action necessary, the text puts that evaluation with the named actor."
-      ],
-      notes: [
-        { at: 4, t: "Limited to what is practicable" },
-        { at: 5, t: "Conditioned on appropriateness" },
-        { at: 6, t: "The Director judges appropriateness", b: "Only (f) names who makes the call." },
-      ],
-      check: "m3.c5"
+      check: 'm3.c5',
     },
     {
-      id: "effect",
-      title: "Find the legal effect and any missing actor",
-      p: "op-status",
-      hl: [
-        1,
-        2,
-        3,
-        4
+      id: 'effect',
+      title: 'Find the legal effect and any missing actor',
+      p: 'op-status',
+      look: 'Some verbs change what something is, not what someone must do.',
+      stops: [
+        {
+          at: [1, 1], t: '“Hereby” creates it',
+          says: 'The fund exists because of this sentence. Nobody has to set it up.',
+        },
+        {
+          at: [2, 2], t: 'Who makes the deposit?',
+          says: '{shall be deposited} is passive. It says what must happen but not who does it, so look for the responsible person elsewhere.',
+          change: '“The Director shall deposit proceeds” would settle it.',
+        },
+        {
+          at: [3, 3], t: '“Treat as”: a label for one use',
+          says: 'The Director counts the money as offsets {for reporting purposes} and nothing else.',
+        },
+        {
+          at: [4, 5], t: '“Is deemed”: an agency on paper',
+          says: 'A provider counts as an agency {solely for filing}. So the duty in (e) reaches it, and no other agency rule does.',
+        },
       ],
-      body: [
-        "[v:Hereby] can signal that the sentence itself creates an entity or status. [v:Is deemed] and [v:shall treat as] assign a legal classification for the stated purpose.",
-        "Passive commands such as [v:shall be deposited] specify the required event. Look elsewhere for the responsible actor if the sentence leaves that actor unnamed."
-      ],
-      notes: [
-        { at: 1, t: "Hereby: the statute creates the fund" },
-        { at: 2, t: "Passive voice: no depositor named" },
-        { at: 3, t: "Shall treat as: a reporting label" },
-        { at: 4, t: "Is deemed: an agency for filing only" },
-        { at: 5, t: "The filing duty the deeming reaches" },
-      ],
-      check: "m3.c6"
-    }
+      check: 'm3.c6',
+    },
   ],
   drill: [
     "m3.d1",

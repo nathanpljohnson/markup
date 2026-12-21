@@ -8,72 +8,124 @@ export const m9: Module = {
   objectives: ["Read a Code locator beside an Act citation", "Decode notes, ranges, and publication numbers", "Resolve such and local references", "Choose the external publication", "Track the quoted law boundary", "Resolve redesignation and version"],
   concepts: [
     {
-      id: "locator", title: "Read a Code locator beside an Act citation", p: "tid-top", hl: [5],
-      body: [
-        "An Act section and its U.S.C. parenthetical can identify the same provision in two publications. The enacting law and target Act are different documents.",
-      ],
-      notes: [
-        { at: 5, t: "Act section, then its Code locator", b: "Both name the same provision in two publications." },
-        { at: 6, t: "Old (h) becomes (i)" },
-        { at: 7, t: "New (h) goes after (g)" },
+      id: 'locator',
+      title: 'Read a Code locator beside an Act citation',
+      p: 'tid-top',
+      look: 'Line 5 gives two addresses for one place.',
+      stops: [
+        {
+          at: [5, 5], t: 'The Act, then the Code',
+          says: 'Section 223 of the Communications Act and 47 U.S.C. 223 are the same provision, printed in two places. Keep the two laws apart: this Act gives the instructions, and the Communications Act gets changed.',
+          why: 'Here the section numbers match. Often they don’t, which is why the bill gives both.',
+        },
+        {
+          at: [6, 6], t: 'Old (h) moves to (i)',
+          says: 'This makes room for the new text.',
+        },
+        {
+          at: [7, 7], t: 'New (h) goes in after (g)',
+          says: 'The text that follows in quotation marks lands there.',
+        },
       ],
       check: 'm9.c1',
     },
     {
-      id: "variants", title: "Decode notes, ranges, and publication numbers", p: "tid-history", hl: [1, 2, 3],
-      body: [
-        "A Code note locator points to associated note material. Et seq. means and following. Public Law and Stat. numbers locate enacted laws by Congress and sequence or by volume and page.",
-      ],
-      notes: [
-        { at: 1, t: "Note to § 609: short title" },
-        { at: 2, t: "Note to § 223a: section 3" },
-        { at: 3, t: "Note to § 223: severability" },
+      id: 'variants',
+      title: 'Decode notes, ranges, and publication numbers',
+      p: 'tid-history',
+      look: 'Three citations end in the word “note”. Work out what that tells you.',
+      stops: [
+        {
+          at: [1, 1], t: '“47 USC 609 note”',
+          says: 'The text is printed as a note under section 609, not as section 609.',
+        },
+        {
+          at: [2, 2], t: '“223a note”',
+          says: 'Section 3 of this Act is filed under 223a. To cite it, include the word “note”.',
+          change: 'Leave out “note”, and you’d cite section 223a itself, a different provision.',
+        },
+        {
+          at: [3, 3], t: '“223 note”',
+          says: 'The severability clause. Other shorthand: “et seq.” means “and the sections that follow”. “Public Law” numbers go by Congress and order of enactment, and Stat. numbers go by volume and page.',
+        },
       ],
       check: 'm9.c2',
     },
     {
-      id: "chain", title: "Resolve such and local references", p: "citation-chain", hl: [4, 6, 7],
-      body: [
-        "Start at the words containing the reference. Read backward for the antecedent and use the named statutory level.",
-      ],
-      notes: [
-        { at: 4, t: "Such report: the one just named" },
-        { at: 6, t: "Agencies listed under section 5" },
-        { at: 7, t: "Such agencies: that same list" },
+      id: 'chain',
+      title: 'Resolve such and local references',
+      p: 'citation-chain',
+      look: 'Start at the pointing word and read backward until you find what it means.',
+      stops: [
+        {
+          at: [4, 4], t: '“Such report”',
+          says: 'The one in the sentence just before. The Director may redact personal records from it.',
+        },
+        {
+          at: [6, 6], t: '“Under section 5”',
+          says: 'Back in this bill, section 5’s list of participating agencies.',
+        },
+        {
+          at: [7, 7], t: '“Such agencies”',
+          says: 'The agencies in (b), the ones listed under section 5. So the other duties reach only them.',
+        },
       ],
       check: 'm9.c3',
     },
     {
-      id: "external", title: "Choose the external publication", p: "tid-sec4", hl: [10],
-      body: [
-        "C.F.R. identifies codified regulations. Fed. Reg. identifies publication in the Federal Register. A Treaty Document identifies a treaty transmission to the Senate.",
-      ],
-      notes: [
-        { at: 9, t: "Exclusions from covered platform" },
-        { at: 10, t: "C.F.R. cite, or successor regulation" },
+      id: 'external',
+      title: 'Choose the external publication',
+      p: 'tid-sec4',
+      look: 'One line points outside the statutes altogether.',
+      stops: [
+        {
+          at: [9, 9], t: 'The list of exclusions',
+          says: 'These services aren’t covered platforms.',
+        },
+        {
+          at: [10, 10], t: 'A regulation, not a law',
+          says: '“C.F.R.” is the Code of Federal Regulations, where agency rules are collected. “Fed. Reg.” would mean the daily Federal Register. A “Treaty Document” is a treaty as sent to the Senate.',
+          change: 'Without {or successor regulation}, this exclusion could break if the FCC renumbered or replaced its rule.',
+        },
       ],
       check: 'm9.c4',
     },
     {
-      id: "quotes", title: "Track the quoted law boundary", p: "citation-chain", hl: [1, 2, 3, 6],
-      body: [
-        "Inside inserted text, this Act normally refers to the Act into which the words are inserted. The unquoted instructions belong to the amending bill.",
-      ],
-      notes: [
-        { at: 2, t: "Unquoted: the amending bill speaks" },
-        { at: 3, t: "Inside quotes, this Act is the target", b: "Section 5 here means section 5 of the Public Records Study Act." },
-        { at: 6, t: "Back outside the quotes" },
+      id: 'quotes',
+      title: 'Track the quoted law boundary',
+      p: 'citation-chain',
+      look: 'Find where the quotation marks open and close. Meanings change at that line.',
+      stops: [
+        {
+          at: [2, 2], t: 'Outside the quotes: this bill talks',
+          says: 'Section 7(a) gives an instruction. Section 9 of the Public Records Study Act is about to grow.',
+        },
+        {
+          at: [3, 3], t: 'Inside: the other law talks',
+          says: '{this Act} now means the Public Records Study Act, because these words will live there. So {section 5 of this Act} is that Act’s section 5, not line 1 of this bill.',
+        },
+        {
+          at: [6, 6], t: 'Outside again',
+          says: '{section 5} here is this bill’s own section 5.',
+        },
       ],
       check: 'm9.c5',
     },
     {
-      id: "history", title: "Resolve redesignation and version", p: "tid-amend2", hl: [2],
-      body: [
-        "A reference to a provision as so redesignated uses its new label. For a historical citation, verify the source version and any intervening changes.",
-      ],
-      notes: [
-        { at: 1, t: "Adds (h) to the defenses" },
-        { at: 2, t: "As so redesignated: the new (i)" },
+      id: 'history',
+      title: 'Resolve redesignation and version',
+      p: 'tid-amend2',
+      look: 'One of these edits aims at a subsection that has just moved.',
+      stops: [
+        {
+          at: [1, 1], t: '(h) joins the defenses',
+          says: 'The new crime in 223(h) gets the same defenses as (d).',
+        },
+        {
+          at: [2, 2], t: '“As so redesignated”',
+          says: 'Subsection (i) is the old (h). Section 2(a) of this Act renamed it moments earlier, so this line uses the new label. When you cite older text, check which version you have and what changed since.',
+          change: 'Say “subsection (h)” here, and the edit would hit the brand-new crime instead.',
+        },
       ],
       check: 'm9.c6',
     },

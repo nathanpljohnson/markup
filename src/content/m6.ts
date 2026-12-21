@@ -8,69 +8,114 @@ export const m6: Module = {
   objectives: ["Find the clock’s anchor", "Check the counting unit", "Read inclusive and exclusive boundaries", "Separate effective date and application", "Check a contingency and a sunset", "Read recurring schedules"],
   concepts: [
     {
-      id: "anchor", title: "Find the clock’s anchor", p: "chips-nist-report", hl: [2],
-      body: [
-        "Not later than sets an outer limit. Identify the event named after the interval. Within a stated number of days after an event has a direction, while within that interval of an event can be ambiguous.",
-      ],
-      notes: [
-        { at: 2, t: "Not later than: an outer limit", b: "The six months run from enactment, the event named after the interval." },
-        { at: 3, t: "Content, separate from the clock" },
+      id: 'anchor',
+      title: 'Find the clock’s anchor',
+      p: 'chips-nist-report',
+      look: 'Find the deadline, then the event that starts the clock.',
+      stops: [
+        {
+          at: [2, 2], t: '“Not later than”: the outer limit',
+          says: 'Six months at most, counted from {the date of the enactment of this Act}. Look for the event named right after the number. Earlier is fine.',
+          change: '“Within 6 months after enactment” means the same. “Within 6 months of enactment” is murkier, because it could mean either side of the date.',
+        },
+        {
+          at: [3, 4], t: 'No clock here',
+          says: 'These say what goes in the report. They set no dates of their own.',
+        },
       ],
       check: 'm6.c1',
     },
     {
-      id: "units", title: "Check the counting unit", p: "time-pilot", hl: [1, 2, 10],
-      body: [
-        "Calendar days, business days, and days of continuous session can count different days. Read any definition or exclusions before calculating.",
-      ],
-      notes: [
-        { at: 1, t: "Calendar days: every day counts" },
-        { at: 2, t: "Business days: weekdays, no holidays" },
-        { at: 10, t: "Session days: long adjournments drop out" },
+      id: 'units',
+      title: 'Check the counting unit',
+      p: 'time-pilot',
+      look: 'Three deadlines count three different kinds of days.',
+      stops: [
+        {
+          at: [1, 1], t: 'Calendar days',
+          says: 'Every day counts, weekends and holidays included.',
+        },
+        {
+          at: [2, 2], t: 'Business days',
+          says: 'The line defines them: Monday through Friday, minus federal holidays. Look for a definition before you count.',
+          change: '“Within 5 days” would count the weekend and come due sooner.',
+        },
+        {
+          at: [10, 10], t: 'Days of continuous session',
+          says: 'Days when either chamber is away for more than 3 days drop out. So 15 days can take much longer on a calendar.',
+        },
       ],
       check: 'm6.c2',
     },
     {
-      id: "bounds", title: "Read inclusive and exclusive boundaries", p: "time-pilot", hl: [3, 4],
-      body: [
-        "Beginning on and on or after include the named date. Before excludes it. Federal fiscal years end on September 30 of the numbered year under the usual convention.",
-      ],
-      notes: [
-        { at: 3, t: "Beginning on includes; before excludes" },
-        { at: 4, t: "FY2028 starts October 1, 2027" },
+      id: 'bounds',
+      title: 'Read inclusive and exclusive boundaries',
+      p: 'time-pilot',
+      look: 'Check whether each date is in or out.',
+      stops: [
+        {
+          at: [3, 3], t: '“Beginning on” is in. “Before” is out.',
+          says: 'Requests count from October 1, 2027. September 30, 2029 is the last day. “On or after” would include its date too.',
+          change: '“Through October 1, 2029” would add one more day.',
+        },
+        {
+          at: [4, 4], t: 'Fiscal year 2028 starts in 2027',
+          says: 'Federal fiscal years end on September 30 of the year they’re named for. So this one runs from October 1, 2027 through September 30, 2028.',
+        },
       ],
       check: 'm6.c3',
     },
     {
-      id: "apply", title: "Separate effective date and application", p: "time-pilot", hl: [5, 11],
-      body: [
-        "An amendment can take effect on one date and govern events from a later date. Check any savings rule for earlier transactions.",
-      ],
-      notes: [
-        { at: 5, t: "Effective date differs from filing date" },
-        { at: 11, t: "Savings rule for earlier transfers" },
+      id: 'apply',
+      title: 'Separate effective date and application',
+      p: 'time-pilot',
+      look: 'A law can start on one day and cover things from another.',
+      stops: [
+        {
+          at: [5, 5], t: 'Two dates, two jobs',
+          says: 'The change takes effect January 1, 2028. It covers applications filed on or after April 1, 2028. An application filed in February still gets the old rule.',
+        },
+        {
+          at: [11, 11], t: 'A savings rule',
+          says: 'The notice rule starts on enactment, but transfers already agreed to {remain subject to the prior rule}.',
+          why: 'People made those deals under the old rule. A savings rule keeps the new one from reaching back to them.',
+        },
       ],
       check: 'm6.c4',
     },
     {
-      id: "trigger", title: "Check a contingency and a sunset", p: "time-pilot", hl: [6, 7],
-      body: [
-        "Certification can switch a rule on. A sunset ends the specified authority. Identify the subject of the trigger or termination sentence.",
-      ],
-      notes: [
-        { at: 6, t: "Certification switches the process on" },
-        { at: 7, t: "Sunset ends the waiver authority" },
+      id: 'trigger',
+      title: 'Check a contingency and a sunset',
+      p: 'time-pilot',
+      look: 'One line switches something on, and the next switches something off. Name exactly what.',
+      stops: [
+        {
+          at: [6, 6], t: 'No date, just an event',
+          says: 'The new process starts when the Director certifies it’s ready. If that never happens, it never starts.',
+        },
+        {
+          at: [7, 7], t: 'Only the waiver power ends',
+          says: 'On September 30, 2030, the Director loses the power to waive. The 5-day deadline itself goes on.',
+          change: '“This section shall terminate” would end the deadline too.',
+        },
       ],
       check: 'm6.c5',
     },
     {
-      id: "cycles", title: "Read recurring schedules", p: "time-pilot", hl: [8, 9],
-      body: [
-        "Annually repeats every year. Not less frequently than once every two years sets a minimum frequency and permits more frequent review.",
-      ],
-      notes: [
-        { at: 8, t: "Annually: every March 1" },
-        { at: 9, t: "At least once every two years", b: "A floor; more frequent review is allowed." },
+      id: 'cycles',
+      title: 'Read recurring schedules',
+      p: 'time-pilot',
+      look: 'Find the first date, then the rhythm.',
+      stops: [
+        {
+          at: [8, 8], t: 'Every March 1',
+          says: 'The first report is due March 1, 2028, then one by the same date each year.',
+        },
+        {
+          at: [9, 9], t: 'At least every 2 years',
+          says: '{not less frequently than} sets a minimum. The Inspector General can review more often.',
+          change: '“Once every 2 years” would set the pace instead of a minimum.',
+        },
       ],
       check: 'm6.c6',
     },
