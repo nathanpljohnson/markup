@@ -93,7 +93,7 @@ export const capstoneRetest: Question[] = [
   },
   {
     id: 'm18.r10', tier: 4, concept: 'enforcement', p: 'tid-enforce', evidence: 5,
-    ask: 'The Commission already has authority under another law. Which line answers whether this Act limits that separate authority?',
+    ask: 'The Commission already has authority under another law. Does this Act limit that separate authority?',
     opts: [
       { t: 'The separate authority is preserved.', ok: true, why: 'The authority-preserved clause expressly addresses the Commission’s authority under other laws.' },
       { t: 'The authority becomes limited to nonprofit enforcement.', why: 'The nonprofit provision expands coverage under this section; it does not curtail other authority.' },

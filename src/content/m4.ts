@@ -400,7 +400,7 @@ export const m4: Module = {
         { t: "Office of the National Cyber Director", ok: true, why: "The paired clauses give ONCD coordination and CISA the civilian guidance role.", at: [8] },
         { t: "DARPA", why: "The practice assigns it defense research.", at: [7] },
         { t: "ODNI", why: "The practice assigns it an intelligence assessment." },
-        { t: "The Chief Digital and Artificial Intelligence Officer", why: "The practice assigns integration within Defense.", at: [7] },
+        { t: "The Chief Digital and Artificial Intelligence Officer", why: "The practice has it coordinate adoption within Defense.", at: [7] },
       ],
     },
     {

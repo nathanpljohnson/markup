@@ -181,10 +181,10 @@ export const m2: Module = {
       id: 'm2.c6', tier: 3, concept: 'above', p: 'pr-ndaa', hl: [6],
       ask: 'In this NDAA-style bill, section 2001 is in which division?',
       opts: [
-        { t: 'Division B', ok: true, why: 'The thousands digit matches the division: 2xxx is Division B.', at: [5, 6] },
-        { t: 'Division A, title XX', why: 'Division A sections run below 1000.' },
+        { t: 'Division B', ok: true, why: 'Section 2001 follows the Division B heading on line 5, the NDAA pattern of starting Division B at 2001.', at: [5, 6] },
+        { t: 'Division A, title XX', why: 'Division A runs from section 101 through the 1000s.' },
         { t: 'Division E', why: 'Division E sections start at 5001.' },
-        { t: 'You cannot tell without the table of contents', why: 'The numbering pattern tells you.' },
+        { t: 'You cannot tell without the table of contents', why: 'The Division B heading on line 5 answers it, and the numbering agrees.', at: [5] },
       ],
     },
 

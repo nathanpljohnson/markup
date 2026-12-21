@@ -104,7 +104,7 @@ export const pb: Module = {
       ask: "When the Speaker refers a bill to several committees, what must the Speaker do?",
       opts: [
         { t: "Name a primary committee", ok: true, why: "Clause 2(c)(1), barring extraordinary circumstances.", at: [5] },
-        { t: "Split the bill into parts", why: "That is optional, and rare.", at: [7] },
+        { t: "Split the bill into parts", why: "That is optional under clause 2(c)(3).", at: [7] },
         { t: "Create an ad hoc committee", why: "That is optional.", at: [8] },
         { t: "Get the House’s approval first", why: "Only an ad hoc committee needs that.", at: [8] },
       ],
@@ -341,10 +341,10 @@ export const pb: Module = {
     },
     {
       id: "pb.g1", tier: 5, concept: "houseref", p: "hrule-xii-ref", hl: [6, 9],
-      ask: "Energy and Commerce reports H.R. 2100. Can it reach the floor while Science still holds it?",
+      ask: "Energy and Commerce reports H.R. 2100. Is the committee stage finished?",
       opts: [
-        { t: "Not until Science is done", ok: true, why: "Time limits end with automatic discharge.", at: [6, 9] },
-        { t: "Yes; only the primary matters", why: "The additional referral still applies." },
+        { t: "Not until Science reports or is discharged", ok: true, why: "Science holds the bill in addition until it reports or its time limit discharges it.", at: [6, 9] },
+        { t: "Yes; only the primary committee matters", why: "The additional referral still applies." },
         { t: "Yes, after a 24-hour wait", why: "No such rule." },
         { t: "No; Science must pass it", why: "Committees report; they don’t pass bills." },
       ],

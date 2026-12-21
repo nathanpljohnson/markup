@@ -238,7 +238,7 @@ export const m1: Module = {
     },
     {
       id: 'm1.d6', tier: 3, concept: 'enacting',
-      ask: 'If the House agrees to a recommendation to strike the enacting clause, what happens?',
+      ask: 'In the House, what does agreeing to a recommendation to strike the enacting clause do?',
       opts: [
         { t: 'Kill the bill', ok: true, why: 'House rules treat agreement to the recommendation as rejection of the bill.' },
         { t: 'Strike section 1, the short title', why: 'The enacting clause precedes section 1 and is a separate element.' },
@@ -495,7 +495,7 @@ export const m1: Module = {
       opts: [
         { t: 'An enacting clause', ok: true, why: 'Required by 1 U.S.C. 101.' },
         { t: 'A short title', why: 'Common, but many bills have none.' },
-        { t: 'Findings', why: 'Optional and increasingly discouraged.' },
+        { t: 'Findings', why: 'Optional; many bills have none.' },
         { t: 'A table of contents', why: 'Only longer bills include one.' },
       ],
     },

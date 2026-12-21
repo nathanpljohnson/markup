@@ -340,7 +340,7 @@ export const m17: Module = {
       ],
     },
     {
-      id: "m17.g1", tier: 5, concept: "ans", p: "ver-ans", hl: [2, 4, 6],
+      id: "m17.g1", tier: 5, concept: "ans", p: "ver-ans", hl: [2, 4, 5, 6],
       ask: "A press release says the committee “strengthened” the reporting bill. Which change supports that claim?",
       opts: [
         { t: "Requiring response steps", ok: true, why: "Adding required content is the one change that strengthens.", at: [5] },

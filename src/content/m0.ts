@@ -270,7 +270,7 @@ export const m0: Module = {
     },
     {
       id: 'm0.d10', tier: 5, concept: 'versions',
-      ask: 'The text is headed "AN ACT" and says "Passed the Senate February 13, 2025" on the back, with no House passage or enrollment attestation. Which printing is it?',
+      ask: 'The text is headed "AN ACT" and says "Passed the Senate February 13, 2025" at the end, with no House passage or enrollment attestation. Which printing is it?',
       opts: [
         { t: 'The Senate-passed (engrossed) text', ok: true, why: 'The Senate passage endorsement identifies the engrossed text. The heading also appears on enrolled text.' },
         { t: 'The enacted law, as signed by the President', why: 'Enacted law carries a Public Law number. "An Act" alone does not mean enacted.' },
