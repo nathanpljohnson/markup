@@ -1,4 +1,6 @@
 import { BUILT, OUTLINE, PASSAGES, TRACK2 } from '../src/content/index.ts'
+import { outline, resolve } from '../src/cite.ts'
+import type { Stop } from '../src/types.ts'
 
 const errs: string[] = []
 const warns: string[] = []
@@ -8,6 +10,41 @@ const OPEN = /\[[avctmrdenix]:/g
 
 function marks(where: string, text: string) {
   if ((text.match(OPEN) ?? []).length !== (text.match(FULL) ?? []).length) errs.push(`${where}: unclosed or nested [x:…] mark`)
+}
+
+// Every cross-reference in a passage with `refs` must open something: a line of the law, or an outside note.
+for (const p of Object.values(PASSAGES)) {
+  if (!p.refs) continue
+  const paths = outline(p.blocks)
+  const used = new Set<string>()
+  p.blocks.forEach((b, i) => {
+    for (const [, text] of b.matchAll(/\[r:([^\]]+)\]/g)) {
+      used.add(text)
+      if (!p.refs?.[text] && !resolve(paths, i + 1, text).length) errs.push(`passage ${p.id}: line ${i + 1} reference "${text}" leads nowhere`)
+    }
+  })
+  for (const text of Object.keys(p.refs)) if (!used.has(text)) errs.push(`passage ${p.id}: unused reference note "${text}"`)
+}
+
+function checkStops(where: string, stops: Stop[], lines: number, all: boolean) {
+  let last = 0
+  for (const s of stops) {
+    if (s.at[0] < 1 || s.at[1] < s.at[0] || s.at[1] > lines) errs.push(`${where}: "${s.t}" has a bad line range`)
+    if (all && s.at[0] !== last + 1) errs.push(`${where}: "${s.t}" should start at line ${last + 1}`)
+    if (s.at[0] < last && !all) warns.push(`${where}: "${s.t}" goes back up the page`)
+    last = all ? s.at[1] : s.at[0]
+    for (const text of [s.t, s.says, s.why, s.change]) {
+      if (text === undefined) continue
+      if (!text.trim()) errs.push(`${where}: "${s.t}" has an empty part`)
+      marks(where, text)
+    }
+    if (s.teach) {
+      const [id, idea] = s.teach.split('/')
+      if (![...BUILT, ...TRACK2].find((m) => m.id === id)?.concepts[Number(idea) - 1]) errs.push(`${where}: "${s.t}" links to missing idea ${s.teach}`)
+    }
+    if (s.inset?.only.some((n) => !PASSAGES[s.inset!.p]?.blocks[n - 1])) errs.push(`${where}: "${s.t}" has a bad inset`)
+  }
+  if (all && last !== lines) errs.push(`${where}: lines after ${last} have no note`)
 }
 
 for (const p of Object.values(PASSAGES)) [...(p.head ?? []), ...p.blocks].forEach((b) => marks(`passage ${p.id}`, b))
@@ -31,6 +68,12 @@ for (const m of all) {
   for (const id of qids) if (!used.has(id)) warns.push(`${m.id}: ${id} is never used`)
   for (const id of m.gauntlet) if (m.drill.includes(id)) errs.push(`${m.id}: gauntlet item ${id} also appears in the drill`)
 
+  if (m.reader) {
+    checkStops(`${m.id}/reader`, m.reader.stops, PASSAGES[m.reader.whole].blocks.length, true)
+    checkStops(`${m.id}/lesson`, m.concepts.flatMap((c) => c.stops ?? []), PASSAGES[m.reader.p].blocks.length, false)
+    if (!PASSAGES[m.reader.whole].blocks.includes(PASSAGES[m.reader.p].blocks[0])) errs.push(`${m.id}: reader.p is not part of reader.whole`)
+    for (const c of m.concepts) if (!c.stops?.length) errs.push(`${m.id}/${c.id}: a walked lesson needs stops`)
+  }
   for (const c of m.concepts) {
     c.body.forEach((b) => marks(`${m.id}/${c.id}`, b))
     if (c.p && !PASSAGES[c.p]) errs.push(`${m.id}/${c.id}: unknown passage ${c.p}`)

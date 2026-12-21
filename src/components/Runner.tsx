@@ -8,6 +8,7 @@ import { OUTLINE } from '../content/outline'
 import contentIndex from '../../generated/index.json'
 import { BillPage } from './BillPage'
 import { Lesson } from './Lesson'
+import { ActRead, Walk, type Spot } from './Walk'
 import { SourceLink } from './SourceLink'
 import { QuestionCard } from './QuestionCard'
 import { Bar, Cells, Icon, Logo, Stat, ThemeToggle } from './ui'
@@ -23,7 +24,7 @@ const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
 const tracks = OUTLINE.map((division) => division.titles.flatMap((title) => title.items).filter((item) => item.built))
 const index: Record<string, (typeof contentIndex)[keyof typeof contentIndex]> = contentIndex
 
-export function Runner({ units, go, idea, resumeOnOpen }: { units: UnitContent[]; go: (hash: string) => void; idea?: number; resumeOnOpen?: boolean }) {
+export function Runner({ units, go, idea, act, resumeOnOpen }: { units: UnitContent[]; go: (hash: string) => void; idea?: number; act?: number; resumeOnOpen?: boolean }) {
   const m = units[0].module
   const [content, setContent] = useState(units)
   const QUESTIONS = Object.fromEntries(content.flatMap(({ module }) => module.questions.map((q) => [q.id, q])))
@@ -60,9 +61,10 @@ export function Runner({ units, go, idea, resumeOnOpen }: { units: UnitContent[]
   const { queue, idx, score, last, practice } = session
   const [opened, setOpened] = useState(!!resumeOnOpen)
   const [reading, setReading] = useState<number | undefined>(idea)
+  const [readingStop, setReadingStop] = useState(0)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<Step>()
-  const phase = reading !== undefined ? 'lesson' : opened ? session.phase : 'intro'
+  const phase = act !== undefined ? 'act' : reading !== undefined ? 'lesson' : opened ? session.phase : 'intro'
   const ci = reading ?? session.ci
   const checking = reading === undefined && session.checking
 
@@ -114,7 +116,7 @@ export function Runner({ units, go, idea, resumeOnOpen }: { units: UnitContent[]
       const sources = [...new Set(ids.map(unitOf))].filter((id) => id !== m.id)
       setContent([units[0], ...await Promise.all(sources.map(loadUnit))])
       save({ run: crypto.randomUUID(), phase: p, queue: ids.map((id) => ({ id, attempt: 0 })),
-        idx: 0, score: blankScore(), ci: 0, checking: false, practice: isPractice })
+        idx: 0, score: blankScore(), ci: 0, si: 0, checking: false, practice: isPractice })
       resume()
     } catch {
       setError(p)
@@ -157,9 +159,16 @@ export function Runner({ units, go, idea, resumeOnOpen }: { units: UnitContent[]
       if (phase === 'gauntlet') {
         updateModule(m.id, practice ? { practiceBest: pct } : { gauntletBest: pct, ...(pct >= PASS ? { passed: true } : {}) })
       }
-      save({ last: phase, phase: 'done', queue: [], score: updated })
+      save({ last: session.phase, phase: 'done', queue: [], score: updated })
     }
     window.scrollTo(0, 0)
+  }
+
+  function walkTo(spot: Spot) {
+    if (reading !== undefined) {
+      setReading(spot.ci)
+      setReadingStop(spot.si)
+    } else save(spot)
   }
 
   const next = items[items.findIndex((item) => item.id === m.id) + 1]
@@ -249,6 +258,11 @@ export function Runner({ units, go, idea, resumeOnOpen }: { units: UnitContent[]
                 </p>
                 <h1>{m.title}</h1>
                 <p className="lede">{m.blurb}</p>
+                {m.reader && (
+                  <p className="read-act">
+                    <a className="btn plain" href={`#${m.id}/act`}>Read the whole Act, with notes</a>
+                  </p>
+                )}
                 <a href={sectionLink(index[m.id].slug)}>Section permalink</a>
               </div>
               <section>
@@ -321,7 +335,31 @@ export function Runner({ units, go, idea, resumeOnOpen }: { units: UnitContent[]
         </main>
       )}
 
-      {phase === 'lesson' &&
+      {phase === 'act' && <ActRead m={m} passages={PASSAGES} line={act ?? 1} go={go} />}
+
+      {phase === 'lesson' && m.reader && (
+        <Walk
+          m={m}
+          passages={PASSAGES}
+          questions={QUESTIONS}
+          spot={{ ci, si: reading !== undefined ? readingStop : session.si ?? 0, checking }}
+          run={session.run}
+          reading={reading !== undefined}
+          leaveLabel={session.phase === 'done' ? 'Back to results' : 'Back to section'}
+          onMove={walkTo}
+          onFinish={() => {
+            if (reading !== undefined) setReading(undefined)
+            else {
+              updateModule(m.id, { lessonDone: true })
+              save({ phase: 'done', last: 'lesson', checking: false })
+            }
+            window.scrollTo(0, 0)
+          }}
+          onLeave={() => { setReading(undefined); setOpened(session.phase === 'done') }}
+        />
+      )}
+
+      {phase === 'lesson' && !m.reader &&
         (checking ? (
           <main className="assessment">
             <QuestionCard
@@ -386,6 +424,7 @@ export function Runner({ units, go, idea, resumeOnOpen }: { units: UnitContent[]
           <h1>Lesson complete</h1>
           <p>Apply the ideas you just covered. The annotations gradually fade in the drill.</p>
           <button type="button" className="btn hot big" disabled={loading} onClick={() => void start('drill')}>Start the drill</button>
+          {m.reader && <a className="btn plain big" href={`#${m.id}/act`}>Read the whole Act first</a>}
         </main>
       )}
       {phase === 'done' && last === 'drill' && (

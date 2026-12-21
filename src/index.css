@@ -1167,6 +1167,312 @@ h2 {
   margin-bottom: 20px;
 }
 
+/* ---- Reader: a walk down one bill ---- */
+.reader {
+  --rhead: 104px;
+  flex: 1;
+  background: var(--p2);
+}
+.rhead {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.rlook {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+  padding: 11px clamp(16px, 3.4vw, 48px) 9px;
+}
+.rlook h1 {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+.rlook p {
+  color: var(--ink2);
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 clamp(16px, 3.4vw, 48px);
+  background: var(--p2);
+  border-top: 1px solid var(--line);
+}
+.crumbs ol {
+  display: flex;
+}
+.crumbs li + li::before {
+  content: '›';
+  align-self: center;
+  color: var(--ink2);
+}
+.crumbs li {
+  display: flex;
+}
+.crumbs li button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 44px;
+  min-height: 50px;
+  padding: 2px 9px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.crumbs li button:disabled {
+  cursor: default;
+}
+.crumbs li button:hover:not(:disabled) {
+  background: var(--mags);
+}
+.crumbs li b,
+.rjump button {
+  white-space: nowrap;
+}
+.crumbs li b {
+  font: 600 18px/1.25 var(--serif);
+}
+.crumbs li span {
+  font-size: 13px;
+  color: var(--ink2);
+}
+.crumbs li:last-child b {
+  color: var(--mag);
+}
+.crumbs > p {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--ink2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rjump {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+}
+.rjump button {
+  min-height: 44px;
+  padding: 0 11px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rjump button[aria-pressed='true'] {
+  border-color: var(--mag);
+}
+.rgrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  max-width: 1440px;
+  margin: 0 auto;
+  /* Room for the last lines to reach the same height on screen as the rest. */
+  padding: 0 clamp(16px, 3.4vw, 48px) 52vh;
+}
+.rbill {
+  align-self: start;
+  border: 1px solid var(--line);
+  border-top: 0;
+}
+.reader .lines li {
+  scroll-margin-top: calc(var(--rhead) + 11vh);
+  transition: background 0.2s;
+}
+.rbill .can-go {
+  cursor: pointer;
+}
+.rbill .lit {
+  background: var(--mags);
+}
+.rbill .lit .ln {
+  color: var(--mag);
+  font-weight: 800;
+  box-shadow: inset 4px 0 0 var(--mag);
+}
+.mk-tap {
+  cursor: pointer;
+}
+.mk-tap:hover {
+  background: var(--line);
+}
+.rside {
+  min-width: 0;
+  padding: 0 0 28px 40px;
+  transition: padding-top 0.28s ease;
+}
+.rside:focus {
+  outline: none;
+}
+.rside .note,
+.peek {
+  position: relative;
+}
+/* Ties the comment to its line. */
+.rside > :first-child::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: -40px;
+  top: 23px;
+  width: 40px;
+  height: 2px;
+  background: var(--mag);
+}
+.rnote {
+  position: relative;
+}
+.rside .note {
+  padding: 13px 20px 8px;
+}
+.rside .note h2 {
+  font-size: 21px;
+  line-height: 1.2;
+}
+.rside .note h2 + p {
+  margin-top: 7px;
+  font-size: 17.5px;
+  line-height: 1.5;
+}
+.note details {
+  margin: 0 -20px;
+  padding: 0 20px;
+  border-top: 1px solid var(--line);
+}
+.note h2 + p + details,
+.note h2 + p + .teach,
+.note .inset + details,
+.note .inset + .teach {
+  margin-top: 14px;
+}
+.note summary {
+  min-height: 44px;
+  padding: 11px 0;
+  font-weight: 700;
+  line-height: 22px;
+  cursor: pointer;
+}
+.note details p {
+  margin: -4px 0 14px;
+  line-height: 1.5;
+}
+.note .teach {
+  margin: 0 -20px;
+  padding: 0 20px;
+  border-top: 1px solid var(--line);
+}
+.teach a {
+  display: block;
+  padding: 11px 0;
+}
+.inset {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+}
+.qcard .inset {
+  margin: 0 24px 20px;
+}
+.inset .bill,
+.peek .bill {
+  --step: 12px;
+  --gut: 40px;
+}
+.inset .page,
+.peek .page {
+  padding: 6px 0;
+  background: linear-gradient(90deg, var(--p2) calc(var(--gut) - 5px), var(--line) 0 calc(var(--gut) - 4px), transparent 0);
+  font-size: 16.5px;
+}
+.inset .ln,
+.peek .ln {
+  padding-right: 11px;
+  font-size: 12.5px;
+}
+.inset .source {
+  padding: 7px 14px;
+}
+.rside .qcard {
+  position: relative;
+  top: 0;
+  box-shadow: none;
+}
+.rside .qask h2 {
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+.peek {
+  margin-bottom: 14px;
+  padding: 11px 20px 16px;
+  border: 2px solid var(--h-r);
+  background: var(--bg);
+}
+.peek:focus {
+  outline: none;
+}
+.rside > .peek::before {
+  background: var(--h-r);
+}
+.peek header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.peek h2 {
+  font-size: 18px;
+  line-height: 1.25;
+}
+.peek header .btn {
+  flex: none;
+}
+.peek-unit + .peek-unit {
+  margin-top: 14px;
+}
+.peek-unit .bill {
+  margin-top: 4px;
+  border: 1px solid var(--line);
+}
+.peek-go {
+  display: inline-block;
+  min-height: 44px;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.bar-slot {
+  display: contents;
+}
+.read-act {
+  margin: 20px 0;
+}
+.read-act a,
+.drilled a.btn {
+  text-decoration: none;
+}
+.act-place .cells {
+  gap: 1px;
+}
+
 /* ---- Section start ---- */
 .stepper {
   display: flex;
@@ -2499,3 +2805,158 @@ a.unit.is-next:hover {
 .evidence-form label { flex-basis: 100%; font-weight: 700; }
 .evidence-form select { min-height: 40px; font: inherit; color: var(--ink); background: var(--bg); }
 .qcard > .evidence-note { padding-inline: 16px; }
+
+/* The reader on a small screen: the bill scrolls above, and the comment stays below it. */
+@media (max-width: 980px) {
+  .rgrid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 28px;
+  }
+  .rside {
+    padding: 14px 0 0;
+  }
+  .rside > :first-child::before {
+    display: none;
+  }
+  .rside.peeking .rnote {
+    display: none;
+  }
+}
+@media (max-width: 980px) and (min-height: 560px) {
+  .runner:has(.reader) {
+    height: 100dvh;
+  }
+  .reader {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .rhead {
+    position: static;
+    flex: none;
+  }
+  .rgrid {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+  }
+  .rbill {
+    align-self: stretch;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    border: 0;
+  }
+  .reader .rbill .lines li {
+    scroll-margin-top: 14px;
+  }
+  .rside {
+    flex: none;
+    max-height: 50%;
+    padding: 0;
+    overflow: auto;
+    border-top: 3px solid var(--mag);
+    background: var(--bg);
+  }
+  .rside:has(.qcard) {
+    max-height: 66%;
+  }
+  .rside .note,
+  .rside .qcard,
+  .peek {
+    margin: 0;
+    border: 0;
+  }
+  .runner:has(.reader) .bar {
+    min-height: 0;
+    padding: 10px 14px max(10px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+}
+@media (max-width: 640px) {
+  .rlook {
+    padding: 8px 14px 7px;
+  }
+  .rlook h1 {
+    font-size: 18px;
+  }
+  .rlook p {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .crumbs {
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 6px;
+    overflow-x: auto;
+  }
+  .crumbs li button {
+    min-width: 34px;
+    min-height: 44px;
+    padding: 0 5px;
+  }
+  .crumbs li span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .crumbs > p {
+    display: none;
+  }
+  .rside .note {
+    padding: 10px 16px 4px;
+  }
+  .rside .note h2 {
+    font-size: 19px;
+  }
+  .rside .note h2 + p {
+    margin-top: 4px;
+    font-size: 16.5px;
+    line-height: 1.42;
+  }
+  .note details,
+  .note .teach {
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+  .qcard .inset {
+    margin: 0 14px 16px;
+  }
+  .runner:has(.reader) .bar .btn {
+    min-height: 46px;
+  }
+  /* One header row. The section's name is a tap away, and the bill needs the height. */
+  .runner:has(.reader) .topbar {
+    flex-wrap: nowrap;
+    min-height: 50px;
+  }
+  .runner:has(.reader) .run-title,
+  .runner:has(.reader) .logo-word {
+    display: none;
+  }
+  .runner:has(.reader) .logo-caret {
+    width: auto;
+    margin: 0;
+  }
+  .runner:has(.reader) .logo .caret {
+    width: 26px;
+    height: 22px;
+  }
+  .runner:has(.reader) .steps {
+    order: 0;
+    flex: 1;
+    width: auto;
+    margin: 0;
+    border: 0;
+  }
+}
+@media (max-width: 980px) and (max-height: 720px) {
+  .runner:has(.reader) .ideas {
+    display: none;
+  }
+}

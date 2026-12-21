@@ -12,6 +12,7 @@ export interface Session {
   idx: number
   score: Score
   ci: number
+  si?: number
   checking: boolean
   last: Phase
   practice?: boolean

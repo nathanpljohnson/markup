@@ -19,6 +19,7 @@ export type Passage = {
   // Each block: optional "N|" prefix sets the indent level, "c|" centers it.
   blocks: string[]
   foot?: string
+  refs?: Record<string, Ref>
 }
 
 // `at` lists the passage lines this answer points to (1-based, like `hl`). After the answer, the
@@ -27,6 +28,23 @@ export type Option = { t: string; ok?: boolean; why: string; at?: number[] }
 
 // A margin comment pinned to one line of the concept's passage.
 export type Note = { at: number; t: string; b?: string }
+
+// One step of a guided read: the lines it covers (first and last), then the note.
+export type Stop = {
+  at: [number, number]
+  t: string
+  says: string
+  // Both optional, and closed until opened. Leave one out unless it adds something `says` can’t.
+  why?: string
+  change?: string
+  // The idea that teaches this, as section and idea number: "m3/4".
+  teach?: string
+  // A few lines from another bill, for something this text doesn't have.
+  inset?: { p: string; only: number[] }
+}
+
+// Where a cross-reference leads when it points outside the passage.
+export type Ref = { t: string; b: string; url: string }
 
 export type Question = {
   id: string
@@ -49,6 +67,7 @@ export type Concept = {
   hl?: number[]
   focus?: Mark[]
   notes?: Note[]
+  stops?: Stop[]
   check: string
 }
 
@@ -59,6 +78,8 @@ export type Module = {
   blurb: string
   objectives: string[]
   concepts: Concept[]
+  // Read the lesson as one walk down `p`. `whole` is the full law: `p`, and the text that cross-references open.
+  reader?: { p: string; whole: string; stops: Stop[] }
   drill: string[]
   gauntlet: string[]
   retest?: string[]

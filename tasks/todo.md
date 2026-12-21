@@ -18,3 +18,9 @@
 - [x] Track 2 units from docs/research/crs-notes.md (resolve the flagged discrepancies first)
 - [ ] Flashcard-style glossary review (minor)
 - [x] GitHub Pages deploy workflow (vite base is already './')
+
+## Trial: the bill-first reader (Section 2 only, branch `trial-section-2-reader`)
+- [x] Full TAKE IT DOWN Act as one passage, checked against the GPO text
+- [x] Lesson as one walk down secs. 3–4: one note at a time, questions in the margin, live references, "you are here"
+- [x] Reading room at `#m2/act`: 45 notes covering every line, extras closed by default and only where useful
+- [ ] Decide whether to roll it out to the other sections

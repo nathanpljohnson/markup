@@ -18,7 +18,10 @@ export const MARKS: Record<Mark, { name: string; tip: string }> = {
 const ALWAYS: Mark[] = ['i', 'x']
 const RE = /\[([avctmrdenix]):([^\]]+)\]|\^([^^]+)\^|\{([^}]+)\}|\*\*([^*]+)\*\*|\*([^*]+)\*/g
 
-export function inline(text: string, annot: Annot = 'full', focus?: Mark[]): ReactNode[] {
+// `open` returns what a reference or defined term opens when tapped, or nothing if it leads nowhere.
+export type Opener = (mark: Mark, text: string) => ((el: HTMLElement) => void) | undefined
+
+export function inline(text: string, annot: Annot = 'full', focus?: Mark[], open?: Opener, tabbable = true): ReactNode[] {
   const out: ReactNode[] = []
   let last = 0
   let k = 0
@@ -28,8 +31,25 @@ export function inline(text: string, annot: Annot = 'full', focus?: Mark[]): Rea
       const mark = m[1] as Mark
       const on =
         ALWAYS.includes(mark) || annot === 'full' || (annot === 'focus' && (focus ?? []).includes(mark))
+      const tap = on ? open?.(mark, m[2]) : undefined
       out.push(
-        on ? (
+        tap ? (
+          // A real <button> can't wrap across lines, and some of these run to a whole line.
+          <span
+            key={k++}
+            role="button"
+            tabIndex={tabbable ? 0 : -1}
+            className={`mk mk-${mark} mk-tap`}
+            onClick={(e) => { e.stopPropagation(); tap(e.currentTarget) }}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' && e.key !== ' ') return
+              e.preventDefault()
+              tap(e.currentTarget)
+            }}
+          >
+            {m[2]}
+          </span>
+        ) : on ? (
           <span key={k++} className={`mk mk-${mark}`} title={`${MARKS[mark].name}: ${MARKS[mark].tip}`}>
             {m[2]}
           </span>

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { SourceLink } from './SourceLink'
-import { inline, MARKS, usedMarks } from '../marks'
+import { inline, MARKS, usedMarks, type Opener } from '../marks'
 import type { Annot, Mark, Passage } from '../types'
 
 const SOURCE: Record<Passage['source'], string> = {
@@ -58,6 +58,7 @@ export function BillPage({
   source = true,
   only,
   draw,
+  walk,
 }: {
   p: Passage
   annot?: Annot
@@ -67,6 +68,8 @@ export function BillPage({
   source?: boolean
   only?: number[]
   draw?: Draw
+  // A guided read: `at` is the highlighted range.
+  walk?: { at?: [number, number]; open: (line: number) => Opener; onLine?: (line: number) => void }
 }) {
   const shown = usedMarks(p.blocks).filter(
     (m) => m === 'i' || m === 'x' || annot === 'full' || (annot === 'focus' && focus?.includes(m)),
@@ -110,19 +113,21 @@ export function BillPage({
             const on = right || wrong
             const a: Annot = on && annot === 'none' ? 'focus' : annot
             const f = on ? [...(annot === 'focus' ? (focus ?? []) : []), 'e' as Mark] : focus
+            const lit = !!walk?.at && n >= walk.at[0] && n <= walk.at[1]
             return (
               <li
                 value={n}
+                onClick={walk?.onLine && (() => walk.onLine?.(n))}
                 key={i}
                 data-line={n}
-                className={`${center ? 'c ' : ''}${hl.includes(n) && !draw ? 'hl ' : ''}${right ? 'is-right' : wrong ? 'is-wrong' : ''}`}
+                className={`${center ? 'c ' : ''}${hl.includes(n) && !draw ? 'hl ' : ''}${right ? 'is-right' : wrong ? 'is-wrong' : ''}${lit ? ' lit' : ''}${walk?.onLine && !lit ? ' can-go' : ''}`}
                 style={{ '--ind': ind } as CSSProperties}
               >
                 <span className="ln" aria-hidden="true">{n}</span>
                 <span className="vh">Line {n}. </span>
                 {draw?.wrong?.length ? <Bracket lines={draw.wrong} n={n} ind={depth(draw.wrong)} tone="wrong" /> : null}
                 {draw?.right.length ? <Bracket lines={draw.right} n={n} ind={depth(draw.right)} tone="right" /> : null}
-                <span className="lt">{inline(text, a, f)}</span>
+                <span className="lt">{inline(text, a, f, walk?.open(n), !walk?.at || lit)}</span>
               </li>
             )
           })}

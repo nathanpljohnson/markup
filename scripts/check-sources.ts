@@ -9,6 +9,7 @@ function snapshot(url: string) {
   const path = address.pathname
   const usc = path.match(/\/link\/uscode\/(\d+)\/([^/]+)/)
   if (usc) return join(directory, 'usc', `usc_${usc[1]}_${usc[2]}.txt`)
+  if (address.host === 'www.ecfr.gov') return join(directory, 'cfr_47_8.1.txt')
   if (path.startsWith('/crs-product/')) return join(directory, basename(path) + '.txt')
   if (path.endsWith('/PLAW-118publ31.pdf')) return join(directory, 'PLAW-118publ31-funding-table.txt')
   if (path.endsWith('/house-rules.pdf')) return join(directory, 'HOUSE-RULES-119.txt')
@@ -71,6 +72,16 @@ for (const passage of Object.values(PASSAGES)) {
   })
   if (changed.length) discrepancies.push(`${passage.id}: ${changed.join(', ')}`)
   else matched++
+}
+// Text quoted in a cross-reference note must match its saved source too.
+for (const passage of Object.values(PASSAGES)) {
+  for (const [name, ref] of Object.entries(passage.refs ?? {})) {
+    const file = snapshot(ref.url)
+    const source = existsSync(file) ? words(readFileSync(file, 'utf8')).replace(/ /g, '') : ''
+    for (const [, quote] of ref.b.matchAll(/\{([^}]+)\}/g)) {
+      if (!source.includes(words(quote).replace(/ /g, ''))) discrepancies.push(`${passage.id} note "${name}": ${quote.slice(0, 50)}`)
+    }
+  }
 }
 for (const result of discrepancies) console.log(`REVIEW ${result}`)
 console.log(`${matched}/${checked} passages matched their local source snapshots. ${missing} lack a snapshot.`)
