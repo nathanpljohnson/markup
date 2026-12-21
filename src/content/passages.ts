@@ -1,4 +1,5 @@
 import type { Passage } from '../types'
+import { ACT_BLOCKS, ACT_REFS } from './act'
 
 // Real passages are verbatim from GovInfo (see docs/sources). Typographic quotes replace `` ''.
 // GPO prints headings like "In General" in small caps; ^...^ reproduces that.
@@ -6,7 +7,15 @@ import type { Passage } from '../types'
 const PLAW = 'https://www.govinfo.gov/content/pkg/PLAW-119publ12/html/PLAW-119publ12.htm'
 const IS = 'https://www.govinfo.gov/content/pkg/BILLS-119s146is/html/BILLS-119s146is.htm'
 
+const act = (id: string, label: string, from = 1, to = ACT_BLOCKS.length): Passage => ({
+  id, source: 'enacted', label: `Pub. L. 119–12${label}`, url: PLAW, blocks: ACT_BLOCKS.slice(from - 1, to),
+})
+
 const list: Passage[] = [
+  { ...act('tid-act', ', the TAKE IT DOWN Act, in full'), refs: ACT_REFS },
+  act('tid-secs-3-4', ', secs. 3–4', 91, 132),
+  act('tid-process', ', sec. 3(a)(1)', 91, 103),
+  act('tid-ftc', ', sec. 3(b)', 111, 117),
   {
     id: 'tid-top',
     source: 'enacted',

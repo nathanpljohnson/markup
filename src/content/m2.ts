@@ -1,4 +1,5 @@
 import type { Module } from '../types'
+import { ACT_STOPS } from './act'
 
 export const m2: Module = {
   id: 'm2',
@@ -13,110 +14,138 @@ export const m2: Module = {
     'Tell which list an "and" or "or" governs, and what flush language at the end applies to',
     'Navigate divisions, titles, and subtitles, and the NDAA numbering pattern',
   ],
+  reader: { p: 'tid-secs-3-4', whole: 'tid-act', stops: ACT_STOPS },
   concepts: [
     {
       id: 'levels',
       title: 'The six levels below a section',
-      p: 'pr-outline',
-      focus: ['e'],
-      body: [
-        'Modern bills use a standard order for units below a section, though some levels may be skipped and older laws may use other conventions. Each has a name, and the name matters because cross-references use it.',
-        '- {(a)} subsection · {(1)} paragraph · {(A)} subparagraph · {(i)} clause · {(I)} subclause · {(aa)} item.',
-        'Indentation tracks depth in printed bills, but the enumerator style is the reliable signal. Lowercase letter, number, capital letter, lowercase roman, capital roman.',
-        'Watch (i). After subsection (h) it is the letter i, a subsection: TAKE IT DOWN redesignated 47 U.S.C. 223(h) as 223(i). Under a capital-letter subparagraph it is roman numeral one, a clause. Position decides.',
-      ],
-      notes: [
-        { at: 2, t: 'Lowercase letter: subsection' },
-        { at: 4, t: 'Number: paragraph' },
-        { at: 5, t: 'Capital letter: subparagraph' },
-        { at: 7, t: 'Lowercase roman: clause' },
-        { at: 9, t: 'Capital roman: subclause' },
+      p: 'tid-secs-3-4',
+      body: ['Look at the label that starts each line. It tells you how deep you are.'],
+      stops: [
+        {
+          at: [1, 2], t: 'Lowercase letter: subsection',
+          says: 'Section 3 opens the unit. {(a)} is the first level down, a **subsection**.',
+        },
+        {
+          at: [3, 4], t: 'Number, then capital letter',
+          says: '{(1)} is a **paragraph**. {(A)} is a **subparagraph**. Each one belongs to the unit above it.',
+          why: 'Letters and numbers alternate, so the label tells you the level even when a website flattens the indents.',
+        },
+        {
+          at: [5, 5], t: 'Is {(i)} a letter or a number?',
+          says: 'It’s roman numeral one, a **clause**. You know because it sits under a capital letter.',
+          why: 'The label {(i)} does two jobs, so position decides. This Act uses the other one too: section 2 turns 47 U.S.C. 223(h) into 223(i), a subsection.',
+        },
+        {
+          at: [6, 6], t: 'Capital roman numeral: subclause',
+          says: '{(I)} is a **subclause**, five levels below the section. A sixth level, the **item**, uses doubled letters: {(aa)}. This Act never goes that deep.',
+        },
       ],
       check: 'm2.c1',
     },
     {
+      id: 'connectors',
+      title: 'Which list does "and" belong to?',
+      p: 'tid-secs-3-4',
+      body: ['Find the “and” or “or” at the end of a line. Then find the list it joins.'],
+      stops: [
+        {
+          at: [6, 7], t: 'This “and” joins (I) and (II)',
+          says: 'A connector sits at the end of the second-to-last item and covers the whole list. So both must be true: the image includes the person, and it went up without their consent.',
+          change: '“Or” would let someone report an image that shows them even if they had agreed to it.',
+        },
+        {
+          at: [7, 8], t: 'This one belongs to a bigger list',
+          says: 'Line 7 also ends with {and}, but the (I)–(II) list is already finished. This one joins clauses (i) and (ii).',
+          why: 'Clause (i) is the second-to-last clause, and its last words happen to be in subclause (II). The connector goes where the clause ends.',
+        },
+      ],
+      check: 'm2.c4',
+    },
+    {
       id: 'cite',
       title: 'Pinpoint citations',
-      p: 'pr-outline',
-      hl: [8],
-      body: [
-        'A full citation strings the enumerators together with no spaces: line 8 is {section 204(a)(2)(B)(ii)}.',
-        'You name a unit by its lowest level: that is a **clause** (ii), even though it is cited with five pieces.',
-        'Inside the same section, drafters drop the parts you already share. From elsewhere in subsection (a), line 8 is "paragraph (2)(B)(ii)". From elsewhere in section 204, it is "subsection (a)(2)(B)(ii)".',
-      ],
-      notes: [
-        { at: 4, t: 'Drop what you share', b: 'From elsewhere in (a), line 8 is “paragraph (2)(B)(ii)”.' },
-        { at: 8, t: 'Section 204(a)(2)(B)(ii)', b: 'Named by its lowest level, so this is a clause.' },
+      p: 'tid-secs-3-4',
+      body: ['Read a citation left to right and you walk down the page, one label at a time.'],
+      stops: [
+        {
+          at: [9, 10], t: 'Stack the labels',
+          says: 'The signature rule is {section 3(a)(1)(B)(i)}. Collect each label on your way down, with no spaces. Its lowest level gives it its name, so this is a **clause**.',
+        },
+        {
+          at: [13, 13], t: 'Drop what you share',
+          says: 'From inside (B), this line is just “clause (iv)”. From paragraph (2), it’s “paragraph (1)(B)(iv)”. From section 4, it’s “section 3(a)(1)(B)(iv)”. In a memo, use the full form.',
+        },
       ],
       check: 'm2.c2',
     },
     {
       id: 'xref',
       title: 'Resolving short cross-references',
-      p: 'tid-offense',
-      hl: [2, 10],
-      body: [
-        'A short reference is resolved from where it appears. {subparagraph (C)} inside 223(h)(2)(A) means 223(h)(2)(C): the subparagraph (C) of the same paragraph.',
-        '{paragraph (2)(A) or (3)(A)} in the penalties paragraph means 223(h)(2)(A) and 223(h)(3)(A), paragraphs of the same subsection (h).',
-        'The rule: the named level tells you how far up to go. "Paragraph" means look within the same subsection; "subsection" means within the same section; "section" means within the Act (or the Code title).',
-      ],
-      notes: [
-        { at: 2, t: '“subparagraph (C)”', b: 'Same paragraph: 223(h)(2)(C).' },
-        { at: 10, t: '“paragraph (2)(A) or (3)(A)”', b: 'Same subsection: 223(h)(2)(A) and 223(h)(3)(A).' },
+      p: 'tid-secs-3-4',
+      body: ['When the text points somewhere else, work out where first. Then tap the reference to check.'],
+      stops: [
+        {
+          at: [14, 14], t: '“Paragraph (1)(A)”',
+          says: 'The first word tells you how far up to go. “Paragraph” stays in this subsection, “subsection” stays in this section, and “section” stays in this Act. So go to this subsection’s (1), then down to (A).',
+          change: '“Subparagraph (A)” would mean the (A) right below, in paragraph (2). That one is about plain language.',
+        },
+        {
+          at: [22, 22], t: '“Subsection (a)”',
+          says: 'You’re in subsection (b) now. “Subsection (a)” means the one in this same section, and it brings in everything under it.',
+          change: '“Subsection (a)(3)” would cover only the 48-hour duty and leave out the posted notice.',
+        },
+        {
+          at: [24, 24], t: '“Subparagraph (D)”',
+          says: 'This is subparagraph (A) of paragraph (2). “Subparagraph (D)” is three lines down, in the same paragraph.',
+          why: '“Except as provided in” warns you that (D) changes this rule, so read (D) before you rely on (A).',
+        },
       ],
       check: 'm2.c3',
     },
     {
-      id: 'connectors',
-      title: 'Which list does "and" belong to?',
-      p: 'pr-outline',
-      hl: [5, 9, 10],
-      focus: ['c', 'e'],
-      body: [
-        'A connector ("and", "or") goes at the end of the second-to-last item of its list and governs that entire list.',
-        'When the second-to-last item has its own sublist, the connector lands at the end of the sublist\'s last line. Line 10 ends "a usage limit; and". That "and" is not about (I) and (II). It joins paragraphs (1), (2), and (3).',
-        'So: the report includes all three paragraphs; for each model it includes both (A) and (B); an incident counts if (i) or (ii) occurred; a safeguard includes (I) or (II).',
+      id: 'above',
+      title: 'Above the section, and odd enumerators',
+      p: 'tid-secs-3-4',
+      body: ['Some text sits outside the (a), (1), (A) ladder. Check how far it reaches.'],
+      stops: [
+        {
+          at: [28, 29], t: 'Divisions and titles sit above sections',
+          says: 'This Act is short, so its largest unit is the section. Long bills group sections into **divisions**, **titles**, **subtitles**, and **parts**, in that order. You still cite the section number alone.',
+          why: 'Sections are numbered through the whole Act, so the number is enough. NDAAs often start a new range with each division. In the FY2024 NDAA, Division A starts at 101, Division B at 2001, and Division E at 5001.',
+          inset: { p: 'pr-ndaa', only: [1, 2, 3, 4] },
+        },
+        {
+          at: [29, 29], t: '“In this Act” sets the reach',
+          says: 'This line has no label. It leads into the whole list, and it says these definitions work everywhere in the Act.',
+          change: '“In this section” would strand the definition in section 4. In an omnibus, “In this division” would stop at the end of that division.',
+        },
+        {
+          at: [35, 36], t: 'Two labels on one line',
+          says: '{(ii)(I)} is clause (ii) and subclause (I) together. Clause (ii) has no words of its own, so it goes straight into its list. Cite the pair as {section 4(3)(A)(ii)(I)}.',
+        },
       ],
-      notes: [
-        { at: 5, t: '“and” joins (A) and (B)', b: 'The report covers both for each model.' },
-        { at: 7, t: '“or” joins (i) and (ii)', b: 'Either one makes it an incident.' },
-        { at: 9, t: '“or” joins (I) and (II)', b: 'Either one counts as a safeguard.' },
-        { at: 10, t: '“and” joins (1), (2), and (3)', b: 'The tricky one. It sits under (II) but closes the bigger list.' },
-      ],
-      check: 'm2.c4',
+      check: 'm2.c6',
     },
     {
       id: 'flush',
       title: 'Flush language after a list',
-      p: 'pr-outline',
-      hl: [12],
-      body: [
-        'Text that returns to an outer margin after a list (called "flush" or "cut-in" text) applies to the whole unit at that margin, not only the last item.',
-        'Line 12 ({except that the report may not identify any person by name}) sits at the subsection margin. It limits everything in subsection (a), including the incident details in paragraph (2).',
-        'Flush text is easy to miss on screen. When a list ends with a comma instead of a period, look for the flush line.',
-      ],
-      notes: [
-        { at: 11, t: 'Ends with a comma', b: 'Your cue to look for flush text.' },
-        { at: 12, t: 'Back at the outer margin', b: 'Limits everything in (a), including paragraph (2).' },
+      p: 'tid-secs-3-4',
+      body: ['Look past the last item of a list. Does any text go back to the outer margin?'],
+      stops: [
+        {
+          at: [37, 42], t: 'This list just ends',
+          says: 'The last item ends with a period, and nothing follows it. The words before the list, {shall not include the following:}, are the only ones that cover every item.',
+          change: 'If the last item ended with a comma, you’d expect one more line.',
+        },
+        {
+          at: [42, 42], t: 'What it looks like when one doesn’t',
+          says: 'Here’s an invented bill. Its last item ends with a comma, and line 12 drops back to the margin of (a). That’s **flush** text. It applies to the whole unit at its margin, not just the last item.',
+          change: 'Indent line 12 under (3), and it would limit only the recommendations.',
+          inset: { p: 'pr-outline', only: [2, 3, 4, 11, 12] },
+        },
       ],
       check: 'm2.c5',
-    },
-    {
-      id: 'above',
-      title: 'Above the section, and odd enumerators',
-      p: 'pr-ndaa',
-      body: [
-        'Long bills group sections into **divisions**, **titles**, **subtitles**, and **parts**, in that order. Sections are numbered through the whole Act, so you cite "section 231", not "title II, section 231".',
-        'In many NDAAs, section numbers start a new range at each division. In the FY2024 NDAA, Division A starts at section 101, Division B at 2001, and Division E at 5001. Use the table of contents to confirm the division.',
-        'Watch scope words: {In this division} applies only to that division. In an omnibus, two divisions can have their own "section 101" and their own definitions.',
-        'Edge case from real text: TAKE IT DOWN section 4(3)(A) prints {(ii)(I)} on one line. Clause (ii) has no text of its own; it goes straight into subclause (I). The pair is cited as "subparagraph (A)(ii)(I)".',
-      ],
-      notes: [
-        { at: 4, t: '“Section 231”', b: 'Cite the number alone, without the division and title.' },
-        { at: 6, t: 'Section 2001', b: 'A new number range starts with Division B.' },
-        { at: 11, t: '“In this division”', b: 'Reaches only Division E.' },
-      ],
-      check: 'm2.c6',
     },
   ],
   drill: [
@@ -128,43 +157,43 @@ export const m2: Module = {
   questions: [
     // Concept checks
     {
-      id: 'm2.c1', tier: 1, concept: 'levels', p: 'pr-outline', hl: [9],
-      ask: 'What level is the unit on line 9, {(I)}?',
+      id: 'm2.c1', tier: 1, concept: 'levels', p: 'tid-process', hl: [7],
+      ask: 'What level is the unit that begins {(II) was published without the consent…}?',
       opts: [
-        { t: 'Subclause', ok: true, why: 'Capital roman numerals are subclauses, one level below clauses.', at: [9] },
-        { t: 'Clause', why: 'Clauses use lowercase roman: (i), (ii).' },
-        { t: 'Subparagraph', why: 'Subparagraphs use capital letters: (A), (B).' },
-        { t: 'Item', why: 'Items use doubled lowercase letters: (aa), (bb).' },
+        { t: 'Subclause', ok: true, why: 'Capital roman numerals are subclauses, one level below clauses.', at: [7] },
+        { t: 'Clause', why: 'Clauses use lowercase roman numerals: (i), (ii). This line sits inside clause (i).', at: [5] },
+        { t: 'Subparagraph', why: 'Subparagraphs use capital letters: (A), (B). This line sits inside subparagraph (A).', at: [4] },
+        { t: 'Item', why: 'Items use doubled lowercase letters: (aa), (bb). This Act has none.' },
       ],
     },
     {
-      id: 'm2.c2', tier: 3, concept: 'cite', p: 'pr-outline', hl: [10],
-      ask: 'What is the full citation for line 10 ("a usage limit")?',
+      id: 'm2.c2', tier: 3, concept: 'cite', p: 'tid-process', hl: [12],
+      ask: 'What is the full citation for the good-faith statement ({a brief statement that…})?',
       opts: [
-        { t: 'Section 204(a)(2)(B)(ii)(II)', ok: true, why: 'Section, subsection, paragraph, subparagraph, clause, subclause.', at: [2, 4, 6, 8, 10] },
-        { t: 'Section 204(a)(2)(B)(II)', why: 'Skips clause (ii). Every level must be included.' },
-        { t: 'Section 204(a)(2)(ii)(II)', why: 'Skips subparagraph (B).' },
-        { t: 'Section 204(2)(B)(ii)(II)', why: 'Skips subsection (a).' },
+        { t: 'Section 3(a)(1)(B)(iii)', ok: true, why: 'Section, subsection, paragraph, subparagraph, clause.', at: [2, 3, 9, 12] },
+        { t: 'Section 3(a)(1)(A)(iii)', why: 'Subparagraph (A) is the process itself, and it has only clauses (i) and (ii).', at: [2, 3, 4] },
+        { t: 'Section 3(a)(1)(iii)', why: 'Skips subparagraph (B). Every level must be included.' },
+        { t: 'Section 3(a)(B)(iii)', why: 'Skips paragraph (1). A subparagraph can’t hang directly from a subsection here.' },
       ],
     },
     {
-      id: 'm2.c3', tier: 3, concept: 'xref', p: 'tid-offense', hl: [2],
-      ask: '{Except as provided in subparagraph (C)} appears in 47 U.S.C. 223(h)(2)(A). Where is the exception?',
+      id: 'm2.c3', tier: 3, concept: 'xref', p: 'tid-ftc', hl: [7],
+      ask: '{in the same manner provided in subparagraph (A)} appears in section 3(b)(2)(D). Which text does it point to?',
       opts: [
-        { t: '223(h)(2)(C)', ok: true, why: 'A subparagraph reference stays inside the same paragraph, (h)(2).' },
-        { t: '223(h)(C)', why: 'There is no subparagraph directly under a subsection; a paragraph level is needed.' },
-        { t: '223(h)(1)(C), the definitions', why: '(1)(C) is in another paragraph. A plain "subparagraph (C)" means within the current paragraph.' },
-        { t: 'Section 2(C) of the TAKE IT DOWN Act', why: 'The reference is inside the new Code text, so it resolves within section 223.' },
+        { t: 'Section 3(b)(2)(A)', ok: true, why: 'A subparagraph reference stays inside the same paragraph, (b)(2). That one describes how the Commission enforces.', at: [1, 3, 4] },
+        { t: 'Section 3(a)(1)(A)', why: 'That (A) is in another subsection. The text would have to say “subsection (a)(1)(A)”.' },
+        { t: 'Section 3(b)(1)(A)', why: 'Paragraph (1) has no subparagraphs, and the reference stays inside paragraph (2).', at: [2] },
+        { t: 'Section 4(3)(A)', why: 'That (A) defines “covered platform” in another section. The text would have to name section 4.' },
       ],
     },
     {
-      id: 'm2.c4', tier: 5, concept: 'connectors', p: 'pr-outline', hl: [10],
-      ask: 'The "and" at the end of line 10 joins which units?',
+      id: 'm2.c4', tier: 4, concept: 'connectors', p: 'tid-process', hl: [6, 7],
+      ask: 'A platform’s process lets people notify it of an image but gives them no way to ask for removal. Does that satisfy section 3(a)(1)(A)?',
       opts: [
-        { t: 'Paragraphs (1), (2), and (3)', ok: true, why: 'It ends the last line of paragraph (2), the second-to-last paragraph. That makes it the paragraph-level connector.', at: [3, 4, 11] },
-        { t: 'Subclauses (I) and (II)', why: 'The (I)/(II) connector is the "or" at the end of line 9.', at: [9, 10] },
-        { t: 'Clauses (i) and (ii)', why: 'That connector is the "or" on line 7.', at: [7, 8] },
-        { t: 'Subparagraphs (A) and (B)', why: 'That connector is the "and" on line 5.', at: [5, 6] },
+        { t: 'No. The process must offer both notice and a removal request', ok: true, why: 'The “and” that ends (II) joins clauses (i) and (ii), so a process with only clause (i) falls short.', at: [4, 5, 8] },
+        { t: 'Yes. The process may offer either notice or a removal request', why: 'That would take an “or” between clauses (i) and (ii). “May” describes what the person can do, not what the platform can skip.', at: [4] },
+        { t: 'Yes, if the image meets both subclauses (I) and (II)', why: 'Those subclauses say which images count. They don’t excuse the platform from clause (ii).', at: [6, 7] },
+        { t: 'No, unless the image meets only one of (I) and (II)', why: 'The image has to meet both, and that has nothing to do with whether removal must be offered.', at: [6, 7] },
       ],
     },
     {

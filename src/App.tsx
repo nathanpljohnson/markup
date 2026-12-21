@@ -85,13 +85,14 @@ export default function App() {
       : `${nav.find((item) => item.id === page)?.label} | Markup`
   }, [section, page])
 
+  const act = location?.match(/^act(?:-(\d+))?$/)
   const ideaIndex = Number(location?.match(/^idea-(\d+)$/)?.[1]) - 1
   return (
     <>
       {!canSave() && <p className="storage-warning" role="status">Browser storage is unavailable. Your progress lasts until you close or reload this page.</p>}
       {section ? (
         <RouteLoad key={route} id={section.id} load={openRunner}>
-          {({ Runner, units }) => <Runner units={units} go={go} resumeOnOpen={location === 'resume'} idea={units[0].module.concepts[ideaIndex] ? ideaIndex : undefined} />}
+          {({ Runner, units }) => <Runner units={units} go={go} resumeOnOpen={location === 'resume'} act={act && units[0].module.reader ? Number(act[1] ?? 1) : undefined} idea={units[0].module.concepts[ideaIndex] ? ideaIndex : undefined} />}
         </RouteLoad>
       ) : (
         <div className={`shell page-${page}`}>
