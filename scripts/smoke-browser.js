@@ -127,6 +127,20 @@ async (page) => {
   })
   await page.getByRole('button', { name: 'Restore progress' }).click()
   await page.getByText('Progress restored.', { exact: true }).waitFor()
+
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('markup.v1')))
+  await page.goto(base + '#course')
+  const reset = page.getByRole('button', { name: 'Reset progress' })
+  await page.evaluate(() => { window.confirm = () => false })
+  await reset.click()
+  assert((await saved()).modules.m0?.lessonDone, 'Canceling a reset must keep progress')
+  await page.evaluate(() => { window.confirm = () => true })
+  await reset.click()
+  await page.getByText('Progress reset.', { exact: true }).waitFor()
+  const after = await saved()
+  assert(!after.seen.length && !Object.keys(after.modules).length, 'Reset must clear saved progress')
+  await page.getByRole('button', { name: 'Start Section 0' }).waitFor()
+
   assert(errors.length === 0, errors.join('\n'))
-  return 'Passed: narrow reflow, targeted content loading, keyboard submission, saved feedback, resume, legacy and static routes, hint-free Gauntlet, network recovery, capstone evidence, Review batches, and backup validation.'
+  return 'Passed: narrow reflow, targeted content loading, keyboard submission, saved feedback, resume, legacy and static routes, hint-free Gauntlet, network recovery, capstone evidence, Review batches, backup validation, and progress reset.'
 }

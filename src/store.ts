@@ -200,6 +200,10 @@ export function restoreProgress(raw: string) {
   set(restored)
 }
 
+export function resetProgress() {
+  set(blank())
+}
+
 export function backupProgress() {
   const { seen, modules, srs, calib } = state
   return JSON.stringify({ version: 1, progress: { seen, modules, srs, calib } })

@@ -2667,6 +2667,7 @@ a.unit.is-next:hover {
   cursor: pointer;
 }
 .course-storage, .route-status, .storage-warning { padding: 16px var(--pad, 16px); }
+div.course-storage { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .route-status a { margin-inline-start: 1rem; }
 .storage-warning { margin: 0; background: var(--p2); }
 .assessment { min-height: calc(100dvh - 60px); display: flex; flex-direction: column; min-width: 0; }

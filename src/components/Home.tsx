@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { activeOf, calibration, ICONS, nextOf, statusOf, titleName } from '../progress'
-import { dueCards, useStore } from '../store'
+import { dueCards, resetProgress, useStore } from '../store'
 import { OUTLINE } from '../content/outline'
 import { Dome, type Stone } from './Dome'
 import type { Session } from '../session'
@@ -18,6 +19,7 @@ function action(n: number, steps: number, session?: Session) {
 
 export function Home({ go }: { go: (h: string) => void }) {
   const s = useStore()
+  const [cleared, setCleared] = useState(false)
   const due = dueCards(s).length
   const cal = calibration(s)
   const unfinished = activeOf(ITEMS, s)
@@ -104,7 +106,21 @@ export function Home({ go }: { go: (h: string) => void }) {
           <b>How Congress moves a bill</b>
           <span>Ten optional units on congressional procedure.</span>
         </a>
-        <p className="course-storage">Progress is saved in this browser. <a href="#reference/progress">Back up or restore progress</a>.</p>
+        <div className="course-storage">
+          <p>Progress is saved in this browser. <a href="#reference/progress">Back up or restore progress</a>.</p>
+          <button
+            type="button"
+            className="btn plain"
+            onClick={() => {
+              if (!window.confirm('Reset all progress? This clears every section, score, unfinished session, and review question saved in this browser, including the congressional procedure units. It can’t be undone unless you have a backup.')) return
+              resetProgress()
+              setCleared(true)
+            }}
+          >
+            Reset progress
+          </button>
+          <span role="status">{cleared && 'Progress reset.'}</span>
+        </div>
       </nav>
     </main>
   )
