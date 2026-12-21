@@ -982,6 +982,7 @@ h2 {
   gap: 50px;
 }
 .take-main h2 {
+  white-space: pre-line;
   font-size: clamp(62px, 10.4vw, 146px);
   line-height: 0.84;
   letter-spacing: -0.065em;
@@ -2078,6 +2079,7 @@ a.unit.is-next:hover {
   top: 4%;
 }
 .scene-head h1 {
+  white-space: pre-line;
   font-size: clamp(54px, 6.2vw, 88px);
   line-height: 0.9;
   letter-spacing: -0.055em;
@@ -2124,9 +2126,6 @@ a.unit.is-next:hover {
     position: static;
     max-width: none;
     padding: 28px var(--pad) 0;
-  }
-  .scene-head {
-    order: -1;
   }
   .pin path {
     display: none;
